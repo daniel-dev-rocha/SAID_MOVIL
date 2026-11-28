@@ -1,0 +1,417 @@
+
+
+--- PAGE 1 ---
+ La intención del taller debe ser que el aprendiz asuma el rol de analista y arquitecto de 
+ software antes de convertirse en programador. Es decir, debe demostrar que sabe 
+ interpretar una materia prima (archivo JSON), identificar necesidades, proponer una 
+ arquitectura, definir responsabilidades, establecer la comunicación entre componentes y 
+ diseñar la lógica de negocio. 
+ No se debe entregar código, ni una arquitectura resuelta. El aprendiz debe justificar sus 
+ decisiones y documentar cómo construiría la solución. 
+ Taller: Del dato a la arquitectura de una aplicación móvil 
+ SENA – ADSO 
+ VI trimestre 
+ Actividad: Análisis, arquitectura, procesos y diseño de una aplicación móvil. 
+ Materia prima: Archivo  puntos.mock.js  . 
+ Metodología: Análisis técnico, modelado de procesos, diseño de arquitectura y definición 
+ de lógica de negocio. 
+ Regla principal 
+ NO PROGRAMAR 
+ El objetivo es entregar el análisis técnico y funcional que permita que otro desarrollador 
+ puede implementar la aplicación sin tener que tomar decisiones de arquitectura o 
+ interpretar nuevamente los requerimientos. 
+ 1. Contexto del ejercicio 
+ Se entrega el archivo  puntos.mock.js  , que contiene una respuesta simulada de un 
+ servicio de consulta de puntos de interés para una aplicación móvil orientada a ciclistas. 
+ El archivo contiene: 
+
+
+--- PAGE 2 ---
+ ●  Estado de la respuesta del servicio. 
+ ●  Mensaje de respuesta. 
+ ●  Información de errores. 
+ ●  Una colección de 15 puntos. 
+ ●  Identificación de cada punto. 
+ ●  Nombre, categoría, icono y descripción. 
+ ●  Coordenadas geográficas (latitud y longitud). 
+ ●  Referencia de ubicación. 
+ El aprendiz debe analizar esta información y proponer cómo se construiría una aplicación 
+ móvil que permita consultar, visualizar, filtrar y seleccionar estos puntos. 
+ Importante: el archivo es la materia prima del ejercicio, no una solución de arquitectura. El 
+ aprendiz debe descubrir qué necesita construir a partir de los datos disponibles. 
+ 2. Fase 1. Análisis de la materia prima 
+ Antes de diseñar componentes, el aprendiz debe comprender la estructura de los datos. 
+ Preguntas de análisis: 
+ 1.  ¿Qué representa el objeto  respuestaMock  ? 
+ 2.  ¿Cuál es la diferencia entre  status  ,  mensaje  ,  error  y  data  ? 
+ 3.  ¿Qué tipo de información almacena  data  ? 
+ 4.  ¿Cuántos registros contiene la colección? 
+ 5.  ¿Qué atributos tiene cada punto? 
+ 6.  ¿Qué información está agrupada dentro de  ubicacion  ? 
+ 7.  ¿Qué atributos son necesarios para representar un punto en un mapa? 
+ 8.  ¿Qué atributos se necesitan para mostrar una tarjeta o detalle del punto? 
+ 9.  ¿Qué atributo permite identificar un registro de manera individual? 
+ 10.  ¿Qué campos permitirían realizar búsquedas o filtros? 
+ 11.  ¿Qué sucede si un punto no tiene descripción? 
+ 12.  ¿Qué sucedería si las coordenadas no están disponibles? 
+ 13.  ¿Qué diferencias existen entre la estructura general de la respuesta y la estructura 
+ individual de un punto? 
+
+
+--- PAGE 3 ---
+ Entregable 1: Diccionario de datos. 
+ El aprendiz debe construir una tabla con: 
+ Campo  Tipo de dato  Descripción  Uso en la aplicación 
+ id  Por determinar  Por determinar  Por determinar 
+ nombre  Por determinar  Por determinar  Por determinar 
+ categoria  Por determinar  Por determinar  Por determinar 
+ icono  Por determinar  Por determinar  Por determinar 
+ descripcion  Por determinar  Por determinar  Por determinar 
+ ubicacion  Por determinar  Por determinar  Por determinar 
+ referencia  Por determinar  Por determinar  Por determinar 
+ Debe completar también el análisis de los atributos internos de  ubicacion  . 
+ 3. Fase 2. Definición funcional de la aplicación 
+ Ahora el aprendiz debe interpretar qué funcionalidades puede construir utilizando la 
+ información disponible. 
+ No se deben asumir funcionalidades sin justificar su necesidad. 
+ Preguntas técnicas y funcionales: 
+ 1.  ¿Cuál es el objetivo principal de la aplicación? 
+ 2.  ¿Quiénes son los usuarios que utilizarían la aplicación? 
+ 3.  ¿Qué información debería visualizar el usuario al ingresar? 
+ 4.  ¿Cómo se debería presentar la colección de puntos? 
+
+
+--- PAGE 4 ---
+ 5.  ¿El usuario debería visualizar los puntos en un mapa, en una lista o en ambas 
+ opciones? 
+ 6.  ¿Qué sucede cuando el usuario selecciona un punto? 
+ 7.  ¿Qué información debe aparecer en el detalle? 
+ 8.  ¿Qué filtros debería tener la aplicación? 
+ 9.  ¿Cómo se comportaría el filtro cuando el usuario selecciona una categoría? 
+ 10.  ¿Cómo se recuperaría la visualización de todos los puntos? 
+ 11.  ¿Qué debería suceder si no existen resultados para un filtro? 
+ 12.  ¿Qué debería suceder mientras se consultan los datos? 
+ 13.  ¿Cómo se informaría al usuario que ocurrió un error? 
+ 14.  ¿Cómo se debería comportar la aplicación cuando el usuario cambia varias veces 
+ de categoría? 
+ 15.  ¿Qué funcionalidades pertenecen al alcance inicial (MVP) y cuáles podrían 
+ implementarse posteriormente? 
+ Entregable 2: Especificación funcional. 
+ Construir una tabla de funcionalidades con: 
+ Código  Funcionalidad  Descripción  Entrada  Resultado esperado 
+ RF01  Por definir  Por definir  Por definir  Por definir 
+ RF02  Por definir  Por definir  Por definir  Por definir 
+ RF03  Por definir  Por definir  Por definir  Por definir 
+ RF04  Por definir  Por definir  Por definir  Por definir 
+ El aprendiz debe definir al menos 8 requerimientos funcionales y 5 no funcionales. 
+ 4. Fase 3. Diseño de arquitectura y separación de responsabilidades 
+ Esta es una de las fases más importantes. 
+ El aprendiz debe proponer cómo organizaría el proyecto React Native utilizando Expo. 
+
+
+--- PAGE 5 ---
+ No basta con dibujar carpetas: debe explicar qué responsabilidad tendría cada una. 
+ 4.1. Capa de consumo de datos 
+ Analizar cómo la aplicación obtiene la información. 
+ Preguntas: 
+ 1.  ¿Qué archivo o módulo se encargaría de consumir la información? 
+ 2.  ¿Cuál sería la responsabilidad de un servicio (  services  )? 
+ 3.  ¿El componente visual debería consultar directamente el archivo 
+ puntos.mock.js  ? 
+ 4.  ¿Qué diferencia existe entre consumir una API REST y utilizar temporalmente un 
+ archivo mock? 
+ 5.  ¿Qué información debería retornar el servicio? 
+ 6.  ¿Quién debería encargarse de interpretar la respuesta general? 
+ 7.  ¿Cómo se manejarían los errores de consulta? 
+ 8.  Si posteriormente se reemplaza el archivo mock por una API real, ¿qué partes de la 
+ aplicación deberían modificarse? 
+ 9.  ¿Qué ventajas tiene separar el consumo de datos de la interfaz? 
+ Entregable: diagrama de la capa de consumo, sus responsabilidades y sus relaciones con 
+ las demás capas. 
+ 4.2. Capa de lógica y gestión de estado (Hooks) 
+ El aprendiz debe determinar qué lógica necesita la aplicación y dónde debería ubicarse. 
+ Preguntas: 
+ 1.  ¿Qué responsabilidades tendría la capa de hooks? 
+ 2.  ¿Se necesita un hook para consultar los puntos? 
+ 3.  ¿Se necesita un hook para filtrar por categoría? 
+ 4.  ¿Se necesita un hook para seleccionar un punto? 
+ 5.  ¿Se necesita un hook para controlar los estados de carga y error? 
+ 6.  ¿Qué diferencia existe entre un servicio y un hook? 
+ 7.  ¿Qué información debería administrar cada hook? 
+ 8.  ¿Qué componentes necesitarían acceder a esa información? 
+ 9.  ¿Cómo se evitaría repetir la misma lógica en diferentes componentes? 
+ 10.  ¿Qué estados necesita administrar la aplicación? 
+
+
+--- PAGE 6 ---
+ 11.  ¿Cómo se actualizaría la interfaz cuando cambia el estado? 
+ 12.  ¿Qué lógica debería permanecer fuera de los componentes visuales? 
+ Entregable: inventario de hooks propuestos. 
+ Hook propuesto  Responsabilidad  Estado que administra  Quién lo utiliza 
+ Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir 
+ No se debe entregar código de los hooks. 
+ 4.3. Capa de componentes visuales 
+ El aprendiz debe determinar cuántos componentes necesita, qué función cumple cada uno 
+ y cómo se relacionan. 
+ Preguntas: 
+ 1.  ¿Qué componentes necesita la pantalla principal? 
+ 2.  ¿Se debe crear un componente independiente para los filtros? 
+ 3.  ¿Se debe crear un componente para representar cada punto? 
+ 4.  ¿Se necesita un componente para mostrar el detalle? 
+ 5.  ¿El mapa debe ser un componente independiente? 
+ 6.  ¿Qué responsabilidades tendría cada componente? 
+ 7.  ¿Cuáles componentes son reutilizables? 
+ 8.  ¿Qué componentes reciben información mediante props? 
+ 9.  ¿Cuáles componentes necesitan administrar estados locales? 
+ 10.  ¿Qué componentes deberían ser hijos de la pantalla principal? 
+ 11.  ¿Qué componentes podrían dividirse en componentes más pequeños? 
+ 12.  ¿Cómo se evitaría que un único componente concentre toda la lógica de la 
+ aplicación? 
+ Entregable: inventario y árbol jerárquico de componentes. 
+
+
+--- PAGE 7 ---
+ Componente  Tipo  Responsabilidad  Padre  Hijos 
+ Por definir  Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir  Por definir 
+ El aprendiz debe justificar el número de componentes propuestos. 
+ 5. Fase 4. Comunicación entre componentes: padre e hijo 
+ En esta fase se debe demostrar que el aprendiz entiende cómo se transmite información y 
+ cómo se comunican los componentes en React Native. 
+ Escenario A. Visualización de los puntos 
+ La aplicación recibe una colección de 15 puntos. 
+ Preguntas: 
+ 1.  ¿Qué componente debería tener la responsabilidad de obtener o recibir la 
+ colección? 
+ 2.  ¿Qué componente debería encargarse de presentar los puntos? 
+ 3.  ¿Cómo se transmite la colección desde un componente padre hacia un 
+ componente hijo? 
+ 4.  ¿Qué información debería recibir el componente que representa individualmente 
+ cada punto? 
+ 5.  ¿El componente hijo debería consultar nuevamente el servicio? 
+ 6.  ¿Qué mecanismo utilizaría el componente padre para entregar los datos? 
+ 7.  ¿Qué sucede cuando cambia la colección recibida? 
+ 8.  ¿Cómo se identifica cada elemento de una lista para su representación? 
+ Entregable: diagrama de comunicación padre-  hijo para representar los 15 
+ puntos. 
+ Escenario B. Selección de un punto para mostrar el detalle 
+
+
+--- PAGE 8 ---
+ El usuario selecciona el punto número 7, denominado Café Rodante Boyacá. 
+ Preguntas: 
+ 1.  ¿Qué componente detecta que el usuario seleccionó un punto? 
+ 2.  ¿Cómo informa el componente hijo al componente padre que ocurrió una 
+ selección? 
+ 3.  ¿Qué mecanismo permite enviar información del hijo al padre? 
+ 4.  ¿Se debe enviar el objeto completo o únicamente el identificador del punto? 
+ 5.  ¿Quién debe conservar el punto seleccionado? 
+ 6.  ¿Cómo se recupera el objeto correspondiente a partir de su identificador? 
+ 7.  ¿Qué componente debe recibir el punto seleccionado para presentar el detalle? 
+ 8.  ¿Cómo se cierra el detalle? 
+ 9.  ¿Cómo se comunica el cierre desde el componente de detalle hacia el componente 
+ padre? 
+ 10.  ¿Qué sucede si el usuario selecciona otro punto mientras el detalle está abierto? 
+ Entregable: diagrama de secuencia que represente la selección de un punto y la 
+ presentación de su detalle. 
+ Escenario C. Comunicación de filtros 
+
+
+--- PAGE 9 ---
+ El usuario selecciona la categoría  hidratacion  . 
+ Preguntas: 
+ 1.  ¿Qué componente presenta las opciones de filtrado? 
+ 2.  ¿Qué componente detecta el cambio de categoría? 
+ 3.  ¿Cómo se comunica la selección al componente padre? 
+ 4.  ¿Dónde debe ejecutarse la lógica de filtrado? 
+ 5.  ¿Qué información necesita la función de filtrado? 
+ 6.  ¿Cómo se obtiene una colección nueva con los resultados? 
+ 7.  ¿Qué componente recibe los resultados? 
+ 8.  ¿Cómo se actualiza la interfaz? 
+ 9.  ¿Qué pasa cuando se selecciona la opción de mostrar todos los puntos? 
+ 10.  ¿Qué sucede si el filtro no encuentra coincidencias? 
+ 11.  ¿Qué pasa si el usuario selecciona un punto y posteriormente cambia el filtro? 
+ Entregable: diagrama de comunicación del filtro y flujo de actualización de la interfaz. 
+ 6. Fase 5. Diseño de la lógica de negocio 
+ En esta fase el aprendiz debe describir los procesos que se ejecutarán, 
+ independientemente de cómo se programen. 
+ Debe definir entradas, reglas, procesamiento y resultados. 
+ Procesos que debe analizar: 
+ Proceso  Preguntas que debe resolver 
+ Cargar puntos  ¿De dónde se obtienen? ¿Cómo se valida la respuesta? ¿Qué pasa si hay  error? 
+ Mostrar puntos  ¿Qué información se representa? ¿Cómo se organiza la colección? 
+ Filtrar puntos  ¿Qué recibe el proceso? ¿Cómo compara categorías? 
+
+
+--- PAGE 10 ---
+ Seleccionar 
+ punto  ¿Cómo identifica el registro seleccionado? 
+ Consultar detalle  ¿Cómo recupera toda la información del punto? 
+ Limpiar filtros  ¿Cómo recupera la colección original? 
+ Gestionar 
+ estados  ¿Cómo diferencia carga, éxito, error y ausencia de resultados? 
+ Preguntas de profundización: 
+ 1.  ¿Qué diferencia existe entre la colección original y la colección filtrada? 
+ 2.  ¿Por qué no sería conveniente perder la colección original cuando se aplica un 
+ filtro? 
+ 3.  ¿Qué condiciones deben cumplirse para que un punto pueda visualizarse en el 
+ mapa? 
+ 4.  ¿Cómo se valida que las coordenadas sean correctas? 
+ 5.  ¿Cómo se determina que dos puntos pertenecen a la misma categoría? 
+ 6.  ¿Qué sucede si la categoría seleccionada no existe? 
+ 7.  ¿Qué ocurre si el punto seleccionado no está dentro de la colección? 
+ 8.  ¿Qué información se debe conservar cuando se cambia de filtro? 
+ 9.  ¿Qué reglas de negocio deberían centralizarse? 
+ 10.  ¿Qué decisiones corresponden a la lógica de negocio y cuáles a la presentación 
+ visual? 
+ Entregable: descripción de los procesos mediante diagramas de flujo, pseudocódigo y 
+ tablas de reglas de negocio. No se debe escribir código ejecutable. 
+ 7. Fase 6. Diseño de mockups y experiencia de usuario 
+ El aprendiz debe representar cómo funcionará la aplicación antes de construir los 
+ componentes. 
+
+
+--- PAGE 11 ---
+ Pantalla 1. Mapa principal 
+ Visualización de puntos y ubicación. 
+
+
+--- PAGE 12 ---
+ Pantalla 2. Filtros 
+ Selección de categorías. 
+ Pantalla 3. Detalle 
+ Información del punto seleccionado. 
+
+
+--- PAGE 13 ---
+ Pantalla 4. Sin resultados 
+ Respuesta cuando no existen coincidencias. 
+ Preguntas: 
+ 1.  ¿Cuántas pantallas necesita la aplicación? 
+ 2.  ¿Qué información debe visualizarse inicialmente? 
+ 3.  ¿Dónde estarán ubicados los filtros? 
+ 4.  ¿Cómo se diferenciarán visualmente las categorías? 
+ 5.  ¿Cómo identificará el usuario un punto seleccionado? 
+ 6.  ¿Cómo se visualizará el detalle? 
+ 7.  ¿Cómo se cerrará el detalle? 
+ 8.  ¿Qué mensaje se presentará cuando no existan puntos? 
+ 9.  ¿Cómo se representará el estado de carga? 
+ 10.  ¿Qué elementos deben mantenerse visibles cuando el usuario cambia de 
+ categoría? 
+ 11.  ¿Cómo se adaptará la interfaz a diferentes tamaños de pantalla? 
+ Entregable: mockups de las pantallas principales, con navegación y estados de interacción 
+ representados. 
+ 8. Fase 7. Diseño de procesos y diagramas 
+ El aprendiz debe entregar los siguientes diagramas: 
+
+
+--- PAGE 14 ---
+ Diagrama  Qué debe representar 
+ Arquitectura general  Relación entre servicios, hooks, componentes y datos. 
+ Árbol de componentes  Jerarquía padre-  hijo. 
+ Flujo de consulta  Desde la solicitud de datos hasta su visualización. 
+ Flujo de filtrado  Desde la selección de categoría hasta la actualización de  resultados. 
+ Diagrama de 
+ secuencia  Comunicación para seleccionar un punto y mostrar el detalle. 
+ Diagrama de estados  Carga, datos disponibles, error y sin resultados. 
+ Flujo de navegación  Transición entre las pantallas y vistas. 
+ Pregunta central: ¿Un desarrollador que no participó en el análisis podría comprender 
+ cómo funciona la aplicación utilizando únicamente estos diagramas? 
+ 9. Fase 8. Definición del MVP y priorización MoSCoW 
+ El aprendiz debe determinar qué funcionalidades son indispensables para una primera 
+ versión. 
+ Utilizar la metodología MoSCoW: 
+ ●  Must have: indispensable para el funcionamiento inicial. 
+ ●  Should have: importante, pero no bloquea la primera versión. 
+ ●  Could have: aporta valor adicional. 
+ ●  Won't have: queda fuera del alcance de esta versión. 
+ Preguntas: 
+
+
+--- PAGE 15 ---
+ 1.  ¿Cuál es la funcionalidad mínima que permite utilizar la aplicación? 
+ 2.  ¿Se puede considerar funcional una aplicación que muestra puntos, pero no 
+ permite seleccionarlos? 
+ 3.  ¿Qué funcionalidades son obligatorias para el MVP? 
+ 4.  ¿Qué funcionalidades pueden desarrollarse en una segunda iteración? 
+ 5.  ¿Qué funcionalidades representan mejoras y no necesidades esenciales? 
+ 6.  ¿Qué funcionalidades se excluyen expresamente? 
+ 7.  ¿Qué dependencias existen entre las funcionalidades? 
+ 8.  ¿En qué orden deberían implementarse? 
+ Entregable: 
+ Funcionalidad  Prioridad MoSCoW  Justificación  Dependencias 
+ Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir 
+ Por definir  Por definir  Por definir  Por definir 
+ 10. Entrega final del aprendiz 
+ El resultado del taller no es una aplicación funcionando. Es un documento de análisis y 
+ diseño técnico que permita iniciar posteriormente la construcción del software. 
+ Lista de entregables obligatorios 
+ 0 de 12 entregables revisados 
+ 0% 
+ Análisis del archivo puntos.mock.js y diccionario de datos. 
+ Especificación de requerimientos funcionales y no funcionales. 
+
+
+--- PAGE 16 ---
+ Descripción de la arquitectura propuesta. 
+ Estructura de carpetas y responsabilidades de cada capa. 
+ Inventario de hooks y sus responsabilidades. 
+ Inventario de componentes y árbol jerárquico. 
+ Diagramas de comunicación padre-  hijo e hijo-  padre. 
+ Descripción de la lógica de negocio y reglas de validación. 
+ Diagramas de procesos y secuencias. 
+ Mockups de las pantallas principales. 
+ Definición del MVP y matriz de priorización MoSCoW. 
+ Plan de implementación por etapas y dependencias. 
+ 11. Criterios de Aito-  evaluación 
+ Criterio  Porcentaje 
+ Análisis y comprensión de los datos  10% 
+ Definición de requerimientos  10% 
+ Arquitectura y separación de 
+ responsabilidades  20% 
+ Diseño de componentes y comunicación  15% 
+ Lógica de negocio y procesos  15% 
+ Mockups y experiencia de usuario  10% 
+
+
+--- PAGE 17 ---
+ Diagramas técnicos  10% 
+ MVP y priorización MoSCoW  10% 
+ Total  100% 
+ 12. Reflexión final del aprendiz 
+ Responder individualmente: 
+ 1.  ¿Por qué es importante analizar los datos antes de comenzar a programar? 
+ 2.  ¿Qué problemas podrían aparecer si toda la lógica se implementa dentro de un 
+ único componente? 
+ 3.  ¿Qué ventajas tiene separar servicios, hooks y componentes? 
+ 4.  ¿Por qué es importante definir la comunicación entre componentes antes de 
+ desarrollarlos? 
+ 5.  ¿Qué decisiones técnicas fueron las más difíciles de tomar? 
+ 6.  ¿Qué problemas de mantenimiento podrían evitarse con una buena arquitectura? 
+ 7.  ¿Qué información adicional necesitarías para pasar del mock a una API REST real? 
+ Orientación metodológica para el instructor 
+ Mi recomendación es establecer una condición durante el desarrollo del taller: 
+ No se acepta código como sustituto del análisis. 
+ El aprendiz debe poder explicar y defender decisiones como: 
+ ●  Por qué propone determinada cantidad de componentes. 
+ ●  Por qué necesita determinados hooks. 
+ ●  Qué componente administra el punto seleccionado. 
+ ●  Cómo se transmite la información del padre al hijo. 
+ ●  Cómo se notifica una selección del hijo al padre. 
+ ●  Dónde se realiza el filtrado. 
+ ●  Cómo se recupera el objeto de un punto mediante su identificador. 
+ ●  Cómo se separa la lógica de negocio de la presentación. 
+ ●  Por qué una funcionalidad pertenece al MVP o a una versión posterior. 
+
+
+--- PAGE 18 ---
+ El criterio de éxito: que el aprendiz pueda entregar su documento a otro desarrollador y 
+ que este pueda comenzar a programar sin tener que inventar los procesos, las 
+ responsabilidades ni la estructura de la aplicación. 
+ Esta es la diferencia que busca el ejercicio: pasar de un aprendiz que sabe escribir 
+ componentes en React Native a un aprendiz que sabe analizar, diseñar y estructurar una 
+ solución de software antes de escribir la primera línea de código. 

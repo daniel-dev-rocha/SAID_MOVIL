@@ -1,0 +1,39 @@
+﻿# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env files (keep examples)
+.env
+.env.*
+!.env.example
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+
+# Expo / React Native generated
+ios/
+android/
+
+# Logs / temp
+*.log
+tmp_*.py
+
+# Optional: large zip (uncomment if you don't want it in git)
+# SAID_COMPLETO-feature-backend.zip

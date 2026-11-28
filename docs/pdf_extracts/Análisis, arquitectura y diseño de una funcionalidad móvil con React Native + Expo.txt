@@ -1,0 +1,556 @@
+
+
+--- PAGE 1 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+ 
+Taller SENA ADSO: Análisis, arquitectura y diseño de una
+ funcionalidad móvil con React Native + Expo 
+ 
+blog.intimetec.com 
+Fase de análisis y diseño previa a la programación del módulo móvil. 
+1. Identificación del taller 
+• Programa de formación: Tecnólogo en Análisis y Desarrollo de Software (A
+DSO). 
+• Competencia de trabajo: análisis de requisitos, diseño de soluciones de soft
+ware y desarrollo de aplicaciones móviles. 
+• Tecnología objetivo: React Native + Expo. 
+• Modalidad: trabajo por equipos sobre el proyecto formativo de cada grupo. 
+• Producto final: paquete de análisis, arquitectura, requisitos, backlog, flujos d
+e navegación y mockups de alta fidelidad suficientes para comenzar la impl
+ementación. 
+• Duración sugerida: 12 a 16 horas de trabajo, distribuidas entre análisis, dise
+ño, revisión y sustentación. 
+
+
+--- PAGE 2 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+2. Introducción 
+Los equipos de desarrollo ya cuentan con un proyecto de software y deben identifi
+car una funcionalidad que tenga sentido implementar en una aplicación móvil. El o
+bjetivo no es trasladar las pantallas web al teléfono, sino analizar cómo debe funci
+onar la experiencia móvil según el contexto, las necesidades del usuario, el tamañ
+o de la pantalla y las capacidades del dispositivo. 
+Una misma funcionalidad puede necesitar soluciones diferentes en web y móvil. P
+or ejemplo, un select convencional de una aplicación web puede funcionar bien con
+ un mouse, pero en un teléfono puede ser más apropiado utilizar una lista despleg
+able adaptada al tacto, un selector inferior (bottom sheet), una pantalla de selecció
+n o un selector nativo, según la cantidad de opciones y el contexto. 
+Antes de programar, cada equipo debe poder responder: 
+• ¿Qué problema resuelve la funcionalidad móvil? 
+• ¿Quién la utilizará y en qué situación? 
+• ¿Qué hará el usuario y qué respuesta dará el sistema? 
+• ¿Qué pantallas, componentes y datos necesita? 
+• ¿Cómo se comunicará la aplicación con la API existente? 
+• ¿Qué tareas deben completarse, en qué orden y cómo se comprobará su c
+umplimiento? 
+3. Objetivo general 
+Diseñar y documentar una funcionalidad móvil perteneciente al proyecto formativo 
+de cada equipo, definiendo su alcance, requisitos funcionales y no funcionales, arq
+uitectura, navegación, interacción móvil, mockups, consumo de API, backlog técni
+co y criterios de aceptación, de manera que el resultado pueda utilizarse como bas
+e para la posterior programación con React Native + Expo. 
+Objetivos específicos 
+1. Seleccionar una funcionalidad pertinente del proyecto y justificar su utilidad 
+en dispositivos móviles. 
+2. Identificar los usuarios, el contexto de uso, las necesidades y las restriccion
+es de la solución. 
+3. Definir las historias de usuario, reglas de negocio y criterios de aceptación. 
+4. Diseñar la arquitectura de la aplicación y la comunicación con los servicios 
+de la API. 
+5. Construir los flujos de navegación y los mockups de las pantallas. 
+6. Seleccionar componentes e interacciones apropiados para dispositivos táctil
+es. 
+
+--- PAGE 3 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+7. Definir el backlog de implementación, sus dependencias, prioridades y esti
+maciones. 
+8. Establecer los criterios para validar que la funcionalidad programada corres
+ponde al diseño aprobado. 
+4. Reto del equipo 
+Cada equipo debe elegir una funcionalidad concreta de su proyecto y diseñarla par
+a un teléfono móvil. No es necesario diseñar toda la aplicación ni volver a construir
+ el sistema web. 
+Ejemplos de funcionalidades posibles: 
+ 
+Proyecto veterinario: gestión de citas 
+El usuario consulta sus mascotas, selecciona un servicio, elige fecha y disponibilid
+ad, registra una cita y consulta su estado. 
+
+
+--- PAGE 4 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+ 
+Proyecto financiero: consulta de gastos 
+El usuario inicia sesión, consulta el resumen de sus gastos, filtra movimientos por 
+periodo y visualiza el detalle de cada registro. 
+ 
+ 
+
+
+--- PAGE 5 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+ 
+Proyecto de inventario: consulta de productos 
+El usuario busca un producto, revisa existencias, consulta su ubicación y registra o
+ reporta una novedad, según los permisos definidos. 
+El equipo puede seleccionar otra funcionalidad, siempre que esté relacionada con 
+el proyecto, tenga un usuario identificable y pueda delimitarse para una primera ve
+rsión. 
+Regla de alcance: es preferible diseñar una funcionalidad pequeña, completa y ver
+ificable que intentar construir una aplicación entera sin suficiente análisis. 
+ 
+
+
+--- PAGE 6 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+5. Desarrollo del taller por fases 
+Fase 1. Análisis de la funcionalidad móvil 
+Actividad: definir qué parte del proyecto se llevará al dispositivo móvil y por qué. 
+El equipo debe elaborar una ficha de análisis antes de diseñar pantallas. 
+ 
+ 
+Ejemplo de análisis 
+Para un sistema de citas veterinarias: 
+• Problema: los propietarios deben comunicarse con la recepción para conoc
+er las citas disponibles. 
+• Usuario: propietario de una mascota. 
+• Solución móvil: consultar mascotas registradas, seleccionar una mascota, c
+onsultar disponibilidad y solicitar una cita. 
+• Incluye: consulta de mascotas, disponibilidad, registro de solicitud y visualiz
+ación del estado. 
+• No incluye: pagos en línea, videollamadas veterinarias ni notificaciones pus
+h en la primera versión. 
+• Resultado esperado: el propietario puede solicitar una cita desde su teléfon
+o sin depender de una llamada telefónica. 
+Entregable: ficha de análisis completa y alcance aprobado por el instructor. 
+Fase 2. Requisitos funcionales, historias de usuari
+o y reglas de negocio 
+En esta fase el equipo debe convertir la idea en requisitos verificables. 
+Cada historia de usuario debe expresar una necesidad y no limitarse a describir un
+a pantalla. 
+Formato obligatorio: 
+Yo como [rol] requiero [funcionalidad] para [objetivo o beneficio] 
+ 
+
+--- PAGE 7 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+Ejemplo de historia de usuario 
+HU-01. Consultar disponibilidad de citas 
+• Como: propietario de una mascota. 
+• Requiero: consultar las fechas y horas disponibles. 
+• Para: seleccionar una opción que se ajuste a mi disponibilidad. 
+• Prioridad: Must. 
+• Dependencia: debe existir una mascota seleccionada. 
+Criterios de aceptación: 
+1. Si existen horarios disponibles, el sistema los presenta de forma comprensi
+ble. 
+2. Si no hay horarios disponibles, informa la situación y permite cambiar la fec
+ha. 
+3. Si falla la consulta a la API, muestra un mensaje claro y ofrece reintentar. 
+4. La aplicación no permite confirmar un horario que el backend indique como 
+ocupado. 
+Entregable: historias de usuario, criterios de aceptación, reglas de negocio, requisi
+tos no funcionales y matriz de trazabilidad 
+ 
+Fase 3. Arquitectura de la solución móvil 
+El objetivo es que el equipo sepa cómo organizará el código antes de comenzar a 
+programar. 
+La arquitectura debe explicar la separación de responsabilidades entre interfaz, na
+vegación, lógica de presentación y comunicación con la API. 
+1. Presentación móvil 
+Pantallas, componentes, formularios y estados visuales 
+2. Navegación y lógica de presentación 
+Rutas, validaciones de interfaz, estados, filtros y eventos 
+3. Servicios de API 
+Solicitudes HTTP, serialización JSON, errores y respuestas 
+
+--- PAGE 8 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+4. Backend existente 
+API REST, reglas de negocio, autorización y persistencia en base de datos 
+El diagrama es una referencia conceptual; cada equipo debe ajustarlo a su proyect
+o. 
+ 
+Ejemplo de decisión arquitectónica 
+Decisión Justificación 
+Separar las pantallas de los servicios
+ HTTP 
+Evitar que cada pantalla implemente sus propias s
+olicitudes 
+Reutilizar componentes Mantener consistencia visual y reducir duplicación 
+Usar navegación por pantallas Facilitar recorridos comprensibles para el usuario 
+Centralizar la URL de la API Simplificar cambios de ambiente y dirección del se rvidor 
+Manejar estados de carga y error Evitar interfaces vacías o sin explicación 
+Entregable: diagrama de arquitectura, estructura de carpetas, decisiones justificad
+as y contrato de integración con la API. 
+Fase 4. Diseño de navegación y flujo de usuario 
+Antes de crear mockups detallados, el equipo debe determinar qué pantallas exist
+en y cómo se relacionan. 
+No todas las pantallas deben estar visibles permanentemente en el menú. Algunas
+ aparecen solo como parte de una tarea. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+--- PAGE 9 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+Ejemplo de flujo 
+ 
+Entregable: inventario de pantallas, diagrama de navegación, flujo principal y flujos
+ alternativos. 
+Fase 5. Mockups adaptados a dispositivos móviles 
+Esta es una de las fases más importantes del taller. Los aprendices deben demost
+rar que saben diseñar para una pantalla táctil y no solo reducir el tamaño de una in
+terfaz web. 
+
+
+--- PAGE 10 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+Pueden utilizar Figma, Penpot u otra herramienta que permita crear prototipos nav
+egables. 
+5.1. Pantallas mínimas que deben diseñar 
+Cada equipo debe diseñar las pantallas necesarias para completar su funcionalida
+d. Como referencia, se esperan: 
+1. Entrada o identificación del usuario, si aplica. 
+2. Pantalla principal de la funcionalidad. 
+3. Listado o búsqueda. 
+4. Detalle o formulario. 
+5. Confirmación de una operación, cuando aplique. 
+6. Estado de carga, vacío y error. 
+No se deben crear pantallas artificiales para completar una cantidad. Cada pantall
+a debe responder a un requisito o a un estado necesario. 
+5.2. Diferencias entre controles web y móviles 
+ 
+Select web tradicional 
+Suele abrir una lista de opciones asociada al campo. Puede resultar adecuado cua
+ndo hay pocas opciones y el control se adapta al navegador. 
+
+
+--- PAGE 11 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+ 
+Selector móvil tipo bottom sheet 
+Abre un panel desde la parte inferior con opciones táctiles, espacio para leerlas y 
+un área clara para seleccionar o cancelar. Es útil cuando se necesita más espacio 
+que el que ofrece un campo pequeño. 
+ 
+Pantalla de selección 
+Puede ser preferible cuando hay muchas opciones, búsqueda, descripciones o inf
+ormación adicional. El usuario selecciona un elemento y regresa al formulario. 
+
+
+--- PAGE 12 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+La decisión no debe ser automática. Debe justificarse de acuerdo con la cantidad 
+de opciones, la frecuencia de uso y el contexto. 
+Control o situación Alternativa móvil a considerar Pregunta de diseño 
+Pocas opciones Selector nativo o lista compacta ¿Se entiende fácilmente qué se selecciona? 
+Muchas opciones Lista con búsqueda ¿El usuario puede encontrar una opción rápida mente? 
+Categorías visuales Tarjetas seleccionables ¿Los colores o iconos aportan significado? 
+Selección de fecha Selector de fecha adecuado a la pla taforma ¿Se evitan errores al ingresar fechas? 
+Formularios largos Secciones, pasos o pantallas separ adas ¿Se puede completar sin perder el contexto? 
+Acciones importantes Botón claro y confirmación cuando c orresponda ¿Es fácil entender el efecto de la acción? 
+Listados extensos Búsqueda, filtros y carga progresiva ¿El usuario encuentra los registros relevantes? 
+ 
+5.3. Reglas de diseño que deben aplicar 
+• Diseñar primero para un teléfono y verificar cómo responde en otros tamañ
+os. 
+• Utilizar áreas táctiles cómodas; como referencia inicial, considerar aproxima
+damente 44 puntos en iOS y 48 dp en Android para controles importantes, s
+in tratar estas medidas como una regla universal. 
+• Evitar botones demasiado juntos. 
+• Mantener textos legibles y etiquetas claras. 
+• No utilizar únicamente el color para representar estados. 
+• Mostrar estados de carga, error, vacío y éxito. 
+• Evitar formularios largos cuando sea posible dividirlos con sentido. 
+• Mostrar el teclado adecuado al tipo de dato. 
+• Considerar las áreas seguras del dispositivo y la navegación del sistema. 
+• Prever qué ocurre cuando el usuario regresa, cancela o pierde la conexión. 
+• Mantener consistencia entre botones, campos, colores, iconos y mensajes. 
+5.4. Ejemplo de ficha de componente 
+ 
+ 
+Entregable: archivo de diseño, inventario de componentes, justificación de los cont
+roles móviles y prototipo navegable. 
+ 
+ 
+
+--- PAGE 13 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+Fase 6. Contrato de datos e integración con la API 
+El equipo debe definir cómo obtendrá y enviará los datos. No basta con dibujar un
+a pantalla que muestre información sin establecer de dónde viene. 
+ 
+Entregable: matriz de integración y ejemplos de solicitudes y respuestas reales o s
+imuladas, identificando claramente cuáles son ejemplos. 
+Fase 7. Backlog de implementación móvil 
+El backlog debe convertir las decisiones de análisis y diseño en trabajo programab
+le, verificable y ordenado. 
+No es suficiente escribir tareas como “hacer el login” o “diseñar la pantalla”. Las tar
+eas deben indicar qué se construye, de qué depende y cómo se valida. 
+ 
+Ejemplo de backlog 
+ID Tarea Prioridad Dependencia Criterio de finalización 
+T-
+0
+1 
+Crear el proyecto Expo y configurar Git Must Ninguna Proyecto ejecuta y está versionado 
+T-
+0
+2 
+Configurar navegación Must T-01 Se navega entre las pantallas definidas 
+T-
+0
+3 
+Crear componentes visuales reutilizable
+s Must T-01 Componentes cumplen el diseño y se reutili zan 
+T-
+0
+4 
+Implementar el servicio de autenticación Must, si aplic a T-01 Solicitud y errores se gestionan correctame nte 
+T-
+0
+5 
+Construir pantalla principal Must T-02, T-03 Presenta los datos y estados previstos 
+T-
+0
+6 
+Integrar listado o consulta de datos Must T-03, T-05 Los datos provienen de la API 
+T-
+0
+7 
+Implementar filtros o formulario Según alcanc e T- 05, API necesari a Se validan entradas y resultados 
+T-
+0
+8 
+Implementar estados de carga, vacío y e
+rror Must T-04, T-06 Los estados se muestran correctamente 
+T-
+0
+9 
+Probar en teléfono Android Must Tareas funcional es Flujo principal verificado en el dispositivo 
+T-
+1
+0 
+Comparar interfaz con mockups Must T-05 a T-08 Diferencias revisadas y documentadas 
+
+--- PAGE 14 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+T-
+1
+1 
+Preparar demostración y documentación Should Tareas anteriore s Entrega reproducible y explicada 
+El backlog anterior es una referencia; cada equipo debe adaptarlo. Si la funcionalid
+ad no necesita autenticación, por ejemplo, no debe incluir una tarea de login sin ju
+stificación. 
+Entregable: backlog priorizado, estimaciones, dependencias, responsables y defini
+ción de terminado. 
+Fase 8. Pruebas de diseño y preparación para prog
+ramar 
+Antes de autorizar el inicio de la implementación, otro integrante o equipo debe rev
+isar el diseño como si fuera un usuario real. 
+6. Entregables finales del taller 
+Cada equipo debe presentar una carpeta organizada con los siguientes elementos
+: 
+01 Ficha de análisis y alcance 
+Problema, usuario, justificación móvil y límites de la versión. 
+02 Especificación de requisitos 
+Historias de usuario, criterios de aceptación, reglas y requisitos no funcionales. 
+03 Arquitectura 
+Diagrama, estructura de carpetas, decisiones y contrato de API. 
+04 Navegación 
+Inventario de pantallas, flujo principal y alternativas. 
+05 Mockups y prototipo 
+Pantallas móviles, estados y navegación entre ellas. 
+06 Catálogo de componentes 
+Justificación de controles táctiles, fichas de interacción y estados. 
+
+--- PAGE 15 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+07 Matriz de integración 
+Endpoints, métodos, JSON, errores y pantallas consumidoras. 
+08 Backlog 
+Tareas priorizadas, dependencias, estimaciones y responsables. 
+09 Validación 
+Prueba de recorrido, observaciones y acta de aprobación. 
+9. Condición final para iniciar programación 
+El proyecto no pasa a implementación únicamente porque los mockups estén term
+inados. Debe existir trazabilidad entre los requisitos, la arquitectura, las pantallas, l
+os servicios y las tareas. 
+La cadena esperada es: 
+ 
+La meta pedagógica es que los aprendices lleguen a la programación con decision
+es justificadas y verificables, no que empiecen a crear componentes improvisando 
+sobre la marcha. 
+ 
+
+
+--- PAGE 16 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+ 

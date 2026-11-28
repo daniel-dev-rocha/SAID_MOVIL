@@ -1,0 +1,1129 @@
+
+
+--- PAGE 1 ---
+ Proyecto formativo SENA: desarrollo de una 
+ aplicación móvil con React Native y Expo 
+
+
+--- PAGE 2 ---
+ La propuesta es desarrollar una aplicación móvil funcional desde 
+ cero, siguiendo un proceso similar al que se utiliza en un 
+ proyecto de software real: identificación del problema, 
+ levantamiento de requisitos, diseño UX/UI, modelado de procesos, 
+ construcción de la lógica de negocio, programación, consumo de una 
+ API REST y pruebas en un teléfono Android. 
+ La guía está pensada para aprendices que ya conocen desarrollo web 
+ y han trabajado con APIs REST. Por eso, el objetivo no es empezar 
+ solamente enseñando sintaxis de React Native, sino mostrar cómo 
+ transformar una necesidad de un usuario en una solución móvil 
+ funcional. 
+ 1. Proyecto propuesto: MiGasto Móvil 
+
+
+--- PAGE 3 ---
+ MiGasto Móvil 
+ Aplicación para registrar gastos personales, consultar 
+ movimientos y conocer cuánto dinero se ha gastado 
+ durante un periodo. 
+ React Native 
+ Expo 
+ JavaScript ES6 
+ API REST 
+ Android 
+ 1.1. Planteamiento del problema 
+ Muchos estudiantes y trabajadores realizan pequeños 
+ gastos diarios, pero no llevan un registro organizado de 
+ sus compras. Esto dificulta identificar en qué utilizan 
+ su dinero, calcular sus gastos mensuales y tomar 
+ decisiones para administrar mejor sus recursos. 
+ Las aplicaciones existentes pueden resultar complejas 
+ para alguien que necesita una herramienta sencilla, 
+ rápida y fácil de utilizar desde el celular. 
+ 1.2. Solución propuesta 
+ Desarrollar MiGasto Móvil, una aplicación que permita: 
+ ●  Registrar un gasto con descripción, valor, categoría 
+ y fecha. 
+ ●  Consultar el listado de gastos registrados. 
+ ●  Visualizar el total gastado durante el mes. 
+ ●  Filtrar los movimientos por categoría. 
+ ●  Consultar información obtenida desde una API REST. 
+ ●  Mostrar mensajes claros cuando una operación sea 
+ exitosa o presente un error. 
+
+
+--- PAGE 4 ---
+ Alcance de la primera versión (MVP): construir una 
+ aplicación funcional con navegación, formularios, 
+ validaciones, cálculos y persistencia simulada o 
+ mediante API, según la etapa del taller. La 
+ autenticación, los presupuestos avanzados y la 
+ sincronización entre dispositivos quedarán para 
+ versiones posteriores. 
+ 1.3. Objetivos de aprendizaje 
+ Al finalizar el proyecto, cada aprendiz podrá: 
+ 1.  Traducir una necesidad en requisitos funcionales y 
+ no funcionales. 
+ 2.  Diseñar mockups y un flujo de navegación móvil. 
+ 3.  Instalar y configurar Node.js, Expo y las 
+ herramientas de desarrollo. 
+ 4.  Crear componentes reutilizables con React Native. 
+ 5.  Gestionar estados y formularios mediante React. 
+ 6.  Implementar reglas de negocio y validaciones. 
+ 7.  Consumir una API REST mediante  fetch  . 
+ 8.  Probar la aplicación en un dispositivo Android y 
+ documentar los resultados. 
+ 2. Fase de análisis: requisitos del 
+ proyecto 
+ Antes de programar, el aprendiz debe comprender qué 
+ necesita el usuario y cómo se comportará la aplicación. 
+
+
+--- PAGE 5 ---
+ 2.1. Requisitos funcionales 
+ Código  Requisito 
+ RF01  Mostrar el resumen de gastos del 
+ mes. 
+ RF02  Registrar un gasto con sus datos 
+ obligatorios. 
+ RF03  Listar los gastos registrados. 
+ RF04  Calcular el total de los gastos. 
+ RF05  Filtrar los gastos por categoría. 
+ RF06  Informar al usuario sobre errores 
+ y operaciones exitosas. 
+ RF07  Consultar datos desde una API 
+ REST en la fase de integración. 
+ 2.2. Requisitos no funcionales 
+ ●  Usabilidad: formularios claros, textos legibles y 
+ botones fáciles de identificar. 
+ ●  Compatibilidad: funcionamiento en Android. 
+ ●  Mantenibilidad: componentes, servicios y reglas de 
+ negocio separados. 
+
+
+--- PAGE 6 ---
+ ●  Rendimiento: evitar renderizados y solicitudes 
+ innecesarias. 
+ ●  Conectividad: informar cuando la consulta a la API 
+ falle o no haya conexión. 
+ 2.3. Historias de usuario 
+ HU01. Registrar gasto 
+ Yo como usuario de la aplicación, requiero registrar un 
+ gasto con su descripción, valor y categoría, para llevar 
+ un control de mis compras. 
+ Criterios de aceptación: 
+ ●  El valor debe ser numérico y mayor que cero. 
+ ●  La descripción y la categoría son obligatorias. 
+ ●  Si los datos son válidos, el gasto se agrega al 
+ listado. 
+ ●  Si los datos son incorrectos, se muestra un mensaje 
+ y no se registra el gasto. 
+ HU02. Consultar resumen 
+ Yo como usuario de la aplicación, requiero consultar el 
+ total de mis gastos, para conocer cuánto dinero he 
+ utilizado. 
+ Criterios de aceptación: 
+ ●  Se muestra el total calculado a partir de los 
+ gastos. 
+ ●  Si no existen gastos, el total es cero. 
+ ●  El total cambia al agregar un nuevo gasto. 
+
+
+--- PAGE 7 ---
+ 3. Fase de diseño: mockups de la 
+ aplicación 
+ El diseño debe realizarse antes de construir las 
+ pantallas. Se recomienda usar Figma para que los 
+ aprendices practiquen jerarquía visual, navegación, 
+ tipografía, espaciado y diseño adaptable. 
+ 3.1. Actividad de diseño en Figma 
+ Los aprendices deben elaborar tres pantallas: 
+ 1.  Inicio: título, total gastado, cantidad de 
+ movimientos y botón “Nuevo gasto”. 
+ 2.  Registrar gasto: campos de descripción, valor, 
+ categoría y fecha; botones “Guardar” y “Cancelar”. 
+ 3.  Historial: listado de movimientos, categoría, valor 
+ y opción para filtrar. 
+ Para cada pantalla, deben identificar: 
+
+
+--- PAGE 8 ---
+ ●  Componentes visuales y su función. 
+ ●  Acciones disponibles para el usuario. 
+ ●  Estados: cargando, vacío, correcto y error. 
+ ●  Navegación hacia otras pantallas. 
+ ●  Adaptación a distintos tamaños de pantalla. 
+ Entregable: enlace al archivo de Figma con wireframes, 
+ diseño visual y prototipo navegable. 
+ 4. Diagrama de procesos y navegación 
+ El diagrama representa el comportamiento funcional, no 
+ la apariencia de la interfaz. 
+
+
+--- PAGE 9 ---
+ El aprendiz debe ampliar este flujo para incluir los 
+ casos en que los datos sean inválidos, falle la API o el 
+ servidor no responda. 
+ 5. Configuración del entorno de 
+ desarrollo 
+ Para el primer proyecto utilizaremos React Native con 
+ Expo, JavaScript ES6, Visual Studio Code y un teléfono 
+ Android con Expo Go. No es necesario instalar Android 
+ Studio si se prueba inicialmente en un dispositivo 
+ físico. 
+ Expo recomienda instalar Node.js en su versión LTS, 
+ crear el proyecto con  create-expo-app  y ejecutar el 
+ servidor de desarrollo mediante  npx expo start 
+ 5.1. Programas necesarios 
+ Herramienta  Función 
+ Node.js LTS  Ejecutar herramientas de JavaScript. 
+ npm  Instalar y administrar dependencias. 
+ Visual Studio Code  Editar el código. 
+ Expo  Simplificar el desarrollo móvil. 
+
+
+--- PAGE 10 ---
+ None  
+ Expo Go  Ejecutar el proyecto en Android. 
+ Figma  Diseñar los mockups y prototipos. 
+ Git  Controlar versiones del código. 
+ Instalación en Windows 
+ Abrir PowerShell. No es necesario utilizar WSL para esta 
+ práctica inicial. 
+ Paso 1. Instalar Node.js LTS 
+ Descargar e instalar la versión LTS desde  nodejs.org  . 
+ Durante la instalación, conservar las opciones 
+ predeterminadas y abrir una nueva terminal al finalizar. 
+ Paso 2. Verificar Node.js y npm 
+ node --version 
+ npm --version 
+ Si Windows indica que los comandos no existen, cerrar y 
+ abrir PowerShell de nuevo. Si el problema continúa, 
+ revisar la variable de entorno  PATH  . 
+ Paso 3. Instalar Visual Studio Code 
+ Descargarlo desde  code.visualstudio.com  . 
+ Paso 4. Instalar Expo Go 
+
+
+--- PAGE 11 ---
+ None  
+ None  
+ Instalar la aplicación desde Google Play en el teléfono 
+ Android. 
+ Paso 5. Crear una carpeta de trabajo 
+ MiGastoMovil 
+ Crear el proyecto 
+ npx create-expo-app@latest MiGastoMovil 
+ --template blank 
+ cd MiGastoMovil 
+ npx expo start 
+ REMPLAZAER en  App.js 
+ import { StatusBar } from 'expo-status-bar'; 
+ import { StyleSheet, Text, View } from 
+ 'react-native'; 
+ export default function App() { 
+ return ( 
+ <View style={styles.container}> 
+ <Text>Mi primera app Rect Natie</Text> 
+ <StatusBar style="auto" /> 
+
+
+--- PAGE 12 ---
+ None  
+ </View> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+ container: { 
+ flex: 1, 
+ backgroundColor: '#fff', 
+ alignItems: 'center', 
+ justifyContent: 'center', 
+ }, 
+ }); 
+ 6. Estructura del proyecto y 
+ arquitectura básica 
+ Una vez creado el proyecto, abrirlo en Visual Studio 
+ Code: 
+ La estructura inicial contiene archivos que Expo 
+ genera automáticamente. Para la primera práctica, 
+ organizaremos el código de esta manera: 
+ MiGastoMovil/ 
+ ├── App.js 
+ ├── app.json 
+ ├── package.json 
+ ├── assets/ 
+ └── src/ 
+
+
+--- PAGE 13 ---
+ ├── components/ 
+ │   ├── ResumenGastos.js 
+ │   ├── FormularioGasto.js 
+ │   └── ListaGastos.js 
+ ├── services/ 
+ │   └── gastoService.js 
+ └── utils/ 
+ └── validaciones.js 
+ 6.1. Conceptos que debe explicar el instructor 
+ ●  Pantalla: representa una vista de la aplicación. 
+ ●  Componente: unidad reutilizable de interfaz. 
+ ●  Estado (  useState  ): datos que pueden cambiar mientras 
+ se ejecuta la aplicación. 
+ ●  Efecto (  useEffect  ): permite ejecutar operaciones 
+ asociadas al ciclo de vida y a determinados cambios. 
+ ●  Servicio: concentra las operaciones para consultar o 
+ enviar datos. 
+ ●  Lógica de negocio: contiene las reglas que 
+ determinan qué operaciones son válidas. 
+ ●  Estilos: definen la presentación visual mediante 
+ StyleSheet  , no mediante archivos CSS convencionales. 
+ El objetivo es evitar que todo el sistema termine en un 
+ único archivo a medida que aumente su complejidad. 
+ 7. Primer componente funcional: 
+ formulario y registro de gastos 
+
+
+--- PAGE 14 ---
+ Para iniciar, el aprendiz trabajará con componentes 
+ básicos de React Native:  View  ,  Text  ,  TextInput  , 
+ Pressable  ,  FlatList  y  StyleSheet  . 
+ Abrir  App.js  , reemplazar su contenido y guardar el 
+ siguiente código. 
+ import React, { useState } from 'react'; 
+ import { 
+ View, 
+ Text, 
+ TextInput, 
+ Pressable, 
+ FlatList, 
+ StyleSheet, 
+ Alert, 
+ ScrollView, 
+ } from 'react-native'; 
+ const formInicial = { 
+ descripcion: '', 
+ valor: '', 
+ categoria: '', 
+ }; 
+ export default function App() { 
+ const [gastos, setGastos] = useState([]); 
+ const [formulario, setFormulario] = 
+ useState(formInicial); 
+ const totalGastos = gastos.reduce( 
+ (total, gasto) => total + gasto.valor, 
+ 0 
+ ); 
+ const actualizarCampo = (campo, valor) => { 
+ setFormulario((anterior) => ({ 
+ ...anterior, 
+
+
+--- PAGE 15 ---
+ [campo]: valor, 
+ })); 
+ }; 
+ const registrarGasto = () => { 
+ const descripcion = 
+ formulario.descripcion.trim(); 
+ const categoria = formulario.categoria.trim(); 
+ const valor = Number(formulario.valor); 
+ if (!descripcion || !categoria || 
+ !formulario.valor.trim()) { 
+ Alert.alert('Datos obligatorios', 'Completa 
+ todos los campos.'); 
+ return; 
+ } 
+ if (!Number.isFinite(valor) || valor <= 0) { 
+ Alert.alert('Valor incorrecto', 'Ingresa un 
+ valor mayor que cero.'); 
+ return; 
+ } 
+ const nuevoGasto = { 
+ id: String(Date.now()), 
+ descripcion, 
+ categoria, 
+ valor, 
+ fecha: new Date().toISOString().slice(0, 
+ 10), 
+ }; 
+ setGastos((anteriores) => [nuevoGasto, 
+ ...anteriores]); 
+ setFormulario(formInicial); 
+ Alert.alert('Registro exitoso', 'El gasto fue 
+ agregado.'); 
+ }; 
+ const eliminarGasto = (id) => { 
+ setGastos((anteriores) => 
+ anteriores.filter((gasto) => gasto.id !== 
+
+
+--- PAGE 16 ---
+ id) 
+ ); 
+ }; 
+ const formatoMoneda = (valor) => 
+ valor.toLocaleString('es-CO', { 
+ style: 'currency', 
+ currency: 'COP', 
+ maximumFractionDigits: 0, 
+ }); 
+ return ( 
+ <ScrollView 
+ contentContainerStyle={styles.contenedor}> 
+ <Text style={styles.titulo}>MiGasto 
+ Móvil</Text> 
+ <Text style={styles.subtitulo}> 
+ Control de gastos personales 
+ </Text> 
+ <View style={styles.tarjeta}> 
+ <Text style={styles.etiqueta}>Total 
+ registrado</Text> 
+ <Text style={styles.total}> 
+ {formatoMoneda(totalGastos)} 
+ </Text> 
+ <Text>{gastos.length} movimientos</Text> 
+ </View> 
+ <Text style={styles.tituloSeccion}>Registrar 
+ gasto</Text> 
+ <TextInput 
+ style={styles.input} 
+ placeholder="Descripción del gasto" 
+ value={formulario.descripcion} 
+ onChangeText={(texto) => 
+ actualizarCampo('descripcion', texto) 
+ } 
+ /> 
+ <TextInput 
+ style={styles.input} 
+
+
+--- PAGE 17 ---
+ placeholder="Valor en pesos colombianos" 
+ value={formulario.valor} 
+ onChangeText={(texto) => 
+ actualizarCampo('valor', texto) 
+ } 
+ keyboardType="decimal-pad" 
+ /> 
+ <TextInput 
+ style={styles.input} 
+ placeholder="Categoría: transporte, 
+ comida..." 
+ value={formulario.categoria} 
+ onChangeText={(texto) => 
+ actualizarCampo('categoria', texto) 
+ } 
+ /> 
+ <Pressable 
+ style={styles.boton} 
+ onPress={registrarGasto} 
+ > 
+ <Text style={styles.textoBoton}>Guardar 
+ gasto</Text> 
+ </Pressable> 
+ <Text style={styles.tituloSeccion}>Historial 
+ de gastos</Text> 
+ {gastos.length === 0 ? ( 
+ <Text style={styles.vacio}> 
+ Todavía no tienes gastos registrados. 
+ </Text> 
+ ) : ( 
+ <FlatList 
+ data={gastos} 
+ scrollEnabled={false} 
+ keyExtractor={(item) => item.id} 
+ renderItem={({ item }) => ( 
+ <View style={styles.movimiento}> 
+ <View style={styles.detalle}> 
+ <Text style={styles.descripcion}> 
+ {item.descripcion} 
+
+
+--- PAGE 18 ---
+ </Text> 
+ <Text style={styles.secundario}> 
+ {item.categoria} · {item.fecha} 
+ </Text> 
+ <Text style={styles.valor}> 
+ {formatoMoneda(item.valor)} 
+ </Text> 
+ </View> 
+ <Pressable 
+ style={styles.botonEliminar} 
+ onPress={() => 
+ eliminarGasto(item.id)} 
+ > 
+ <Text 
+ style={styles.textoEliminar}>Eliminar</Text> 
+ </Pressable> 
+ </View> 
+ )} 
+ /> 
+ )} 
+ </ScrollView> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+ contenedor: { 
+ flexGrow: 1, 
+ padding: 20, 
+ paddingTop: 55, 
+ backgroundColor: '#F4F7FB', 
+ }, 
+ titulo: { 
+ fontSize: 27, 
+ fontWeight: 'bold', 
+ color: '#163B70', 
+ }, 
+ subtitulo: { 
+ fontSize: 15, 
+ color: '#64748B', 
+ marginBottom: 20, 
+ }, 
+ tarjeta: { 
+
+
+--- PAGE 19 ---
+ backgroundColor: '#FFFFFF', 
+ padding: 20, 
+ borderRadius: 16, 
+ marginBottom: 25, 
+ }, 
+ etiqueta: { 
+ color: '#64748B', 
+ fontSize: 14, 
+ }, 
+ total: { 
+ fontSize: 30, 
+ fontWeight: 'bold', 
+ color: '#147D64', 
+ marginVertical: 8, 
+ }, 
+ tituloSeccion: { 
+ fontSize: 20, 
+ fontWeight: 'bold', 
+ marginBottom: 12, 
+ marginTop: 10, 
+ color: '#163B70', 
+ }, 
+ input: { 
+ backgroundColor: '#FFFFFF', 
+ borderWidth: 1, 
+ borderColor: '#D5DDE8', 
+ borderRadius: 10, 
+ padding: 13, 
+ marginBottom: 12, 
+ fontSize: 16, 
+ }, 
+ boton: { 
+ backgroundColor: '#245CC5', 
+ padding: 15, 
+ borderRadius: 10, 
+ alignItems: 'center', 
+ marginBottom: 20, 
+ }, 
+ textoBoton: { 
+ color: '#FFFFFF', 
+ fontWeight: 'bold', 
+ fontSize: 16, 
+ }, 
+
+
+--- PAGE 20 ---
+ vacio: { 
+ padding: 15, 
+ color: '#64748B', 
+ backgroundColor: '#FFFFFF', 
+ borderRadius: 10, 
+ }, 
+ movimiento: { 
+ flexDirection: 'row', 
+ alignItems: 'center', 
+ backgroundColor: '#FFFFFF', 
+ padding: 14, 
+ borderRadius: 10, 
+ marginBottom: 10, 
+ }, 
+ detalle: { 
+ flex: 1, 
+ }, 
+ descripcion: { 
+ fontSize: 16, 
+ fontWeight: 'bold', 
+ color: '#1E293B', 
+ }, 
+ secundario: { 
+ color: '#64748B', 
+ marginTop: 4, 
+ }, 
+ valor: { 
+ fontSize: 16, 
+ color: '#147D64', 
+ fontWeight: 'bold', 
+ marginTop: 6, 
+ }, 
+ botonEliminar: { 
+ padding: 8, 
+ backgroundColor: '#FEE2E2', 
+ borderRadius: 8, 
+ marginLeft: 8, 
+ }, 
+ textoEliminar: { 
+ color: '#B91C1C', 
+ fontWeight: 'bold', 
+ }, 
+ }); 
+
+
+--- PAGE 21 ---
+ 7.1. Explicación pedagógica del código 
+ Elemento  ¿Qué aprende el aprendiz? 
+ useState  Mantener el formulario y el listado de 
+ gastos. 
+ actualizarCampo  Actualizar un campo sin perder los demás 
+ valores. 
+ registrarGasto  Validar datos antes de crear un 
+ registro. 
+ reduce()  Sumar el valor de todos los gastos. 
+ filter()  Eliminar un registro sin modificar el 
+ arreglo original. 
+ FlatList  Representar colecciones de datos. 
+ Pressable  Ejecutar acciones cuando el usuario 
+ pulsa un control. 
+
+
+--- PAGE 22 ---
+ StyleSheet  Separar los estilos de la estructura 
+ visual. 
+ 7.2. Prueba funcional inicial 
+ El aprendiz debe comprobar lo siguiente: 
+ 1.  Abrir la aplicación. 
+ 2.  Verificar que el total inicial sea  $0  . 
+ 3.  Intentar guardar el formulario vacío. 
+ 4.  Registrar un gasto de transporte por  $8.000  . 
+ 5.  Registrar una comida por  $15.000  . 
+ 6.  Verificar que el total sea  $23.000  . 
+ 7.  Eliminar uno de los gastos y comprobar que el total 
+ se actualice. 
+ 8.  Intentar registrar un valor negativo, cero o texto 
+ no numérico. 
+ 8. Separar la lógica de negocio de los 
+ componentes 
+ Una vez que funcione el primer prototipo, el instructor 
+ debe enseñar a refactorizarlo. El objetivo es que la 
+ pantalla no sea responsable de todas las reglas del 
+ sistema. 
+ Por ejemplo, las validaciones pueden trasladarse a 
+ src/utils/validaciones.js  . 
+ export function validarGasto(gasto) { 
+ const errores = {}; 
+
+
+--- PAGE 23 ---
+ if (!gasto.descripcion?.trim()) { 
+ errores.descripcion = 'La descripción es 
+ obligatoria.'; 
+ } 
+ if (!gasto.categoria?.trim()) { 
+ errores.categoria = 'La categoría es obligatoria.'; 
+ } 
+ const valor = Number(gasto.valor); 
+ if ( 
+ gasto.valor === '' || 
+ !Number.isFinite(valor) || 
+ valor <= 0 
+ ) { 
+ errores.valor = 'El valor debe ser mayor que 
+ cero.'; 
+ } 
+ return errores; 
+ } 
+ La función devuelve un objeto con los errores 
+ encontrados. Un objeto vacío indica que no se detectaron 
+ errores. 
+ El aprendiz debe comprender que una validación de 
+ interfaz mejora la experiencia del usuario, pero no 
+ reemplaza la validación que debe realizar el backend. 
+ Actividad de refactorización 
+ Solicitar a los aprendices que: 
+ ●  Trasladen el formulario a  FormularioGasto.js  . 
+ ●  Trasladen el listado a  ListaGastos.js  . 
+
+
+--- PAGE 24 ---
+ ●  Creen un componente  ResumenGastos.js  . 
+ ●  Mantengan en  App.js  el estado principal y la 
+ coordinación entre componentes. 
+ ●  Extraigan las validaciones a  validaciones.js  . 
+ Así se introduce la separación de responsabilidades sin 
+ exigir una arquitectura excesivamente compleja para el 
+ primer ejercicio. 
+ MiGasto/ 
+ │ 
+ ├── App.js 
+ │ 
+ └── src/ 
+ ├── components/ 
+ │   ├── FormularioGasto.js 
+ │   ├── ListaGastos.js 
+ │   └── ResumenGastos.js 
+ │ 
+ └── utils/ 
+ └── validaciones.js 
+ src/utils/validaciones.js 
+ export function validarGasto(categoria, valor) { 
+ const errores = {}; 
+ // Validar categoría 
+ if (!categoria || categoria.trim() === '') { 
+ errores.categoria = 'La categoría es 
+
+
+--- PAGE 25 ---
+ obligatoria'; 
+ } 
+ // Validar valor 
+ if (!valor || valor.trim() === '') { 
+ errores.valor = 'El valor es obligatorio'; 
+ } else if (isNaN(Number(valor))) { 
+ errores.valor = 'El valor debe ser numérico'; 
+ } else if (Number(valor) <= 0) { 
+ errores.valor = 'El valor debe ser mayor que 
+ cero'; 
+ } 
+ return errores; 
+ } 
+ src/components/  FormularioGasto.js 
+ import React, { useState } from 'react'; 
+ import { 
+ View, 
+ Text, 
+ TextInput, 
+ Pressable, 
+ StyleSheet 
+ } from 'react-native'; 
+ import { validarGasto } from 
+ '../utils/validaciones'; 
+ export default function FormularioGasto({ 
+ onAgregar }) { 
+ const [categoria, setCategoria] = useState(''); 
+ const [valor, setValor] = useState(''); 
+ const [errores, setErrores] = useState({}); 
+
+
+--- PAGE 26 ---
+ function registrarGasto() { 
+ // Ejecutar las validaciones 
+ const resultado = validarGasto(categoria, 
+ valor); 
+ setErrores(resultado); 
+ // Si existen errores, detener el registro 
+ if (Object.keys(resultado).length > 0) { 
+ return; 
+ } 
+ // Construir objeto del gasto 
+ const nuevoGasto = { 
+ categoria: categoria.trim(), 
+ valor: Number(valor), 
+ fecha: new Date().toISOString().slice(0, 10) 
+ }; 
+ // Enviar información al componente padre 
+ onAgregar(nuevoGasto); 
+ // Limpiar formulario 
+ setCategoria(''); 
+ setValor(''); 
+ setErrores({}); 
+ } 
+ return ( 
+ <View style={styles.contenedor}> 
+ <Text style={styles.titulo}> 
+ Registrar nuevo gasto 
+ </Text> 
+ <Text style={styles.etiqueta}> 
+ Categoría 
+ </Text> 
+ <TextInput 
+ style={styles.input} 
+ placeholder="Ejemplo: Alimentación" 
+
+
+--- PAGE 27 ---
+ value={categoria} 
+ onChangeText={setCategoria} 
+ /> 
+ {errores.categoria && ( 
+ <Text style={styles.error}> 
+ {errores.categoria} 
+ </Text> 
+ )} 
+ <Text style={styles.etiqueta}> 
+ Valor del gasto 
+ </Text> 
+ <TextInput 
+ style={styles.input} 
+ placeholder="Ejemplo: 50000" 
+ value={valor} 
+ onChangeText={setValor} 
+ keyboardType="numeric" 
+ /> 
+ {errores.valor && ( 
+ <Text style={styles.error}> 
+ {errores.valor} 
+ </Text> 
+ )} 
+ <Pressable 
+ style={styles.boton} 
+ onPress={registrarGasto} 
+ > 
+ <Text style={styles.textoBoton}> 
+ Registrar gasto 
+ </Text> 
+ </Pressable> 
+ </View> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+
+
+--- PAGE 28 ---
+ contenedor: { 
+ backgroundColor: '#FFFFFF', 
+ padding: 18, 
+ borderRadius: 12, 
+ marginBottom: 20 
+ }, 
+ titulo: { 
+ fontSize: 20, 
+ fontWeight: 'bold', 
+ marginBottom: 15, 
+ color: '#172B4D' 
+ }, 
+ etiqueta: { 
+ fontSize: 14, 
+ fontWeight: 'bold', 
+ marginBottom: 6, 
+ marginTop: 10 
+ }, 
+ input: { 
+ borderWidth: 1, 
+ borderColor: '#D0D5DD', 
+ borderRadius: 8, 
+ padding: 12, 
+ fontSize: 16 
+ }, 
+ error: { 
+ color: '#D92D20', 
+ marginTop: 5 
+ }, 
+ boton: { 
+ backgroundColor: '#245CC5', 
+ padding: 14, 
+ borderRadius: 8, 
+ marginTop: 18, 
+ alignItems: 'center' 
+ }, 
+ textoBoton: { 
+
+
+--- PAGE 29 ---
+ color: '#FFFFFF', 
+ fontWeight: 'bold', 
+ fontSize: 16 
+ } 
+ }); 
+ src/components/  ListaGastos.js 
+ import React from 'react'; 
+ import { 
+ View, 
+ Text, 
+ StyleSheet 
+ } from 'react-native'; 
+ export default function ListaGastos({ gastos }) { 
+ function formatoMoneda(valor) { 
+ return Number(valor).toLocaleString('es-CO', { 
+ style: 'currency', 
+ currency: 'COP', 
+ maximumFractionDigits: 0 
+ }); 
+ } 
+ return ( 
+ <View style={styles.contenedor}> 
+ <Text style={styles.titulo}> 
+ Mis gastos 
+ </Text> 
+ {gastos.length === 0 ? ( 
+ <Text style={styles.vacio}> 
+ No hay gastos registrados. 
+ </Text> 
+
+
+--- PAGE 30 ---
+ ) : ( 
+ gastos.map((gasto) => ( 
+ <View 
+ key={gasto.id} 
+ style={styles.tarjeta} 
+ > 
+ <View> 
+ <Text style={styles.categoria}> 
+ {gasto.categoria} 
+ </Text> 
+ <Text style={styles.fecha}> 
+ {gasto.fecha} 
+ </Text> 
+ </View> 
+ <Text style={styles.valor}> 
+ {formatoMoneda(gasto.valor)} 
+ </Text> 
+ </View> 
+ )) 
+ )} 
+ </View> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+ contenedor: { 
+ marginBottom: 20 
+ }, 
+ titulo: { 
+ fontSize: 20, 
+ fontWeight: 'bold', 
+
+
+--- PAGE 31 ---
+ color: '#172B4D', 
+ marginBottom: 12 
+ }, 
+ tarjeta: { 
+ backgroundColor: '#FFFFFF', 
+ padding: 15, 
+ borderRadius: 10, 
+ marginBottom: 10, 
+ flexDirection: 'row', 
+ justifyContent: 'space-between', 
+ alignItems: 'center' 
+ }, 
+ categoria: { 
+ fontSize: 16, 
+ fontWeight: 'bold', 
+ color: '#172B4D' 
+ }, 
+ fecha: { 
+ fontSize: 12, 
+ color: '#667085', 
+ marginTop: 5 
+ }, 
+ valor: { 
+ fontSize: 15, 
+ fontWeight: 'bold', 
+ color: '#245CC5' 
+ }, 
+ vacio: { 
+ color: '#667085', 
+ textAlign: 'center', 
+ padding: 20 
+ } 
+ }); 
+
+
+--- PAGE 32 ---
+ src/components/  ResumenGastos.js 
+ import React from 'react'; 
+ import { 
+ View, 
+ Text, 
+ StyleSheet 
+ } from 'react-native'; 
+ export default function ResumenGastos({ gastos }) 
+ { 
+ // Calcular el total de los gastos 
+ const total = gastos.reduce( 
+ (acumulado, gasto) => acumulado + gasto.valor, 
+ 0 
+ ); 
+ // Cantidad de registros 
+ const cantidad = gastos.length; 
+ function formatoMoneda(valor) { 
+ return Number(valor).toLocaleString('es-CO', { 
+ style: 'currency', 
+ currency: 'COP', 
+ maximumFractionDigits: 0 
+ }); 
+ } 
+ return ( 
+ <View style={styles.contenedor}> 
+ <Text style={styles.titulo}> 
+ Resumen de gastos 
+ </Text> 
+ <View style={styles.tarjetas}> 
+ <View style={styles.tarjeta}> 
+ <Text style={styles.etiqueta}> 
+
+
+--- PAGE 33 ---
+ Total gastado 
+ </Text> 
+ <Text style={styles.total}> 
+ {formatoMoneda(total)} 
+ </Text> 
+ </View> 
+ <View style={styles.tarjeta}> 
+ <Text style={styles.etiqueta}> 
+ Cantidad de gastos 
+ </Text> 
+ <Text style={styles.cantidad}> 
+ {cantidad} 
+ </Text> 
+ </View> 
+ </View> 
+ </View> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+ contenedor: { 
+ marginBottom: 20 
+ }, 
+ titulo: { 
+ fontSize: 20, 
+ fontWeight: 'bold', 
+ color: '#172B4D', 
+ marginBottom: 12 
+ }, 
+ tarjetas: { 
+ flexDirection: 'row', 
+ gap: 10 
+ }, 
+ tarjeta: { 
+
+
+--- PAGE 34 ---
+ flex: 1, 
+ backgroundColor: '#EAF0FC', 
+ padding: 15, 
+ borderRadius: 12 
+ }, 
+ etiqueta: { 
+ fontSize: 13, 
+ color: '#475467' 
+ }, 
+ total: { 
+ fontSize: 19, 
+ fontWeight: 'bold', 
+ color: '#245CC5', 
+ marginTop: 8 
+ }, 
+ cantidad: { 
+ fontSize: 25, 
+ fontWeight: 'bold', 
+ color: '#245CC5', 
+ marginTop: 8 
+ } 
+ }); 
+ App.js 
+ import React, { useState } from 'react'; 
+ import { 
+ View, 
+ Text, 
+ StyleSheet, 
+ ScrollView, 
+ SafeAreaView 
+ } from 'react-native'; 
+
+
+--- PAGE 35 ---
+ // Importar componentes 
+ import FormularioGasto from 
+ './src/components/FormularioGasto'; 
+ import ListaGastos from 
+ './src/components/ListaGastos'; 
+ import ResumenGastos from 
+ './src/components/ResumenGastos'; 
+ export default function App() { 
+ // Estado principal de la aplicación 
+ const [gastos, setGastos] = useState([]); 
+ // Función para registrar un gasto 
+ function agregarGasto(nuevoGasto) { 
+ const gastoCompleto = { 
+ ...nuevoGasto, 
+ id: Date.now() 
+ }; 
+ setGastos((anteriores) => [ 
+ gastoCompleto, 
+ ...anteriores 
+ ]); 
+ } 
+ return ( 
+ <SafeAreaView style={styles.contenedor}> 
+ <ScrollView 
+ contentContainerStyle={styles.contenido} 
+ keyboardShouldPersistTaps="handled" 
+ > 
+ <Text style={styles.titulo}> 
+ MiGasto 
+ </Text> 
+ <Text style={styles.subtitulo}> 
+
+
+--- PAGE 36 ---
+ Control de gastos personales 
+ </Text> 
+ {/* Componente de resumen */} 
+ <ResumenGastos 
+ gastos={gastos} 
+ /> 
+ {/* Componente de formulario */} 
+ <FormularioGasto 
+ onAgregar={agregarGasto} 
+ /> 
+ {/* Componente de listado */} 
+ <ListaGastos 
+ gastos={gastos} 
+ /> 
+ </ScrollView> 
+ </SafeAreaView> 
+ ); 
+ } 
+ const styles = StyleSheet.create({ 
+ contenedor: { 
+ flex: 1, 
+ backgroundColor: '#F3F6FB' 
+ }, 
+ contenido: { 
+ padding: 20, 
+ paddingTop: 35 
+ }, 
+ titulo: { 
+ fontSize: 30, 
+ fontWeight: 'bold', 
+ color: '#172B4D' 
+ }, 
+
+
+--- PAGE 37 ---
+ subtitulo: { 
+ fontSize: 15, 
+ color: '#667085', 
+ marginBottom: 25 
+ } 
+ }); 
+ La secuencia cuando el usuario registra un gasto es: 
+ 1.  El usuario escribe la categoría y el valor en 
+ FormularioGasto  . 
+ 2.  El formulario ejecuta  validarGasto()  desde 
+ validaciones.js  . 
+ 3.  Si los datos son válidos, ejecuta 
+ onAgregar(nuevoGasto)  . 
+ 4.  App.js  recibe el objeto y actualiza el estado con 
+ setGastos()  . 
+ 5.  React vuelve a renderizar los componentes que 
+ utilizan ese estado. 
+ 6.  ResumenGastos  actualiza el total y la cantidad de 
+ registros. 
+
+
+--- PAGE 38 ---
+ 7.  ListaGastos  muestra el nuevo gasto. 
+ Concepto fundamental: el estado principal se mantiene en 
+ el componente padre y se comparte con los componentes 
+ hijos mediante  props  . La comunicación del hijo al  padre 
+ se realiza mediante funciones que el padre entrega como 
+ propiedades. 

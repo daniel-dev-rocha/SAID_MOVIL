@@ -1,0 +1,476 @@
+
+
+--- PAGE 1 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 1. FICHA DE ANÁLISIS DE LA FUNCIONALIDAD 
+MÓVIL 
+ 
+1. Identificación del proyecto 
+• Nombre del proyecto: 
+• Integrantes: 
+• Nombre de la funcionalidad móvil: 
+• Módulo del proyecto al que pertenece: 
+• Usuario principal: 
+• Fecha de elaboración: 
+2. Contexto y problema 
+2.1. Contexto: describan dónde, cuándo y por qué el usuario necesita utilizar esta 
+funcionalidad desde un teléfono móvil. 
+2.2. Problema: expliquen qué dificultad experimenta actualmente el usuario y por 
+qué una solución móvil puede ayudarle. 
+2.3. Justificación móvil: expliquen por qué esta funcionalidad debe estar 
+disponible en un teléfono y qué ventajas ofrece frente al uso exclusivo de la 
+aplicación web. 
+3. Usuario y escenario de uso 
+• ¿Quién utilizará la funcionalidad? 
+• ¿Qué necesita lograr? 
+• ¿En qué lugar o situación la utilizará? 
+• ¿Qué información necesita consultar o registrar? 
+• ¿Qué limitaciones puede tener durante el uso? Por ejemplo, pantalla 
+pequeña, conexión inestable, uso con una sola mano o poco tiempo 
+disponible. 
+Describan un escenario real de uso en un párrafo. 
+4. Alcance de la primera versión 
+Incluye 
+• Funcionalidades que se implementarán en esta fase. 
+
+--- PAGE 2 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+• Pantallas necesarias. 
+• Operaciones que se realizarán mediante la API. 
+• Tipos de usuarios autorizados. 
+No incluye 
+• Funcionalidades que se aplazarán. 
+• Operaciones que continuarán disponibles únicamente en la aplicación web. 
+• Integraciones o características que no se desarrollarán en la primera 
+versión. 
+5. Resultado esperado 
+Describan qué podrá hacer el usuario cuando la funcionalidad móvil esté 
+terminada y cómo comprobarán que resuelve el problema identificado. 
+ 
+  
+
+--- PAGE 3 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 2. REQUISITOS E HISTORIAS DE USUARIO 
+ 
+1. Historias de usuario 
+Registrar al menos cinco historias de usuario relacionadas con la funcionalidad 
+seleccionada. Si el alcance no requiere cinco, justificar la decisión con el 
+instructor. 
+Para cada historia, utilizar la siguiente estructura: 
+HU-01. Nombre de la historia 
+• Como: [rol]. 
+• Requiero: [funcionalidad]. 
+• Para: [objetivo o beneficio]. 
+• Prioridad: Must / Should / Could. 
+• Dependencias: [historias, servicios o componentes necesarios]. 
+Criterios de aceptación 
+Definir al menos tres criterios verificables por historia. 
+• CA-01: dado un contexto inicial, cuando ocurre una acción, entonces se 
+obtiene un resultado esperado. 
+• CA-02: definir el comportamiento cuando faltan datos o la información no es 
+válida. 
+• CA-03: definir el comportamiento ante una situación alternativa o de error. 
+2. Reglas de negocio 
+Documentar las reglas que la aplicación debe respetar. 
+Código Regla de negocio Justificación 
+RN-01 Describir una regla Explicar por qué existe 
+RN-02 Describir una regla Explicar por qué existe 
+RN-03 Describir una regla Explicar por qué existe 
+
+--- PAGE 4 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+Las reglas deben diferenciarse de las decisiones visuales. Por ejemplo, “no 
+permitir solicitar una cita en una fecha ocupada” es una regla de negocio; “mostrar 
+las fechas en tarjetas” es una decisión de diseño. 
+3. Requisitos no funcionales 
+Definir requisitos relacionados con: 
+• Usabilidad táctil. 
+• Accesibilidad y legibilidad. 
+• Rendimiento y tiempos de respuesta. 
+• Seguridad y privacidad. 
+• Compatibilidad con los dispositivos objetivo. 
+• Manejo de errores y conectividad. 
+• Adaptación a diferentes tamaños de pantalla. 
+Cada requisito debe indicar cómo se verificará. 
+4. Matriz de trazabilidad 
+Relacionar cada historia con las pantallas, servicios de API y tareas que permitirán 
+implementarla. 
+Historia Pantalla Servicio/API Tareas 
+HU-01 Identificar Identificar T-01, T-02 
+HU-02 Identificar Identificar T-03, T-04 
+ 
+ 
+ 
+  
+
+--- PAGE 5 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 3. DOCUMENTO DE ARQUITECTURA MÓVIL 
+ 
+1. Tecnologías seleccionadas 
+• React Native. 
+• Expo. 
+• JavaScript o TypeScript. 
+• React Navigation, si se requiere navegación entre pantallas. 
+• Fetch o Axios para consumir la API. 
+• Herramienta de diseño de mockups. 
+• API REST y base de datos existentes. 
+Justificar las tecnologías y las dependencias adicionales que realmente utilizará el 
+equipo. 
+2. Arquitectura por responsabilidades 
+Describir cómo se organizarán: 
+• Pantallas. 
+• Componentes reutilizables. 
+• Navegación. 
+• Servicios HTTP. 
+• Gestión de estado. 
+• Validaciones. 
+• Manejo de errores. 
+• Configuración de la URL de la API. 
+3. Estructura de carpetas propuesta 
+Presentar un árbol de carpetas adaptado a la funcionalidad. Como referencia: 
+src/ 
+components/ 
+screens/ 
+navigation/ 
+services/ 
+hooks/ 
+utils/ 
+config/ 
+Explicar la responsabilidad de cada carpeta y de los archivos principales. 
+
+--- PAGE 6 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+4. Integración con la API 
+Por cada operación, documentar: 
+• Método HTTP. 
+• Ruta del endpoint. 
+• Parámetros o cuerpo de la solicitud. 
+• Estructura de la respuesta. 
+• Pantalla que consume el servicio. 
+• Posibles errores. 
+• Validaciones que corresponden al backend. 
+No inventar endpoints: utilizar los existentes o especificar los que deban 
+desarrollarse. 
+5. Seguridad 
+Definir cómo se gestionará la autenticación, qué datos personales se manejarán y 
+qué validaciones debe aplicar el servidor. 
+La aplicación móvil no debe contener credenciales privadas de la base de datos. 
+Las reglas de autorización deben validarse en el backend y no depender 
+exclusivamente de la interfaz. 
+6. Decisiones arquitectónicas 
+Registrar al menos cinco decisiones, indicando la decisión tomada, la alternativa 
+considerada y su justificación. 
+ 
+ 
+  
+
+--- PAGE 7 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 4. FLUJOS DE NAVEGACIÓN 
+ 
+1. Inventario de pantallas 
+Código Pantalla Propósito Pantalla anterior Siguiente pantalla 
+P-01 Inicio de sesión Identificar al usuario Ninguna P-02 
+P-02 Pantalla principal Mostrar información inicial P-01 P-03 
+P-03 Listado o búsqueda Consultar registros P-02 P-04 
+P-04 Detalle o formulario Consultar o gestionar un registro P-03 P-05 
+Adaptar el inventario a la funcionalidad real. 
+2. Diagrama de navegación 
+Representar gráficamente las pantallas y las transiciones entre ellas. Identificar: 
+• Acción que origina cada transición. 
+• Condiciones para avanzar. 
+• Acciones para regresar. 
+• Casos en los que se cancela una operación. 
+• Respuestas ante errores de red o de validación. 
+3. Flujo principal 
+Describir paso a paso el recorrido normal del usuario, desde que abre la aplicación 
+hasta que completa la tarea. 
+4. Flujos alternativos 
+Diseñar al menos tres situaciones alternativas, por ejemplo: 
+• Datos incompletos. 
+• No existen resultados. 
+• La API no responde. 
+• El usuario cancela una operación. 
+
+--- PAGE 8 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+• La sesión deja de ser válida. 
+5. Navegación móvil 
+Justificar si se utilizarán pestañas inferiores, navegación por pila, menú, botones 
+de regreso u otra solución. No trasladar automáticamente la navegación de 
+escritorio al teléfono. 
+ 
+FICHA DE DISEÑO DE COMPONENTES MÓVILES 
+Crear una ficha por cada componente interactivo importante. 
+• Código: CMP-01. 
+• Nombre del componente: selector de categoría. 
+• Pantalla donde se utiliza: formulario de registro. 
+• Necesidad que resuelve: permitir elegir una categoría disponible. 
+• Tipo de componente: selector móvil tipo lista o panel inferior. 
+• Datos que presenta: nombre y, si aporta valor, color o icono. 
+• Acción del usuario: tocar una opción. 
+• Respuesta del sistema: mostrar la opción elegida en el formulario. 
+• Estado inicial: ninguna opción seleccionada. 
+• Estado de carga: mostrar que las opciones se están consultando. 
+• Estado vacío: informar que no existen categorías disponibles. 
+• Estado de error: informar que no se pudieron cargar las opciones y 
+permitir reintentar. 
+• Validaciones: comprobar que se haya seleccionado una categoría cuando 
+sea obligatoria. 
+• Accesibilidad: etiquetas comprensibles y selección perceptible sin 
+depender únicamente del color. 
+• Origen de datos: endpoint de la API o catálogo local justificado. 
+• Decisión de diseño: explicar por qué este componente es más apropiado 
+que un select web tradicional. 
+ 
+  
+
+--- PAGE 9 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 6. MATRIZ DE INTEGRACIÓN CON LA API 
+Para cada operación, diligenciar: 
+Campo Descripción 
+Código API-01, API-02, etc. 
+Historia relacionada HU que necesita la operación 
+Método HTTP GET, POST, PUT, PATCH o DELETE 
+Endpoint Ruta real del servicio 
+Parámetros Identificadores, filtros o valores enviados 
+Cuerpo de solicitud JSON enviado, si aplica 
+Respuesta esperada Estructura JSON documentada 
+Pantalla consumidora Pantalla que presenta o registra los datos 
+Carga Qué muestra la interfaz mientras espera 
+Error Qué mensaje y acción se presentan 
+Seguridad Autenticación y autorización requeridas 
+Prueba Cómo se comprobará la operación 
+ 
+Reglas de integración 
+1. Verificar el endpoint con la documentación de la API o con una herramienta 
+de pruebas. 
+2. No asumir que el nombre de los campos coincide con el nombre de las 
+etiquetas visuales. 
+3. Documentar los estados HTTP y los errores de negocio relevantes. 
+4. Diferenciar los datos que provienen del servidor de los que se calculan en el 
+dispositivo. 
+5. Identificar qué validaciones deben ejecutarse en el servidor. 
+6. No almacenar contraseñas ni secretos en el código de la aplicación. 
+
+--- PAGE 10 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+7. Si se requiere modificar el backend, registrar esa actividad como una tarea 
+independiente. 
+NOTA: según la funcionalidad deseada y en caso si el api no tiene la respueta a 
+la funcionalidad, crear datos mockeados (o mock data) que simuele la respueata 
+de la api, para luego ajustar el backend 
+  
+
+--- PAGE 11 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 7. BACKLOG TÉCNICO DEL MÓDULO MÓVIL 
+ 
+1. Priorización 
+Utilizar MoSCoW: 
+• Must: indispensable para que la funcionalidad mínima funcione. 
+• Should: importante, pero puede aplazarse si existe una razón. 
+• Could: mejora deseable. 
+• Won't this release: no se desarrollará en esta versión. 
+2. Formato obligatorio de cada tarea 
+• Código: T-01. 
+• Nombre: acción concreta y verificable. 
+• Historia relacionada: HU correspondiente. 
+• Descripción: resultado técnico esperado. 
+• Prioridad: Must / Should / Could / Won't this release. 
+• Responsable: integrante o rol. 
+• Dependencias: tareas que deben terminar antes. 
+• Estimación: horas o puntos, con la escala acordada por el equipo. 
+• Criterios de finalización: condiciones para marcar la tarea como 
+terminada. 
+• Evidencia: captura, prueba, enlace al repositorio o demostración. 
+3. Columnas de seguimiento 
+Utilizar un tablero con los estados: 
+• Pendiente. 
+• Lista para iniciar. 
+• En progreso. 
+• En revisión. 
+• Terminada. 
+Una tarea no se considera terminada únicamente porque se haya escrito código. 
+Debe cumplir sus criterios de finalización y contar con evidencia. 
+4. Definition of Done 
+El equipo debe acordar una definición de terminado que contemple: 
+• Código integrado en el repositorio. 
+
+--- PAGE 12 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+• Revisión del funcionamiento. 
+• Manejo de errores pertinentes. 
+• Cumplimiento del diseño aprobado. 
+• Prueba en el dispositivo o emulador objetivo. 
+• Actualización de la documentación cuando corresponda. 
+ 
+  
+
+--- PAGE 13 ---
+ 
+ 
+ 
+Centro de gestión de mercados logística y tecnologías de la información 
+Teleinformática 
+Análisis y Desarrollo de Software  
+ 
+Instructor: Jesús Ropero Barbosa 
+jropero@sena.edu.co 
+ 
+ 
+FASE 8. VALIDACIÓN DEL DISEÑO 
+ 
+1. Prueba de recorrido 
+Un compañero debe ejecutar el prototipo sin recibir explicaciones del diseñador. 
+Registrar: 
+• ¿Comprendió cuál es la función principal? 
+• ¿Identificó qué acción debía realizar? 
+• ¿Pudo completar el recorrido? 
+• ¿Entendió los mensajes de error? 
+• ¿Pudo regresar sin perder el contexto? 
+• ¿Identificó qué ocurre cuando no hay datos? 
+• ¿Encontró controles difíciles de utilizar? 
+2. Revisión de consistencia 
+Comprobar que: 
+• Cada historia de usuario tenga pantallas o interacciones asociadas. 
+• Cada pantalla responda a una necesidad definida. 
+• Cada operación de API tenga una pantalla o proceso consumidor. 
+• Las tareas del backlog cubran la implementación. 
+• Los controles tengan estados definidos. 
+• Los criterios de aceptación puedan comprobarse. 
+• El prototipo sea coherente con las reglas de negocio. 
+3. Acta de aprobación 
+• Observaciones encontradas: 
+• Ajustes pendientes: 
+• Responsable de cada ajuste: 
+• Fecha prevista: 
+• Estado: aprobado / aprobado con ajustes / no aprobado. 
+4. Criterio de salida 
+El equipo puede iniciar la programación cuando tenga una funcionalidad 
+delimitada, requisitos verificables, arquitectura definida, prototipo validado, 
+integración documentada y backlog organizado. 
+ 

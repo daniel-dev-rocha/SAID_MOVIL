@@ -5,6 +5,7 @@ import { AppInput } from '../../components/ui/AppInput';
 import { AppButton } from '../../components/ui/AppButton';
 import { useAuth } from '../../context/AuthContext';
 import { colors } from '../../theme/colors';
+import { apiErrorMessage } from '../../utils/apiError';
 
 export function LoginScreen({ navigation }: any) {
   const { login } = useAuth();
@@ -16,7 +17,7 @@ export function LoginScreen({ navigation }: any) {
     if (!correo || !contrasena) return Alert.alert('Faltan datos', 'Ingresa correo y contraseña.');
     setLoading(true);
     try { await login(correo.trim(), contrasena); }
-    catch (e: any) { Alert.alert('No se pudo iniciar sesión', e?.response?.data?.detail ?? 'Verifica tus datos o la conexión.'); }
+    catch (e: any) { Alert.alert('No se pudo iniciar sesión', apiErrorMessage(e, 'Verifica tus datos o la conexión.')); }
     finally { setLoading(false); }
   };
 

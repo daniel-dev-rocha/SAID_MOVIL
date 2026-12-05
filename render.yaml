@@ -1,0 +1,25 @@
+#################################################################
+# Render Blueprint para la API de SAID
+# La base de datos vive en Neon (Postgres gratis sin caducidad).
+# Ver DEPLOY.md para el paso a paso completo.
+#################################################################
+services:
+  - type: web
+    name: said-api
+    runtime: python
+    plan: free
+    region: oregon
+    rootDir: SAID_COMPLETO-feature-backend/backend
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/salud
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: DATABASE_URL
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FRONTEND_ORIGINS
+        value: "*"

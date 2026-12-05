@@ -39,7 +39,9 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
-    allow_credentials=True,
+    # El comodín "*" no es compatible con credenciales; en producción la
+    # app móvil no usa CORS, así que se desactivan si se abre a todos.
+    allow_credentials="*" not in settings.cors_origins,
     allow_methods=["*"],
     allow_headers=["*"],
 )

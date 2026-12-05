@@ -7,16 +7,23 @@ mover el proyecto entre entornos (local, pruebas, producción) sin tocar
 el código.
 """
 from functools import lru_cache
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     # Base de datos
+    # En local se usan las variables DB_*. En producción (Render, Railway,
+    # Neon, etc.) basta con definir DATABASE_URL con la cadena de conexión
+    # completa que entrega el proveedor.
+    database_url: str | None = None
+
     db_host: str = "localhost"
     db_port: int = 5432
     db_name: str = "SAID_DB"
     db_user: str = "postgres"
     db_password: str = "Sena1234"
+    db_connect_timeout: int = 10
 
     # Seguridad
     secret_key: str = "clave-de-desarrollo-cambiar-en-produccion"
@@ -31,6 +38,18 @@ class Settings(BaseSettings):
     @property
     def cors_origins(self) -> list[str]:
         return [origin.strip() for origin in self.frontend_origins.split(",") if origin.strip()]
+
+    @property
+    def postgres_dsn(self) -> str | None:
+        """Devuelve DATABASE_URL normalizada para psycopg2, si está definida."""
+        if not self.database_url:
+            return None
+        dsn = self.database_url.strip()
+        # Algunos proveedores entregan "postgres://" y psycopg2 espera
+        # "postgresql://". Ambas son válidas, pero se normaliza por seguridad.
+        if dsn.startswith("postgres://"):
+            dsn = "postgresql://" + dsn[len("postgres://"):]
+        return dsn
 
 
 @lru_cache

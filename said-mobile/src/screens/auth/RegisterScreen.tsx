@@ -4,6 +4,7 @@ import { Screen } from '../../components/ui/Screen';
 import { AppInput } from '../../components/ui/AppInput';
 import { AppButton } from '../../components/ui/AppButton';
 import { useAuth } from '../../context/AuthContext';
+import { apiErrorMessage } from '../../utils/apiError';
 
 export function RegisterScreen() {
   const { register } = useAuth();
@@ -25,13 +26,7 @@ export function RegisterScreen() {
     try {
       await register(payload);
     } catch (e: any) {
-      const detail = e?.response?.data?.detail;
-      const msg = typeof detail === 'string'
-        ? detail
-        : Array.isArray(detail)
-          ? detail.map((d: any) => d?.msg ?? JSON.stringify(d)).join('\n')
-          : e?.message ?? 'Revisa los datos o la conexión con el backend.';
-      Alert.alert('No se pudo registrar', msg);
+      Alert.alert('No se pudo registrar', apiErrorMessage(e, 'Revisa los datos o la conexión con el backend.'));
     } finally {
       setLoading(false);
     }

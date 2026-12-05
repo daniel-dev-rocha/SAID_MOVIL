@@ -14,64 +14,53 @@ despertar la primera vez.
 
 ---
 
-## Paso 0 · Subir los cambios a GitHub
+## Paso 0 · GitHub ✅ (ya hecho)
 
-Render despliega desde GitHub, así que primero haz commit y push de todo:
+Los cambios ya están en `main` (incluye `render.yaml`). Render despliega desde
+GitHub, así que solo hace falta que el repositorio esté actualizado:
 
 ```powershell
 cd C:\Users\Janus\Desktop\SAID_MOVIL
-git add -A
-git commit -m "feat: preparar backend y app para despliegue publico"
-git push origin main
+git status            # debe estar limpio
+git push origin main  # solo si hay algo pendiente
 ```
-
-> El archivo `render.yaml` de la raíz es el que le dice a Render cómo construir
-> la API. Sin el push, Render no lo verá.
 
 ---
 
-## Paso 1 · Crear la base de datos en Neon (5 min)
+## Paso 1 · Base de datos en Neon ✅ (ya hecho)
 
-1. Entra a <https://console.neon.tech> y crea una cuenta (GitHub o correo).
-2. Crea un **proyecto**:
-   - Nombre: `said`
-   - Región: la más cercana, por ejemplo **US West (Oregon)** para que quede
-     cerca de Render.
-3. Copia la **cadena de conexión** (botón *Connect*). Usa la **Direct
-   connection**, no la *Pooled*. Debe verse así:
+Ya está creado y cargado:
 
-   ```
-   postgresql://usuario:clave@ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require
-   ```
+- Proyecto: `small-mode-76677533` (región `aws-us-west-2`, la misma que Oregon).
+- Tablas y datos de prueba cargados desde `database/said_db.sql`.
+- Verificado: `usuario=4`, `tareas=3`, `tipo_tarea=3`.
+- Registro y login probados contra Neon (201 / 200).
 
-4. Carga las tablas y los datos de prueba. En tu PC (ya tienes `psql`
-   instalado) ejecuta desde la raíz del proyecto:
+La cadena de conexión **directa** (sin `-pooler`) quedó guardada en
+`SAID_COMPLETO-feature-backend/backend/.env` (ese archivo está en `.gitignore`,
+nunca se sube a GitHub). Si necesitas verla:
 
-   ```powershell
-   cd C:\Users\Janus\Desktop\SAID_MOVIL
-   psql "postgresql://usuario:clave@ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require" -f "SAID_COMPLETO-feature-backend\database\said_db.sql"
-   ```
+```powershell
+Get-Content C:\Users\Janus\Desktop\SAID_MOVIL\SAID_COMPLETO-feature-backend\backend\.env
+```
 
-   Debe terminar sin errores. Verifica:
-
-   ```powershell
-   psql "postgresql://usuario:clave@ep-xxxx.us-west-2.aws.neon.tech/neondb?sslmode=require" -c "SELECT count(*) FROM usuario;"
-   ```
-
-   > Si tu contraseña tiene caracteres especiales (`@`, `#`, `/`, `:`), Neon
-   > te da la URL ya codificada; usa esa.
+> ⚠️ No la pegues en el chat ni la subas al repositorio. Solo se copia en el
+> panel de Render (Paso 2).
 
 ---
 
 ## Paso 2 · Publicar la API en Render (10 min)
 
 1. Entra a <https://dashboard.render.com> y crea una cuenta con **GitHub**.
-2. Clic en **New +** → **Blueprint**.
-3. Conecta el repositorio **`daniel-dev-rocha/SAID_MOVIL`** y selecciona la
-   rama `main`. Render detectará `render.yaml` automáticamente.
-4. Te pedirá el valor de **`DATABASE_URL`**: pega la cadena de conexión de Neon
-   del Paso 1. Los demás valores (`SECRET_KEY`, `FRONTEND_ORIGINS`) se
-   configuran solos.
+2. Abre este enlace directo (ya trae el repositorio):
+   <https://render.com/deploy?repo=https://github.com/daniel-dev-rocha/SAID_MOVIL>
+3. Autoriza a Render a leer el repositorio **`daniel-dev-rocha/SAID_MOVIL`**
+   (rama `main`). Render detectará `render.yaml` automáticamente.
+
+   > También funciona con **New +** → **Blueprint** y eligiendo el repo a mano.
+4. Te pedirá el valor de **`DATABASE_URL`**: copia la línea `DATABASE_URL=...`
+   de `SAID_COMPLETO-feature-backend/backend/.env` (Paso 1). Los demás valores
+   (`SECRET_KEY`, `FRONTEND_ORIGINS`) se configuran solos.
 5. Clic en **Apply** y espera el primer deploy (3–5 min).
 6. Cuando diga **Live**, copia la URL del servicio, por ejemplo:
 

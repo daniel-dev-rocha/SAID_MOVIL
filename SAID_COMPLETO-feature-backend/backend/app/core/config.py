@@ -45,6 +45,10 @@ class Settings(BaseSettings):
         if not self.database_url:
             return None
         dsn = self.database_url.strip()
+        # Si el valor llegó entre comillas (por ejemplo al pegarlo en un panel
+        # web), se quitan para que psycopg2 lo interprete bien.
+        if len(dsn) >= 2 and dsn[0] == dsn[-1] and dsn[0] in "\"'":
+            dsn = dsn[1:-1].strip()
         # Algunos proveedores entregan "postgres://" y psycopg2 espera
         # "postgresql://". Ambas son válidas, pero se normaliza por seguridad.
         if dsn.startswith("postgres://"):

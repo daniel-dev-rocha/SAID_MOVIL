@@ -37,3 +37,4 @@ tmp_*.py
 
 # Optional: large zip (uncomment if you don't want it in git)
 # SAID_COMPLETO-feature-backend.zip
+.neon

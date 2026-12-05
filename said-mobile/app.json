@@ -35,6 +35,12 @@
           }
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "13e79ea9-2d37-4f12-8308-776e830956f0"
+      }
+    },
+    "owner": "daniel-dev-rocha"
   }
 }

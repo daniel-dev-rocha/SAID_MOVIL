@@ -1,7 +1,7 @@
 {
   "cli": {
     "version": ">= 16.0.0",
-    "appVersionSource": "remote"
+    "appVersionSource": "local"
   },
   "build": {
     "preview": {
@@ -10,13 +10,13 @@
         "buildType": "apk"
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://192.168.40.30:8000"
+        "EXPO_PUBLIC_API_URL": "https://said-api-zaq4.onrender.com"
       }
     },
     "production": {
       "autoIncrement": true,
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://192.168.40.30:8000"
+        "EXPO_PUBLIC_API_URL": "https://said-api-zaq4.onrender.com"
       }
     }
   }

@@ -1,0 +1,3895 @@
+
+
+===== PAGINA 1 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 1
+Taller SENA ADSO: Del dato a la arquitectura de
+una aplicación móvil
+VI trimestre — Análisis, arquitectura, procesos y diseño a partir de puntos.mock.js
+SENA — Tecnólogo en Análisis y Desarrollo de Software (ADSO)
+Instructor: Jesús Ropero Barbosa — jropero@sena.edu.co
+Documento de análisis y diseño. No contiene código de aplicación: los diagramas se presentan en notación Mermaid y
+los ejemplos JSON son ilustrativos.
+Contenido
+• 00 nota materia prima y dataset simulado
+• 01 analisis datos y diccionario
+• 02 especificacion funcional
+• 03 arquitectura por capas
+• 04 inventario hooks y componentes
+• 05 comunicacion padre hijo
+• 06 logica negocio y reglas
+• 07 mockups y experiencia usuario
+• 08 diagramas tecnicos
+• 09 mvp moscow y plan
+• 10 reflexion final
+
+
+===== PAGINA 2 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 2
+00 — Nota sobre la materia prima y el dataset simulado
+Taller: Del dato a la arquitectura de una aplicación móvil — SENA ADSO, VI trimestre. Regla principal del taller: NO
+PROGRAMAR. Este documento es análisis y diseño; no contiene código ejecutable de la aplicación. Idioma: español.
+Estado de los datos: TODO EL DATASET DE ESTE DOCUMENTO ES EJEMPLO / SIMULADO.
+1. Advertencia indispensable: el archivo original NO fue entregado
+Se realizó una búsqueda en el workspace C:\Users\nicol\Downloads\tareas mobiles (incluyendo trabajos\,
+app-movil\ y el resto de carpetas) y no se encontró el archivo puntos.mock.js. Por lo tanto:
+• No se cuenta con la materia prima real del ejercicio.
+• No es posible afirmar que los valores, nombres, coordenadas, mensajes ni cantidades que aparecen aquí
+provengan del archivo del taller.
+• Para poder completar el análisis, la arquitectura, los procesos y los mockups solicitados, se reconstruye un dataset
+SIMULADO de 15 puntos, congruente con lo que el texto del PDF describe para puntos.mock.js:
+• Un envelope (sobre) de respuesta con status, mensaje, error y data.
+• Una colección de 15 puntos.
+• Cada punto con id, nombre, categoria, icono, descripcion, ubicacion (latitud, longitud) y referencia.
+• El punto 7 se denomina "Café Rodante Boyacá" (lo exige el Escenario B de la Fase 4).
+• Existe la categoría hidratacion (lo exige el Escenario C de la Fase 4).
+• Categorías adicionales coherentes con el dominio ciclista: alimentacion, descanso, mantenimiento, atractivo.
+Este dataset inventado NO debe presentarse como el archivo original. Cada valor es EJEMPLO / SIMULADO y
+sirve únicamente como soporte para razonar. Si posteriormente aparece el puntos.mock.js real, se debe repetir
+únicamente el análisis de la Fase 1 y ajustar los valores; la estructura de capas, hooks, componentes y reglas de
+negocio se mantiene.
+La fuente normativa consultada antes de escribir fue: C:\Users\nicol\AppData\Local\Temp\opencode\Del dato a la
+arquitectura de una aplicación móvil.txt (texto extraído del PDF del taller; 8 fases, 12 entregables obligatorios,
+criterios de autoevaluación y la regla "NO PROGRAMAR").
+2. Forma esperada de la respuesta (según el PDF)
+Parte
+Campo
+Qué representa según el PDF
+Origen del valor aquí
+Envelope
+status
+Estado de la respuesta del servicio
+EJEMPLO / SIMULADO
+Envelope
+mensaje
+Mensaje de respuesta
+EJEMPLO / SIMULADO
+Envelope
+error
+Información de errores
+EJEMPLO / SIMULADO
+Envelope
+data
+Colección de 15 puntos
+EJEMPLO / SIMULADO
+Punto
+id
+Identificación individual del registro
+EJEMPLO / SIMULADO
+Punto
+nombre
+Nombre del punto
+EJEMPLO / SIMULADO
+Punto
+categoria
+Categoría del punto
+EJEMPLO / SIMULADO
+Punto
+icono
+Icono representativo
+EJEMPLO / SIMULADO
+Punto
+descripcion
+Descripción del punto
+EJEMPLO / SIMULADO
+Punto
+ubicacion.latitud
+Coordenada geográfica (latitud)
+EJEMPLO / SIMULADO
+Punto
+ubicacion.longitud
+Coordenada geográfica (longitud)
+EJEMPLO / SIMULADO
+Punto
+referencia
+Referencia de ubicación
+EJEMPLO / SIMULADO
+3. Dataset SIMULADO de ejemplo (15 puntos) — EJEMPLO / SIMULADO
+EJEMPLO / SIMULADO. Los siguientes 15 registros son inventados. Las coordenadas están ubicadas de forma
+aproximada en Boyacá (Colombia) solo para dar coherencia geográfica al ejercicio. No son datos reales ni
+provienen de puntos.mock.js.
+Ejemplo JSON (documentación) (parte 1)
+
+
+===== PAGINA 3 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 3
+{
+  "status": "success",
+  "mensaje": "EJEMPLO / SIMULADO — respuesta de consulta de puntos de interés para ciclistas. Consulta
+    exitosa: 15 puntos obtenidos. Todos los valores son inventados con fines de análisis.",
+  "error": null,
+  "data": [
+    {
+      "id": 1,
+      "nombre": "Fuente de Agua Parque Central",
+      "categoria": "hidratacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: punto de agua potable junto a la fuente central; permite recargar
+    botellas al iniciar la ruta.",
+      "ubicacion": { "latitud": 5.5356, "longitud": -73.3722 },
+      "referencia": "EJEMPLO: costado norte del Parque Central, frente a la Catedral, Tunja."
+    },
+    {
+      "id": 2,
+      "nombre": "Panadería La Ruta",
+      "categoria": "alimentacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: panadería con opciones ligeras y área para consumir en el lugar, a 300 m
+    de la plaza.",
+      "ubicacion": { "latitud": 5.5361, "longitud": -73.3710 },
+      "referencia": "EJEMPLO: carrera 9 con calle 19, Tunja."
+    },
+    {
+      "id": 3,
+      "nombre": "Mirador Puente de Boyacá",
+      "categoria": "atractivo",
+      "icono": "[icono]",
+Ejemplo JSON (documentación) (continuación)
+      "descripcion": "EJEMPLO: sitio histórico y mirador corto; permite una parada fotográfica de 10
+    minutos.",
+      "ubicacion": { "latitud": 5.5395, "longitud": -73.3550 },
+      "referencia": "EJEMPLO: costado occidental del puente, vía Tunja–Paipa."
+    },
+    {
+      "id": 4,
+      "nombre": "Taller Bici Tunja",
+      "categoria": "mantenimiento",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: taller con servicio rápido de pinchaduras, frenos y limpieza de cadena.",
+      "ubicacion": { "latitud": 5.5330, "longitud": -73.3750 },
+      "referencia": "EJEMPLO: calle 15 con carrera 13, zona comercial de Tunja."
+    },
+    {
+      "id": 5,
+      "nombre": "Zona de Descanso El Rosario",
+      "categoria": "descanso",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: banca cubierta y sombra, pensada para una pausa breve antes de continuar
+    la ruta.",
+      "ubicacion": { "latitud": 5.5372, "longitud": -73.3688 },
+      "referencia": "EJEMPLO: parque El Rosario, entrada sur, Tunja."
+    },
+    {
+      "id": 6,
+      "nombre": "Punto de Agua Plaza de Bolívar",
+      "categoria": "hidratacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: grifo de agua potable señalizado en el costado oriental de la plaza.",
+Ejemplo JSON (documentación) (continuación)
+
+
+===== PAGINA 4 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 4
+      "ubicacion": { "latitud": 5.5349, "longitud": -73.3706 },
+      "referencia": "EJEMPLO: esquina carrera 10 con calle 21, Tunja."
+    },
+    {
+      "id": 7,
+      "nombre": "Café Rodante Boyacá",
+      "categoria": "hidratacion",
+      "icono": "",
+      "descripcion": "EJEMPLO: café de origen boyacense con zona de descanso para ciclistas, recarga de
+    botellas y WiFi. Punto usado en el Escenario B del taller.",
+      "ubicacion": { "latitud": 5.5342, "longitud": -73.3698 },
+      "referencia": "EJEMPLO: carrera 10 con calle 20, cerca del centro histórico de Tunja."
+    },
+    {
+      "id": 8,
+      "nombre": "Almuerzo Campestre Villa de Leyva",
+      "categoria": "alimentacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: menu campestre de bajo costo, con opción para llevar, a la entrada de la
+    villa.",
+      "ubicacion": { "latitud": 5.6348, "longitud": -73.5242 },
+      "referencia": "EJEMPLO: vía de acceso norte, antes de la plaza principal, Villa de Leyva."
+    },
+    {
+      "id": 9,
+      "nombre": "Casa Museo del Carmen",
+      "categoria": "atractivo",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: parada cultural breve con fachada de interés y área de descanso en el
+    patio.",
+      "ubicacion": { "latitud": 5.6355, "longitud": -73.5260 },
+Ejemplo JSON (documentación) (continuación)
+      "referencia": "EJEMPLO: calle 13 con carrera 8, Villa de Leyva."
+    },
+    {
+      "id": 10,
+      "nombre": "Taller Ruedas Libres Paipa",
+      "categoria": "mantenimiento",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: taller de bicicletas con bomba, herramientas básicas y revisión de
+    frenos.",
+      "ubicacion": { "latitud": 5.6490, "longitud": -73.1240 },
+      "referencia": "EJEMPLO: calle 18 con carrera 5, centro de Paipa."
+    },
+    {
+      "id": 11,
+      "nombre": "Mirador Laguna Sochavita",
+      "categoria": "descanso",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: zona plana con sombra junto al sendero; indicada para recuperar el
+    ritmo.",
+      "ubicacion": { "latitud": 5.6510, "longitud": -73.1310 },
+      "referencia": "EJEMPLO: sendero sur de la laguna, Paipa."
+    },
+    {
+      "id": 12,
+      "nombre": "Hidratación Termales Paipa",
+      "categoria": "hidratacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: estación de agua en el acceso al parque termal; ideal después de un
+    tramo con pendiente.",
+      "ubicacion": { "latitud": 5.6525, "longitud": -73.1285 },
+      "referencia": "EJEMPLO: entrada principal del complejo termal, Paipa."
+Ejemplo JSON (documentación) (continuación)
+
+
+===== PAGINA 5 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 5
+    },
+    {
+      "id": 13,
+      "nombre": "Restaurante Ruta del Sabor",
+      "categoria": "alimentacion",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: comida rápida y bebidas frías, con espacio para dejar la bicicleta a la
+    vista.",
+      "ubicacion": { "latitud": 5.8210, "longitud": -73.0320 },
+      "referencia": "EJEMPLO: carrera 11 con calle 16, Duitama."
+    },
+    {
+      "id": 14,
+      "nombre": "Banco de Herramientas Sogamoso",
+      "categoria": "mantenimiento",
+      "icono": "[icono]",
+      "descripcion": "EJEMPLO: punto con bomba, llaves y kit de parches para ajustes menores durante la
+    ruta.",
+      "ubicacion": { "latitud": 5.7120, "longitud": -72.9320 },
+      "referencia": "EJEMPLO: parque central, costado norte, Sogamoso."
+    },
+    {
+      "id": 15,
+      "nombre": "Mirador Alto de la Cruz",
+      "categoria": "atractivo",
+      "icono": "",
+      "descripcion": "EJEMPLO: mirador de corta extensión con vista panorámica; última parada sugerida
+    del recorrido.",
+      "ubicacion": { "latitud": 5.7180, "longitud": -72.9280 },
+      "referencia": "EJEMPLO: vía rural a 2 km del centro de Sogamoso."
+    }
+Ejemplo JSON (documentación) (continuación)
+  ]
+}
+4. Resumen del dataset simulado (para verificación)
+Categoría
+IDs (EJEMPLO)
+Cantidad
+hidratacion
+1, 6, 7, 12
+4
+alimentacion
+2, 8, 13
+3
+descanso
+5, 11
+2
+mantenimiento
+4, 10, 14
+3
+atractivo
+3, 9, 15
+3
+Total
+1 a 15
+15
+Comprobaciones del ejemplo:
+• id único y consecutivo del 1 al 15.
+• El punto 7 es Café Rodante Boyacá, categoría hidratacion.
+• El filtro hidratacion devuelve 4 puntos (escenario C).
+• Envelope con status, mensaje, error: null y data con 15 elementos.
+• Un solo punto con descripción ausente no se prueba aquí, pero el tratamiento se define en
+01-analisis-datos-y-diccionario.md (RN-06).
+5. Trazabilidad de los 12 entregables obligatorios del PDF
+El PDF lista 12 entregables obligatorios. Se cubren en los 11 archivos de esta carpeta de la siguiente manera:
+#
+Entregable obligatorio (PDF, "Entrega final del
+aprendiz")
+Archivo(s) que lo cubre(n)
+1
+Análisis del archivo puntos.mock.js y diccionario de datos
+00-nota-materia-prima-y-dataset-simulado.md,
+01-analisis-datos-y-diccionario.md
+2
+Especificación de requerimientos funcionales y no funcionales
+02-especificacion-funcional.md
+
+
+===== PAGINA 6 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 6
+#
+Entregable obligatorio (PDF, "Entrega final del
+aprendiz")
+Archivo(s) que lo cubre(n)
+3
+Descripción de la arquitectura propuesta
+03-arquitectura-por-capas.md
+4
+Estructura de carpetas y responsabilidades de cada capa
+03-arquitectura-por-capas.md
+5
+Inventario de hooks y sus responsabilidades
+04-inventario-hooks-y-componentes.md
+6
+Inventario de componentes y árbol jerárquico
+04-inventario-hooks-y-componentes.md
+7
+Diagramas de comunicación padre-hijo e hijo-padre
+05-comunicacion-padre-hijo.md,
+08-diagramas-tecnicos.md
+8
+Descripción de la lógica de negocio y reglas de validación
+06-logica-negocio-y-reglas.md
+9
+Diagramas de procesos y secuencias
+05-comunicacion-padre-hijo.md,
+06-logica-negocio-y-reglas.md,
+08-diagramas-tecnicos.md
+10
+Mockups de las pantallas principales
+07-mockups-y-experiencia-usuario.md
+11
+Definición del MVP y matriz de priorización MoSCoW
+09-mvp-moscow-y-plan.md
+12
+Plan de implementación por etapas y dependencias
+09-mvp-moscow-y-plan.md
+—
+Reflexión final del aprendiz (Fase 12, adicional a los 12)
+10-reflexion-final.md
+—
+Autoevaluación con porcentajes del PDF (Fase 11)
+09-mvp-moscow-y-plan.md
+Fases del PDF cubiertas: 1 → 01; 2 → 02; 3 → 03 y 04; 4 → 05; 5 → 06; 6 → 07; 7 → 08; 8 y 10 → 09; 11 → 09; 12 → 10.
+6. Uso correcto de este documento
+1. Leer esta nota antes que cualquier otro archivo: evita confundir datos inventados con datos reales.
+2. Usar el dataset de la sección 3 solo como referencia de estructura y volumen.
+3. Si se consigue el puntos.mock.js original, reemplazar la sección 3 por su contenido real y revisar el diccionario (01)
+y las reglas RN-03 a RN-07 (06).
+4. No copiar este JSON a un archivo .js: la regla del taller es NO PROGRAMAR.
+
+
+===== PAGINA 7 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 7
+01 — Análisis de la materia prima y diccionario de datos
+Fase 1 — Análisis de la materia prima. Entregable 1: Diccionario de datos. Regla del taller: NO PROGRAMAR.
+Este documento solo analiza y documenta. Origen de los datos: el archivo puntos.mock.js no fue entregado; se usa
+el dataset EJEMPLO / SIMULADO de 00-nota-materia-prima-y-dataset-simulado.md. Todo valor citado es inventado
+y se marca como ejemplo.
+1. Respuesta a las 13 preguntas de análisis (Fase 1)
+#
+Pregunta del PDF
+Respuesta
+1
+¿Qué representa el objeto respuestaMock?
+Es el sobre (envelope) completo de una respuesta
+simulada del servicio de consulta de puntos de interés para
+ciclistas. No es un punto: es el paquete que el servicio entrega
+y que contiene el estado de la operación, un mensaje,
+información de error y la colección de puntos. En el ejemplo
+se le denomina respuestaMock por ser una respuesta de
+prueba (EJEMPLO / SIMULADO).
+2
+¿Cuál es la diferencia entre status, mensaje, error y data?
+status indica si la operación terminó bien o mal (control de
+flujo); mensaje es texto informativo para el usuario o el
+desarrollador; error contiene el detalle de la falla y vale
+null cuando no hay error; data es el contenido útil: la
+colección de 15 puntos. Los tres primeros describen *la
+respuesta*; el último describe *los datos solicitados*.
+3
+¿Qué tipo de información almacena data?
+Una colección (arreglo) de objetos punto. Cada objeto
+tiene identificación, nombre, categoría, icono, descripción,
+coordenadas agrupadas en ubicacion y una referencia de
+ubicación. En el ejemplo hay 15 elementos (EJEMPLO /
+SIMULADO).
+4
+¿Cuántos registros contiene la colección?
+15 registros en el dataset de ejemplo, con id del 1 al 15
+(EJEMPLO / SIMULADO). El PDF también describe una
+colección de 15 puntos.
+5
+¿Qué atributos tiene cada punto?
+Siete atributos directos: id, nombre, categoria, icono,
+descripcion, ubicacion y referencia. El atributo
+ubicacion es compuesto (ver pregunta 6).
+6
+¿Qué información está agrupada dentro de ubicacion?
+Dos coordenadas geográficas: latitud y longitud, en
+grados decimales. Se agrupan para que el par sea indivisible
+desde el punto de vista del mapa: una sin la otra no ubica el
+punto.
+7
+¿Qué atributos son necesarios para representar un punto en
+un mapa?
+ubicacion.latitud y ubicacion.longitud son
+obligatorios para colocar el marcador; id para identificarlo de
+forma única; nombre y categoria/icono para la etiqueta y
+el color del marcador. Sin coordenadas válidas no se dibuja el
+marcador (ver regla RN-07 en
+06-logica-negocio-y-reglas.md).
+8
+¿Qué atributos se necesitan para mostrar una tarjeta o detalle
+del punto?
+nombre, categoria, icono y referencia en la tarjeta; en
+el detalle además descripcion y las coordenadas (como
+texto, no solo como marcador). id no se muestra: se usa
+internamente para seleccionar y recuperar el objeto.
+9
+¿Qué atributo permite identificar un registro de manera
+individual?
+id. Debe ser único dentro de la colección. Es la clave que
+viaja del hijo al padre en el Escenario B y la que permite
+recuperar el objeto completo desde la colección original (06,
+RN-11).
+10
+¿Qué campos permitirían realizar búsquedas o filtros?
+Principalmente categoria (filtro exigido: hidratacion);
+complementariamente nombre y referencia para
+búsqueda por texto (mejora «Could have», no obligatoria en
+el MVP). id permite búsqueda directa por clave.
+11
+¿Qué sucede si un punto no tiene descripción?
+El punto no se descarta. La tarjeta sigue mostrando nombre,
+categoría, icono y referencia; el detalle muestra un texto
+alternativo controlado, por ejemplo «Sin descripción
+disponible» (EJEMPLO), que debe definirse en el diccionario y
+no inventarse en el componente. Ver regla RN-06.
+12
+¿Qué sucedería si las coordenadas no están disponibles?
+El punto sí se conserva en la lista, pero no se dibuja en el
+mapa y se marca con un aviso «Ubicación no disponible». Se
+evita colocar un marcador en (0,0), que sería
+geográficamente falso. Ver regla RN-07.
+
+
+===== PAGINA 8 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 8
+#
+Pregunta del PDF
+Respuesta
+13
+¿Qué diferencias existen entre la estructura general de la
+respuesta y la estructura individual de un punto?
+La respuesta es un objeto único de control (envelope):
+cuatro campos, uno de los cuales (data) es una colección. El
+punto es un elemento de esa colección: siete campos de
+negocio, uno de ellos anidado (ubicacion). La respuesta
+responde «¿cómo salió la consulta?»; el punto responde «qué
+lugar es y dónde está». Mezclar ambos niveles haría que un
+componente tuviera que interpretar el envelope y dibujar
+marcadores a la vez.
+2. Diccionario de datos completo (Entregable 1)
+Los campos «Por determinar» del PDF se resuelven aquí. La columna Validación enuncia la regla que debe aplicarse;
+no implica que ya esté programada.
+2.1 Estructura general (envelope de la respuesta)
+Campo
+Tipo de dato
+Descripción
+Uso en la aplicación
+Validación / regla
+respues
+taMock
+Objeto (envelope)
+Sobre completo de la
+respuesta simulada del
+servicio.
+Único punto de entrada de
+datos hacia la capa de servicios;
+nadie más lo interpreta.
+Debe ser un objeto no nulo con
+las cuatro claves esperadas.
+status
+Cadena de texto (en el
+ejemplo: "success")
+Estado de la operación de
+consulta.
+Decide si se continúa a data o
+se muestra el estado de error.
+Valores aceptados: "success"
+/ "error" (EJEMPLO). Solo
+"success" habilita la
+visualización.
+mensaje
+Cadena de texto
+Texto informativo de la
+respuesta.
+Se puede mostrar en una
+notificación breve o registrar
+para diagnóstico; no reemplaza
+al estado.
+No vacío. En el ejemplo incluye
+la marca «EJEMPLO /
+SIMULADO».
+error
+Objeto o null
+Detalle de la falla cuando
+status es de error.
+Alimenta la pantalla de error y el
+mensaje de reintento.
+Debe ser null si status =
+"success"; si hay error, debe
+contener código y descripción.
+data
+Arreglo de objetos
+Colección de puntos de
+interés.
+Alimenta la colección original
+(puntosOriginales) en la
+capa de hooks.
+Debe ser arreglo; en el ejemplo
+tiene 15 elementos. Si viene
+vacío  estado «sin resultados»,
+no error.
+2.2 Estructura individual de un punto
+Campo
+Tipo de dato
+Descripción
+Uso en la aplicación
+Validación / regla
+id
+Entero positivo
+Identificador único del punto.
+Clave de lista, identificación
+del marcador y argumento
+del callback de selección.
+Entero > 0, único en toda la
+colección. Si se repite, se
+rechaza el duplicado (RN-03).
+nombre
+Cadena de texto
+Nombre visible del punto.
+Título de la tarjeta, etiqueta
+del marcador y título del
+detalle.
+No vacío; recortar espacios
+extremos antes de mostrar.
+categor
+ia
+Cadena de texto de un
+conjunto cerrado
+Tipo de punto: hidratacion,
+alimentacion, descanso,
+mantenimiento, atractivo
+(EJEMPLO).
+Filtro por categoría,
+color/agrupación visual y
+etiqueta en la tarjeta.
+Debe pertenecer al
+enumerado acordado;
+comparar en minúsculas sin
+tildes (RN-04, RN-08).
+icono
+Cadena de texto
+(glifo/emoji o identificador
+de icono)
+Representación gráfica
+compacta de la categoría.
+Icono del marcador y de la
+tarjeta.
+No vacío. En el ejemplo se
+usan emoji ([icono], ,
+[icono], [icono],
+[icono], [icono],
+[icono], [icono], ).
+descrip
+cion
+Cadena de texto (puede
+estar ausente o vacía)
+Texto ampliado del punto.
+Cuerpo del detalle.
+Opcional. Si falta o está vacía,
+mostrar texto alternativo
+controlado (RN-06).
+ubicaci
+on
+Objeto compuesto
+Par de coordenadas
+geográficas del punto.
+Posicionamiento del
+marcador y texto de
+coordenadas en el detalle.
+Debe ser objeto con latitud
+y longitud numéricas; si no,
+se marca como punto sin
+ubicación (RN-05, RN-07).
+
+
+===== PAGINA 9 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 9
+Campo
+Tipo de dato
+Descripción
+Uso en la aplicación
+Validación / regla
+referen
+cia
+Cadena de texto
+Descripción textual de cómo
+llegar o dónde ubicarse.
+Segunda línea de la tarjeta y
+dato de apoyo en el detalle.
+No vacío; se recomienda
+máximo 120 caracteres para
+el ejemplo.
+2.3 Atributos internos de ubicacion (se solicita explícitamente completar el análisis)
+Campo
+Tipo de
+dato
+Descripción
+Uso en la aplicación
+Validación / regla
+ubicacio
+n.latitu
+d
+Número
+decimal
+(grados)
+Distancia angular al norte/sur del
+ecuador.
+Componente vertical del marcador
+en el mapa y texto del detalle.
+Numérico, no nulo, entre -90 y 90
+inclusive. Valores fuera de rango
+invalidan el punto para el mapa
+(RN-05).
+ubicacio
+n.longit
+ud
+Número
+decimal
+(grados)
+Distancia angular al este/oeste del
+meridiano de Greenwich.
+Componente horizontal del
+marcador y texto del detalle.
+Numérico, no nulo, entre -180 y
+180 inclusive. Valores fuera de
+rango invalidan el punto para el
+mapa (RN-05).
+Regla adicional del ejemplo: ambas coordenadas se presentan juntas; si falta una, el par se considera incompleto. La
+verificación de que el punto cae dentro de un área esperada (por ejemplo, Boyacá: latitud aproximada 5.0–6.0, longitud
+aproximada -74.0 a -72.8) es una advertencia informativa, no un bloqueo, porque el taller no entrega un área de
+cobertura oficial.
+3. Envelope vs. punto: comparación directa
+Aspecto
+Estructura general (envelope)
+Estructura individual (punto)
+Naturaleza
+Objeto de control de la respuesta
+Objeto de negocio dentro de data
+Cantidad
+Uno por consulta
+15 en el ejemplo
+Campos
+status, mensaje, error, data
+id, nombre, categoria, icono, descripcion,
+ubicacion, referencia
+Anidamiento
+Contiene data (arreglo de puntos)
+Contiene ubicacion (objeto con dos números)
+Pregunta que responde
+«¿La consulta salió bien y qué trajo?»
+«¿Qué sitio es y dónde está?»
+Responsable de
+interpretarlo
+Capa de consumo de datos / hooks (ver 03)
+Hooks y componentes visuales (ver 03 y 04)
+Cambia con el filtro
+No
+Sí cambia la *colección visible*, no el objeto
+Se descarta por error
+Sí: si status indica error, no se procesa data
+No: si un punto es inválido, se conserva o se marca,
+según el campo
+Consecuencia arquitectural: el envelope se lee una sola vez en la capa de servicios; los puntos se distribuyen
+muchas veces como props. Por eso el servicio devuelve una colección ya validada y los componentes nunca reciben el
+envelope crudo.
+4. Qué pasa en los casos límite
+Situación
+Comportamiento acordado
+Regla rel
+acionada
+Evidencia en otro entregable
+Punto sin descripcion
+Se mantiene en mapa y lista; el detalle
+muestra «Sin descripción disponible». No
+se inventa contenido.
+RN-06
+06-logica-negocio-y-reglas.md, 07
+-mockups-y-experiencia-usuario.
+md (pantalla 3)
+Punto sin ubicacion o con
+coordenadas incompletas
+Se mantiene en la lista con aviso; se
+excluye del mapa; nunca se usa (0,0).
+RN-05,
+RN-07
+03, 06
+status de error
+No se procesa data; se muestra pantalla
+de error con opción de reintento.
+RN-02,
+RN-14
+02, 06, 07
+data vacío con status =
+"success"
+Estado «sin resultados», distinto de error.
+RN-13
+06, 07, 08
+id duplicado
+Se rechaza el duplicado y se registra
+advertencia; se conserva el primero.
+RN-03
+06
+
+
+===== PAGINA 10 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 10
+Situación
+Comportamiento acordado
+Regla rel
+acionada
+Evidencia en otro entregable
+Categoría fuera del enumerado
+El punto se conserva pero se etiqueta
+como «otra» y no coincide con filtros
+conocidos.
+RN-04
+06
+5. Conclusión del análisis
+La materia prima describe un contrato de respuesta simple y estable: un envelopes de control + una colección de
+objetos de negocio con un objeto anidado de coordenadas. Esa simplicidad permite decidir, antes de programar,
+que:
+1. El envelope se interpreta en un único lugar (servicio).
+2. La colección original se conserva intacta para poder filtrar y restaurar (ver 05 y 06).
+3. El id es el único dato que debe viajar de hijo a padre en la selección.
+4. Descripción y coordenadas son campos degradables: su ausencia no destruye el punto, cambia cómo se muestra.
+Trazabilidad: este archivo cubre el Entregable 1 y las preguntas 1–13 de la Fase 1; alimenta directamente el
+RF01/RF02/RF04/RF05 de 02-especificacion-funcional.md y las reglas RN-03 a RN-08 de
+06-logica-negocio-y-reglas.md.
+
+
+===== PAGINA 11 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 11
+02 — Especificación funcional de la aplicación
+Fase 2 — Definición funcional. Entregable 2: Especificación de requerimientos funcionales y no funcionales.
+Regla del taller: NO PROGRAMAR. Aquí se definen funcionalidades, entradas y resultados esperados; no se
+implementan. Datos de referencia: dataset EJEMPLO / SIMULADO de
+00-nota-materia-prima-y-dataset-simulado.md (15 puntos; punto 7 = «Café Rodante Boyacá»; categoría hidratacion).
+1. Objetivo principal
+Permitir a un ciclista consultar, visualizar, filtrar y seleccionar puntos de interés (agua, comida, descanso,
+mantenimiento y atractivos) a partir de la respuesta de un servicio, presentándolos en un mapa y en una lista con
+detalle individual, de modo que pueda decidir dónde detenerse durante una ruta. El objetivo se deriva directamente
+del contexto del PDF; no se asumen funcionalidades sin justificación.
+2. Usuarios
+Usuario
+Característica
+Necesidad principal
+Justificación
+Ciclista de ruta
+(principal)
+Usa el celular mientras pedalea
+o en una parada
+Ver puntos cercanos y elegir uno
+rápidamente
+Es el destinatario del servicio de puntos
+para ciclistas descrito en el PDF
+Ciclista ocasional /
+turista
+No conoce la zona
+Identificar agua, comida y lugares de
+interés por categoría
+La existencia de categoria, icono y
+referencia permite orientarlo
+Soporte / analista
+(secundario)
+Revisa la calidad de la
+respuesta
+Detectar puntos sin coordenadas o sin
+descripción
+Los campos status, error y data
+permiten diagnosticar la consulta
+3. Respuestas a las 15 preguntas técnicas y funcionales (Fase 2)
+#
+Pregunta del PDF
+Respuesta resumida
+RF
+relacionado
+1
+¿Cuál es el objetivo principal?
+Consultar, visualizar, filtrar y seleccionar puntos de interés
+para ciclistas.
+RF01–RF05
+2
+¿Quiénes son los usuarios?
+Ciclista de ruta, ciclista turista y, de forma secundaria,
+soporte/analista.
+—
+3
+¿Qué información visualiza al ingresar?
+Mapa con los 15 marcadores, lista resumida, contador
+total y botón de filtros.
+RF02, RF03,
+RF11
+4
+¿Cómo se presenta la colección?
+Como marcadores en el mapa y como lista de tarjetas
+sincronizadas; ambas muestran los mismos puntos
+filtrados.
+RF02, RF03
+5
+¿Mapa, lista o ambas?
+Ambas, sincronizadas: el mapa da contexto geográfico y la
+lista da información legible sin interpretar el mapa.
+RF02, RF03
+6
+¿Qué sucede al seleccionar un punto?
+El hijo envía solo el id; el padre recupera el objeto y abre
+el detalle.
+RF04, RF10
+7
+¿Qué información aparece en el detalle?
+Nombre, categoría, icono, descripción (o texto alternativo),
+referencia y coordenadas en texto.
+RF04
+8
+¿Qué filtros tendrá?
+Un filtro por categoría con las cinco categorías del
+ejemplo y una opción «Todos».
+RF05, RF06
+9
+¿Cómo se comporta el filtro?
+Seleccionar una categoría produce una colección filtrada
+nueva; la original se conserva. Mapa y lista se actualizan.
+RF05, RF09
+10
+¿Cómo se recupera la visualización de todos?
+Con la opción «Todos», que restaura la colección original
+sin volver a consultar el servicio.
+RF06
+11
+¿Si no hay resultados?
+Estado «sin resultados» con mensaje y botón «Ver todos»;
+no es un error.
+RF09
+12
+¿Mientras se consultan los datos?
+Estado de carga con indicador y texto; la interfaz no
+muestra marcadores hasta validar la respuesta.
+RF07
+13
+¿Cómo se informa un error?
+Pantalla de error con mensaje del envelope y botón
+«Reintentar»; se conserva el estado de error hasta una
+nueva consulta exitosa.
+RF08
+
+
+===== PAGINA 12 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 12
+#
+Pregunta del PDF
+Respuesta resumida
+RF
+relacionado
+14
+¿Si el usuario cambia varias veces de categoría?
+Cada cambio recalcula la colección filtrada desde la
+original (no desde la filtrada anterior), evitando
+acumulación de filtros; se cancela el detalle si el punto ya
+no coincide.
+RF05, RN-12
+15
+¿MVP y funcionalidades posteriores?
+MVP: consulta, mapa, detalle, estados de carga/error y
+cierre. Segunda iteración: lista, filtros y sin resultados.
+Mejoras: búsqueda, contadores, favoritos. Ver sección 6.
+—
+4. Requerimientos funcionales (mínimo 8; se entregan 11)
+Código
+Funcionalidad
+Descripción
+Entrada
+Resultado esperado
+RF01
+Consultar
+puntos
+Obtener la respuesta del servicio
+simulado y validar el envelope
+antes de usar data.
+Solicitud de consulta al iniciar la
+pantalla principal o al pulsar
+«Reintentar».
+status = "success" y data
+con 15 puntos válidos (EJEMPLO)
+→ colección original lista para
+mostrarse; si no, se delega a RF08.
+RF02
+Visualizar
+puntos en el
+mapa
+Dibujar un marcador por punto
+con coordenadas válidas.
+Colección filtrada de puntos.
+Hasta 15 marcadores con icono
+por categoría; se omiten los
+puntos sin coordenadas y se
+cuenta su aviso aparte.
+RF03
+Visualizar
+puntos en lista
+Mostrar tarjetas compactas
+sincronizadas con el mapa.
+Colección filtrada de puntos.
+Una tarjeta por punto con
+nombre, icono, categoria,
+referencia; el orden sigue al id
+ascendente.
+RF04
+Mostrar detalle
+del punto
+Presentar toda la información del
+punto seleccionado.
+id del punto seleccionado.
+Se recupera el objeto desde la
+colección original y se abre la
+pantalla de detalle con todos sus
+campos. Ejemplo: id = 7 →
+«Café Rodante Boyacá».
+RF05
+Filtrar por
+categoría
+Calcular una colección nueva
+comparando categoria con la
+seleccionada.
+Categoría elegida (hidratacion,
+alimentacion, descanso,
+mantenimiento, atractivo).
+Mapa y lista muestran solo los
+puntos de esa categoría; p. ej.
+hidratacion → 4 puntos (ids 1,
+6, 7, 12) en el ejemplo.
+RF06
+Limpiar filtro /
+mostrar todos
+Restaurar la colección original sin
+nueva consulta.
+Acción «Todos».
+Se muestran los 15 puntos;
+categoriaActiva pasa a
+«Todos»; el detalle se cierra si
+estaba abierto.
+RF07
+Mostrar estado
+de carga
+Informar que la consulta está en
+curso.
+Inicio de RF01.
+Indicador de carga visible; se
+ocultan marcadores y tarjetas
+hasta tener datos validados.
+RF08
+Mostrar error y
+reintentar
+Informar fallo de consulta y
+permitir repetirla.
+Envelope con status de error o
+error no nulo.
+Pantalla de error con mensaje del
+envelope y botón «Reintentar»,
+que vuelve a RF01.
+RF09
+Mostrar sin
+resultados
+Distinguir colección vacía de
+error.
+data vacío o filtro sin
+coincidencias.
+Mensaje «No hay puntos para
+esta categoría» y botón «Ver
+todos»; el estado no se marca
+como error.
+RF10
+Cerrar detalle
+Volver a la vista de mapa/lista
+desde el detalle.
+Acción «Cerrar» en el detalle o
+botón de retroceso.
+Se limpia idSeleccionado, se
+desmonta el detalle y se conserva
+el filtro activo.
+RF11
+Mostrar
+contador de
+puntos
+Informar cuántos puntos se están
+viendo.
+Tamaño de la colección filtrada.
+Texto «N puntos» actualizado al
+filtrar; en el inicio, «15 puntos»
+(EJEMPLO).
+5. Requisitos no funcionales verificables (mínimo 5; se entregan 7)
+Código
+Requisito no
+funcional
+Criterio verificable (medible)
+Cómo se verifica
+RNF01
+Rendimiento de carga
+inicial
+Con el mock local, la respuesta y el primer dibujo
+de marcadores ocurren en ≤ 2 segundos en
+dispositivo de gama media.
+Medición con cronómetro en prueba manual y
+registro de tiempo en 3 ejecuciones.
+
+
+===== PAGINA 13 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 13
+Código
+Requisito no
+funcional
+Criterio verificable (medible)
+Cómo se verifica
+RNF02
+Robustez ante error
+Ante un envelope de error, la pantalla de error
+aparece en ≤ 1 segundo y el botón «Reintentar»
+está presente en 100% de los casos de error.
+Prueba con respuesta de error simulada; checklist
+de presencia del botón.
+RNF03
+Integridad de datos
+100% de los puntos mostrados tiene id único,
+nombre no vacío y coordenadas válidas, o está
+marcado explícitamente como «sin ubicación».
+Revisión de la tabla de validación del diccionario
+y conteo de puntos marcados.
+RNF04
+Accesibilidad
+Contraste de texto ≥ 4.5:1 (AA) y 100% de los
+controles interactivos con etiqueta accesible.
+Auditoría de contraste y revisión de etiquetas en
+el inventario de componentes (04).
+RNF05
+Adaptación a
+pantallas
+La interfaz se mantiene usable en anchos de 320
+a 430 px y en tablet (≥ 600 px) sin perder filtros
+ni botón de cierre.
+Prueba en emuladores de tres tamaños; capturas
+en
+07-mockups-y-experiencia-usuario.md.
+RNF06
+Separación de capas
+0 componentes visuales consultan directamente
+el mock; 100% de la lógica de filtro/selección
+está en hooks.
+Revisión estática del árbol de dependencias
+descrito en 03 y 04.
+RNF07
+Idioma y claridad
+100% de los textos visibles y de la
+documentación está en español.
+Revisión de textos de los mockups y de los
+entregables.
+Los umbrales numéricos son objetivos de diseño del ejercicio (EJEMPLO), no mediciones reales: el archivo mock
+original no fue entregado y no se ejecutó la aplicación.
+6. Alcance: MVP versus versiones posteriores
+Funcionalidad
+Alcance
+Justificación
+RF01 Consultar puntos
+MVP (Must)
+Sin datos no hay aplicación; es dependencia de todo lo
+demás.
+RF02 Visualizar en mapa
+MVP (Must)
+Es la forma principal de ubicar los puntos; el PDF
+describe coordenadas geográficas.
+RF04 Mostrar detalle
+MVP (Must)
+El PDF pregunta explícitamente qué ocurre al
+seleccionar un punto; una app que solo muestra
+puntos no permite decidir.
+RF07 Estado de carga
+MVP (Must)
+Evita que el usuario interprete una pantalla vacía como
+fallo.
+RF08 Error y reintento
+MVP (Must)
+El envelope trae error; ignorarlo deja al usuario sin
+salida.
+RF10 Cerrar detalle
+MVP (Must)
+Sin cierre, el usuario queda atrapado en el detalle.
+RF03 Visualizar en lista
+Should (2ª iteración)
+Aporta legibilidad, pero el mapa ya cumple la función
+mínima de visualización.
+RF05 Filtrar por categoría
+Should (2ª iteración)
+Mejora la búsqueda, pero no bloquea consultar y
+seleccionar puntos.
+RF06 Limpiar filtro
+Should (2ª iteración)
+Depende de RF05.
+RF09 Sin resultados
+Should (2ª iteración)
+Depende de RF05; mientras no haya filtro, data vacío
+se trata como caso general.
+RF11 Contador de puntos
+Could
+Información útil pero prescindible.
+Búsqueda por texto en nombre/referencia
+Could
+Posible por el diccionario; no exigida por el PDF.
+Favoritos / guardado local
+Could
+Requiere estado persistente fuera del alcance del mock.
+Navegación GPS, rutas, autenticación, backend real,
+notificaciones
+Won't (esta versión)
+No hay datos ni requerimiento en la materia prima; se
+detalla en 09-mvp-moscow-y-plan.md.
+Dependencias críticas: RF01 → RF02/RF03 → RF04 → RF10; RF05 → RF06 y RF09; RF07 y RF08 envuelven a RF01. El
+orden de implementación se detalla en 09-mvp-moscow-y-plan.md.
+7. Trazabilidad
+Este entregable responde las 15 preguntas de la Fase 2 y cubre el Entregable 2. Sus RF alimentan:
+• 03-arquitectura-por-capas.md: RF01 (servicio), RF02–RF10 (hooks y capas).
+• 04-inventario-hooks-y-componentes.md: RF04–RF06 (hooks de selección y filtro).
+
+
+===== PAGINA 14 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 14
+• 05-comunicacion-padre-hijo.md: escenarios A, B y C.
+• 06-logica-negocio-y-reglas.md: RF01/RF05/RF06 como procesos con reglas RN.
+• 07-mockups-y-experiencia-usuario.md: RF07/RF08/RF09 como estados visuales.
+• 09-mvp-moscow-y-plan.md: priorización MoSCoW de cada RF.
+
+
+===== PAGINA 15 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 15
+03 — Arquitectura por capas
+Fase 3.1 y 3.2/3.3 (estructura y responsabilidades). Entregables 3 y 4: descripción de la arquitectura propuesta
++ estructura de carpetas y responsabilidades de cada capa. Regla del taller: NO PROGRAMAR. Se proponen
+nombres de módulos y responsabilidades; no se crea ni se escribe código en este taller. Stack previsto por el PDF:
+React Native con Expo.
+1. Principios de la arquitectura propuesta
+1. Un solo lugar para interpretar la respuesta. El envelope (status, mensaje, error, data) se lee únicamente en la
+capa de consumo de datos.
+2. La interfaz nunca conoce el origen del dato. Los componentes reciben puntos ya validados; no importan ni
+consultan el mock.
+3. La lógica vive en hooks. Filtrar, seleccionar y gestionar estados son responsabilidades de la capa de lógica, no de
+la vista.
+4. La colección original es inmutable. El filtrado produce una colección nueva; la original se conserva para restaurar
+y para recuperar el detalle por id.
+5. Cambiar de mock a API debe tocar una sola capa. El resto de la aplicación permanece igual.
+2. Descripción de las capas
+Capa
+Módulo responsable (propuesto,
+no creado)
+Responsabilidad
+No hace
+0. Fuente de
+datos
+puntos.mock.js (EJEMPLO /
+SIMULADO; no entregado) o futura
+API REST
+Proveer la respuesta cruda: envelope
+con 15 puntos.
+No decide cómo se muestra ni cómo
+se filtra.
+1. Consumo de
+datos
+src/services/puntosServicio.
+js, src/utils/validarRespuest
+a.js, src/utils/constantes.js
+Ejecutar la consulta, interpretar
+status/mensaje/error, validar
+data, normalizar categorías y
+devolver { puntosOriginales,
+estado } o un error tipado.
+No dibuja, no filtra, no administra
+selección.
+2. Lógica y
+estado (hooks)
+usePuntos, useEstadoConsulta,
+useFiltroCategoria,
+usePuntoSeleccionado,
+useValidacionPuntos
+Mantener colección original,
+colección filtrada, categoría activa,
+idSeleccionado, estados de
+carga/error/vacío; exponer acciones
+(consultar, cambiarCategoria,
+seleccionar, cerrarDetalle,
+reintentar).
+No conoce la API REST ni el formato
+del mock; no renderiza.
+3. Componentes
+visuales
+src/app/, src/components/
+Mostrar mapa, lista, tarjetas, filtros,
+detalle y estados; capturar gestos y
+llamar a los callbacks recibidos por
+props.
+No consulta datos, no filtra, no
+recupera objetos por id.
+2.1 Capa de consumo de datos — decisiones
+Pregunta de la Fase 4.1
+Decisión
+¿Qué módulo consume la información?
+puntosServicio, ubicado en services/. Es el único que conoce
+la fuente (mock hoy, API mañana).
+¿Responsabilidad de un servicio?
+Aislar el acceso a datos, interpretar el envelope, validar la estructura
+y entregar un resultado uniforme (éxito con puntos o error con
+mensaje).
+¿El componente visual consulta directamente puntos.mock.js?
+No. Hacerlo acoplaría la vista al archivo y obligaría a modificar cada
+componente al cambiar de fuente (RNF06).
+¿API REST vs. mock?
+El mock es una respuesta local, sin red, sin latencia real y con
+errores simulados; la API REST añade URL, autenticación, códigos
+HTTP, tiempos de espera y errores de red. La diferencia debe
+quedar confinada al servicio.
+¿Qué retorna el servicio?
+Un resultado con dos partes: datos (colección de puntos validados)
+o error (código y mensaje), más el mensaje del envelope cuando
+aplica. Nunca retorna el envelope crudo a la vista.
+
+
+===== PAGINA 16 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 16
+Pregunta de la Fase 4.1
+Decisión
+¿Quién interpreta la respuesta general?
+El servicio, apoyado por validarRespuesta; ningún componente
+lee status.
+¿Cómo se manejan errores de consulta?
+Se convierten en un error tipado (ORIGEN_NO_DISPONIBLE,
+FORMATO_INVALIDO, SIN_DATOS) que el hook
+useEstadoConsulta transforma en estado de pantalla de error
+con reintento.
+¿Si se reemplaza el mock por API real?
+Cambia solo puntosServicio.js (y se añade configuración de
+URL). No cambian hooks, props, componentes, mockups ni reglas
+de negocio.
+¿Ventajas de separar consumo e interfacial?
+Sustituibilidad de la fuente, pruebas más sencillas, un único punto
+de validación y componentes reutilizables.
+2.2 Capa de hooks — decisiones
+Pregunta de la Fase 4.2
+Decisión resumida
+¿Responsabilidades?
+Administrar estado, exponer acciones y centralizar reglas de negocio (ver 04 y 06).
+¿Hook para consultar?
+Sí: usePuntos coordina la consulta con useEstadoConsulta.
+¿Hook para filtrar?
+Sí: useFiltroCategoria.
+¿Hook para seleccionar?
+Sí: usePuntoSeleccionado.
+¿Hook para carga/error?
+Sí: useEstadoConsulta.
+¿Servicio vs. hook?
+El servicio obtiene y valida datos (sin estado de UI); el hook administra estado y
+reacciona a acciones del usuario.
+¿Qué administra cada hook?
+Ver la tabla de inventario en 04-inventario-hooks-y-componentes.md.
+¿Qué componentes acceden?
+PantallaMapa orquesta; MapaPuntos, ListaPuntos, FiltroCategorias y
+DetallePunto reciben props.
+¿Cómo evitar lógica repetida?
+Centralizando filtro, selección y validación en hooks; los componentes solo emiten
+callbacks.
+¿Qué estados existen?
+cargando, listo, error, sinResultados + categoriaActiva +
+idSeleccionado.
+¿Cómo se actualiza la interfaz?
+El cambio de estado en el hook provoca que el padre recalcule props y los hijos se
+redibujen.
+¿Qué queda fuera de los componentes?
+Interpretación del envelope, validación de coordenadas, filtrado, búsqueda por id y
+reglas de negocio.
+2.3 Capa de componentes — decisiones
+Pregunta de la Fase 4.3
+Decisión resumida
+¿Componentes de la pantalla principal?
+PantallaMapa, MapaPuntos, ListaPuntos, TarjetaPunto,
+FiltroCategorias, estados.
+¿Filtro independiente?
+Sí: cambia por separado y se reutiliza en «sin resultados».
+¿Componente por punto?
+Sí: TarjetaPunto y MarcadorPunto, ambos identificados por id.
+¿Componente de detalle?
+Sí: DetallePunto.
+¿Mapa independiente?
+Sí: MapaPuntos recibe puntos y no sabe de dónde vienen.
+¿Responsabilidades?
+Una responsabilidad principal por componente (ver 04).
+¿Reutilizables?
+TarjetaPunto, ChipCategoria, EstadoCarga, EstadoError, EstadoVacio.
+¿Reciben props?
+Todos los componentes de presentación; el padre recibe el estado de los hooks.
+¿Estados locales?
+Solo estados efímeros de UI (por ejemplo, Chip presionado temporalmente o
+altura del panel). La selección no es local: la conserva el padre.
+¿Hijos de la pantalla principal?
+MapaPuntos, ListaPuntos, FiltroCategorias, DetallePunto,
+EstadoCarga, EstadoError, EstadoVacio.
+¿Divisiones posteriores?
+ListaPuntos podría dividirse en agrupadores por categoría; DetallePunto en
+cabecera + bloque de ubicación.
+¿Cómo evitar un componente monolítico?
+Trasladando consulta, filtro y selección a hooks y dejando a la vista solo
+composición y eventos.
+
+
+===== PAGINA 17 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 17
+3. Diagrama de la capa de consumo y sus relaciones
+Diagrama Mermaid (código fuente) (parte 1)
+flowchart TD
+    subgraph CAPA0["Capa 0 — Fuente de datos (EJEMPLO / SIMULADO)"]
+        M["puntos.mock.js<br/>envelope: status, mensaje, error, data"]
+    end
+    subgraph CAPA1["Capa 1 — Consumo de datos"]
+        S["puntosServicio<br/>consultarPuntos()"]
+        V["validarRespuesta<br/>envelope + puntos"]
+        C["constantes<br/>categorías y mensajes"]
+    end
+    subgraph CAPA2["Capa 2 — Lógica / hooks"]
+        H0["useEstadoConsulta"]
+        H1["usePuntos"]
+        H2["useFiltroCategoria"]
+        H3["usePuntoSeleccionado"]
+    end
+    subgraph CAPA3["Capa 3 — Componentes visuales"]
+        P["PantallaMapa<br/>(padre / orquestador)"]
+        F["FiltroCategorias"]
+        MP["MapaPuntos"]
+        LP["ListaPuntos"]
+        DP["DetallePunto"]
+        E["Estados: Carga / Vacio / Error"]
+    end
+    M -->|"respuesta cruda"| S
+Diagrama Mermaid (código fuente) (continuación)
+    S --> V
+    C --> V
+    V -->|"puntosOriginales o error tipado"| H0
+    H0 --> H1
+    H1 --> H2
+    H1 --> H3
+    H0 --> P
+    H2 --> P
+    H3 --> P
+    P -->|"props: puntosFiltrados"| MP
+    P -->|"props: puntosFiltrados"| LP
+    P -->|"props: categoriaActiva"| F
+    P -->|"props: puntoSeleccionado"| DP
+    P -->|"props: estado"| E
+    F -.->|"callback onSeleccionarCategoria"| H2
+    LP -.->|"callback onSeleccionarPunto(id)"| H3
+    MP -.->|"callback onSeleccionarPunto(id)"| H3
+    DP -.->|"callback onCerrarDetalle"| H3
+Lectura del diagrama: las flechas sólidas bajan datos; las punteadas suben eventos. Ninguna flecha punteada sale de
+un componente hacia el servicio: los eventos terminan en un hook.
+4. Estructura de carpetas propuesta (responsabilidades)
+Los nombres son propuestas de documentación; este taller no crea estos archivos.
+Estructura / texto (parte 1)
+
+
+===== PAGINA 18 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 18
+src/
+├── app/                          # Expo Router: pantallas (rutas)
+│   ├── _layout.js                # Configuración base de navegación / tema
+│   └── index.js                  # PantallaMapa: entrada de la app y orquestador
+├── services/
+│   └── puntosServicio.js         # Único acceso a la fuente (mock hoy, API después)
+├── hooks/
+│   ├── usePuntos.js              # Colección original + acción consultar
+│   ├── useEstadoConsulta.js      # cargando / listo / error / sinResultados
+│   ├── useFiltroCategoria.js     # categoriaActiva + colección filtrada
+│   ├── usePuntoSeleccionado.js   # idSeleccionado + puntoSeleccionado
+│   └── useValidacionPuntos.js    # Reglas de validación de puntos y coordenadas
+├── utils/
+│   ├── validarRespuesta.js       # Interpretación del envelope y normalización
+│   └── constantes.js             # Categorías, mensajes, rangos de coordenadas
+├── components/
+│   ├── mapa/
+│   │   ├── MapaPuntos.js         # Renderiza marcadores
+│   │   └── MarcadorPunto.js      # Un marcador por punto válido
+│   ├── puntos/
+│   │   ├── ListaPuntos.js        # Ordena y representa la colección filtrada
+│   │   └── TarjetaPunto.js       # Tarjeta compacta de un punto
+│   ├── filtros/
+│   │   ├── FiltroCategorias.js   # Barra de categorías + opción Todos
+│   │   └── ChipCategoria.js      # Un chip por categoría
+│   ├── detalle/
+│   │   └── DetallePunto.js       # Vista completa del punto seleccionado
+│   └── estados/
+Estructura / texto (continuación)
+│       ├── EstadoCarga.js
+│       ├── EstadoVacio.js
+│       └── EstadoError.js
+└── styles/
+    └── tema.js                   # Colores, espaciados y tipografía por categoría
+Carpeta
+Responsabilidad
+Depende de
+Es dependida por
+app/
+Componer la pantalla y conectar hooks con
+componentes; define la navegación.
+hooks/, components/,
+styles/
+Ninguna (es la raíz).
+services
+/
+Obtener y validar datos; convertir fallos en errores
+tipados.
+utils/
+hooks/
+hooks/
+Estado y reglas de negocio; exponer acciones.
+services/, utils/
+app/
+utils/
+Funciones puras de validación y constantes
+compartidas.
+Ninguna
+services/, hooks/,
+components/
+componen
+ts/
+Presentación y eventos; sin lógica de negocio.
+Props + styles/
+app/
+styles/
+Tema visual centralizado (colores por categoría,
+tamaños).
+Ninguna
+components/, app/
+5. Qué cambia al pasar de mock a API REST real
+Elemento
+Con mock (actual)
+Con API REST (futuro)
+Cambia?
+Fuente
+Archivo local
+puntos.mock.js
+Endpoint HTTP (por ejemplo GET /puntos)
+Sí
+puntosServicio
+Lee la respuesta
+simulada
+Realiza petición HTTP, controla tiempo de
+espera y códigos
+Sí — único módulo obligatorio a
+cambiar
+validarRespuesta
+Valida el envelope
+simulado
+Valida el mismo contrato (se conserva)
+No (se amplía con errores HTTP)
+Errores
+error del envelope
+Errores de red/HTTP se mapean al mismo error
+tipado
+Parcial (en el servicio)
+Hooks
+Reciben datos ya
+normalizados
+Reciben exactamente lo mismo
+No
+Props y callbacks
+Idénticos
+Idénticos
+No
+
+
+===== PAGINA 19 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 19
+Elemento
+Con mock (actual)
+Con API REST (futuro)
+Cambia?
+Componentes y
+mockups
+Idénticos
+Idénticos
+No
+Reglas de negocio (RN)
+Idénticas
+Idénticas
+No
+Información adicional
+requerida
+—
+URL base, autenticación, contrato OpenAPI,
+códigos de error, paginación, límites, CORS
+Ver 10-reflexion-final.md,
+pregunta 7
+Conclusión: la migración es un cambio de adaptador de fuente, no una reescritura de la aplicación. Por eso la capa
+de servicios se diseña con una interfaz estable: consultarPuntos() devuelve siempre «puntos validados o error
+tipado».
+6. Ventajas de la separación
+Ventaja
+Explicación concreta para este taller
+Sustituibilidad
+El mock se cambia por REST sin tocar hooks ni pantallas.
+Un único punto de verdad
+El envelope se interpreta una vez; no hay componentes que lean status por su
+cuenta.
+Pruebas focalizadas
+Se pueden probar reglas de filtro y selección sin tener que renderizar el mapa.
+Reutilización
+TarjetaPunto y ChipCategoria sirven tanto en la lista principal como en la
+pantalla «sin resultados».
+Mantenimiento
+Si cambia el formato de coordenadas, se ajusta validarRespuesta, no los 12
+componentes.
+Claridad de responsabilidades
+Se puede responder «quién administra el punto seleccionado» sin abrir código: el
+hook usePuntoSeleccionado, propagado por PantallaMapa.
+Cumplimiento de la regla del taller
+El documento pueda entregarse a otro desarrollador sin que tenga que inventar
+estructura ni procesos.
+7. Trazabilidad
+Cubre los Entregables 3 y 4 y responde las preguntas de las secciones 4.1, 4.2 y 4.3 del PDF. Sus decisiones se
+materializan en:
+• 04-inventario-hooks-y-componentes.md: inventario concreto de hooks y componentes.
+• 05-comunicacion-padre-hijo.md: props/callbacks entre esas capas.
+• 06-logica-negocio-y-reglas.md: reglas que viven en los hooks.
+• 08-diagramas-tecnicos.md: diagrama 1 (arquitectura general) y 2 (árbol de componentes).
+
+
+===== PAGINA 20 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 20
+04 — Inventario de hooks y de componentes
+Fase 3.2 y 3.3. Entregables 5 y 6: inventario de hooks y sus responsabilidades + inventario de componentes y
+árbol jerárquico. Regla del taller: NO PROGRAMAR. No se entrega código de los hooks ni de los componentes.
+Solo tablas, árbol y justificaciones. Referencia: 03-arquitectura-por-capas.md define las capas; los datos son el
+dataset EJEMPLO / SIMULADO de 00-nota-materia-prima-y-dataset-simulado.md.
+1. Inventario de hooks propuestos (sin código)
+Hook
+propuesto
+Responsabilidad
+Estado que administra
+Quién lo utiliza
+useEstadoC
+onsulta
+Controlar el ciclo de la consulta y
+traducir errores tipados a un estado de
+pantalla. Expone consultar y
+reintentar.
+estadoConsulta: cargando / listo
+/ error / sinResultados;
+mensajeError; mensajeServicio.
+usePuntos (internamente) y
+PantallaMapa (para elegir qué
+componente de estado mostrar).
+usePuntos
+Pedir los puntos al servicio, conservar
+la colección original intacta y
+entregarla a los demás hooks.
+puntosOriginales (arreglo
+inmutable de 15 puntos en el ejemplo);
+estaConsultando.
+PantallaMapa; alimenta a
+useFiltroCategoria y
+usePuntoSeleccionado.
+useValidac
+ionPuntos
+Aplicar las reglas RN-03 a RN-07: id
+único, categoría válida, coordenadas
+numéricas en rango, descripción
+opcional.
+puntosValidos,
+puntosSinUbicacion,
+advertencias.
+usePuntos (durante la normalización)
+y, solo para lectura del conteo,
+PantallaMapa.
+useFiltroC
+ategoria
+Filtrar desde la colección original,
+nunca desde la filtrada; gestionar
+«Todos» y detectar colección vacía.
+categoriaActiva (Todos o una de
+las cinco); puntosFiltrados;
+cantidadVisible.
+PantallaMapa; sus resultados llegan
+por props a MapaPuntos,
+ListaPuntos, FiltroCategorias y
+EstadoVacio.
+usePuntoSe
+leccionado
+Guardar solo el id seleccionado y
+recuperar el objeto completo desde la
+colección original; cerrar el detalle.
+idSeleccionado (null cuando no
+hay detalle); puntoSeleccionado
+(objeto o null).
+PantallaMapa; el objeto llega por
+props a DetallePunto. Los hijos solo
+llaman al callback.
+Nota sobre la cantidad: 5 hooks. Se decide separar useEstadoConsulta de usePuntos porque «cómo salió la consulta»
+y «qué puntos trajo» son responsabilidades distintas (envelope vs. data, ver 01). Se decide no crear un hook para el
+mapa ni para los filtros visuales: esos son componentes.
+1.1 Decisiones tomadas en la capa de hooks
+Decisión
+Justificación
+El filtro recibe la colección original
+Evita que cambiar varias veces de categoría encadene filtros y
+termine en cero resultados (RF05, RN-09).
+El detalle se recupera por id desde la original
+Permite mostrar el punto 7 aunque el filtro activo sea otro; evita
+enviar objetos duplicados por props.
+idSeleccionado vive en un hook, no en la tarjeta
+Si la tarjeta se desmonta al filtrar, el detalle no debe perder su
+punto: el estado está por encima.
+Los errores se tipan en el servicio y se interpretan en
+useEstadoConsulta.
+Así el mismo manejo sirve hoy para el mock y mañana para HTTP.
+Las reglas de negocio se centralizan en useValidacionPuntos y
+en la tabla RN de 06-logica-negocio-y-reglas.md.
+No se duplican en MapaPuntos ni en ListaPuntos.
+La interfaz se actualiza porque el padre recibe nuevo estado.
+El cambio de puntosFiltrados o idSeleccionado provoca
+nuevas props; los hijos no consultan nada por su cuenta.
+2. Inventario de componentes
+Compon
+ente
+Tipo
+Responsabilidad
+Padre
+Hijos
+Pantall
+aMapa
+Pantalla / orquestador
+Conectar hooks con componentes;
+conservar el estado global de la vista;
+decidir qué estado mostrar.
+Expo Router
+(app/index.js)
+MapaPuntos, ListaPuntos,
+FiltroCategorias,
+DetallePunto, EstadoCarga,
+EstadoVacio, EstadoError
+MapaPun
+tos
+Componente de
+visualización geográfica
+Dibujar marcadores para los puntos
+con coordenadas válidas; avisar al
+padre al tocar un marcador.
+PantallaMapa
+MarcadorPunto (uno por punto
+válido)
+
+
+===== PAGINA 21 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 21
+Compon
+ente
+Tipo
+Responsabilidad
+Padre
+Hijos
+Marcado
+rPunto
+Componente atómico
+Mostrar icono y id del punto;
+notificar selección con su id.
+MapaPuntos
+Ninguno
+ListaPu
+ntos
+Componente de
+colección
+Ordenar los puntos filtrados por id y
+representar uno por fila.
+PantallaMapa
+TarjetaPunto (una por punto)
+Tarjeta
+Punto
+Componente
+reutilizable
+Mostrar nombre, categoría, icono y
+referencia; notificar selección con su
+id.
+ListaPuntos
+Ninguno
+FiltroC
+ategori
+as
+Componente de control
+Mostrar las cinco categorías y
+«Todos»; resaltar la activa; notificar el
+cambio.
+PantallaMapa
+ChipCategoria (uno por opción)
+ChipCat
+egoria
+Componente atómico
+reutilizable
+Representar una opción de categoría
+con icono, etiqueta y estado
+seleccionado.
+FiltroCategor
+ias
+Ninguno
+Detalle
+Punto
+Componente de detalle
+Mostrar toda la información del punto
+seleccionado y ofrecer cierre.
+PantallaMapa
+Ninguno (podría subdividirse en
+CabeceraDetalle y BloqueUbicación
+en una iteración futura)
+EstadoC
+arga
+Componente de estado
+Indicar que la consulta está en curso.
+PantallaMapa
+Ninguno
+EstadoV
+acio
+Componente de estado
+Mostrar mensaje de sin resultados y
+acción «Ver todos».
+PantallaMapa
+FiltroCategorias (reutilizado)
+EstadoE
+rror
+Componente de estado
+Mostrar mensaje de error del
+envelope y acción «Reintentar».
+PantallaMapa
+Ninguno
+Total propuesto: 12 componentes (incluye la pantalla orquestadora y 3 componentes de estado).
+2.1 Props y callbacks previstos (nombres, sin código)
+Componente
+Props principales (entrada)
+Callback hacia el padre (salida)
+MapaPuntos
+puntosFiltrados, puntosSinUbicacion
+onSeleccionarPunto(id)
+MarcadorPunto
+punto (solo id, icono, categoria, nombre), seleccionado
+onSeleccionarPunto(id)
+ListaPuntos
+puntosFiltrados
+onSeleccionarPunto(id)
+TarjetaPunto
+punto (sin objeto completo del envelope), seleccionado
+onSeleccionarPunto(id)
+FiltroCategoria
+s
+categorias, categoriaActiva, cantidadVisible
+onSeleccionarCategoria(categori
+a)
+ChipCategoria
+categoria, icono, activo
+onPresionar(categoria)
+DetallePunto
+puntoSeleccionado (o null)
+onCerrarDetalle()
+EstadoVacio
+categoriaActiva
+onVerTodos()
+EstadoError
+mensajeError
+onReintentar()
+EstadoCarga
+mensajeServicio
+—
+3. Árbol jerárquico de componentes
+Estructura / texto
+app/index.js  →  PantallaMapa                         [orquestador; recibe hooks]
+├── FiltroCategorias                                 [control]
+│   └── ChipCategoria  × 6                           [5 categorías + "Todos"]
+├── MapaPuntos                                       [visualización]
+│   └── MarcadorPunto  × N                           [N = puntos con coordenadas válidas]
+├── ListaPuntos                                      [colección]
+│   └── TarjetaPunto   × N                           [N = puntos filtrados]
+├── EstadoCarga                                      [solo si estado = cargando]
+├── EstadoVacio                                      [solo si estado = sinResultados]
+│   └── FiltroCategorias                             [reutilizado para salir del filtro]
+├── EstadoError                                      [solo si estado = error]
+└── DetallePunto                                     [solo si idSeleccionado ≠ null]
+Representación Mermaid del mismo árbol (la versión formal está en 08-diagramas-tecnicos.md, diagrama 2):
+
+
+===== PAGINA 22 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 22
+Diagrama Mermaid (código fuente)
+flowchart TD
+    R["app/index.js (Expo Router)"] --> P["PantallaMapa"]
+    P --> F["FiltroCategorias"]
+    F --> CH["ChipCategoria × 6"]
+    P --> M["MapaPuntos"]
+    M --> MK["MarcadorPunto × N"]
+    P --> L["ListaPuntos"]
+    L --> T["TarjetaPunto × N"]
+    P --> EC["EstadoCarga"]
+    P --> EV["EstadoVacio"]
+    EV --> F2["FiltroCategorias (reutilizado)"]
+    P --> EE["EstadoError"]
+    P --> D["DetallePunto"]
+4. Justificación del número de componentes
+Grupo
+Cantidad
+Por qué ese número y no otro
+Pantalla orquestadora
+1
+Debe existir un único dueño de props: PantallaMapa. Sin él, cada hijo tendría que
+consultar hooks por su cuenta.
+Mapa y marcador
+2
+El mapa administra la capa de marcadores; separar MarcadorPunto permite probar la
+lógica de selección de un punto sin renderizar el mapa completo.
+Lista y tarjeta
+2
+Igual criterio: ListaPuntos ordena y repite; TarjetaPunto es la unidad reutilizable y es
+la que dispara el Escenario B.
+Filtros
+2
+FiltroCategorias gestiona la barra y el estado activo; ChipCategoria evita repetir la
+presentación de cada opción (6 instancias en el ejemplo).
+Detalle
+1
+Una sola vista de detalle; dividirla en más componentes en el MVP añadiría props sin
+beneficio. Se documenta como división futura.
+Estados
+3
+Carga, vacío y error son situaciones distintas (RF07/RF08/RF09) con acciones diferentes; un
+único «estado genérico» ocultaría esa diferencia.
+Total
+12
+Suficiente para cubrir los 11 RF con una responsabilidad principal por componente; inferior
+a 12 obligaría a que algún componente hiciera dos cosas distintas (por ejemplo, mapa +
+lista), y superior añadiría capas sin funcionalidad nueva.
+Componentes reutilizables: TarjetaPunto, ChipCategoria, EstadoCarga, EstadoVacio, EstadoError, FiltroCategorias.
+Componentes con estado local permitido: ChipCategoria (feedback momentáneo de pulsación) y PantallaMapa
+(altura del panel de lista). No se permite estado local para idSeleccionado, categoriaActiva ni los puntos: esos viven
+en hooks.
+5. Trazabilidad
+Cubre los Entregables 5 y 6. Se apoya en el Entregable 4 (03-arquitectura-por-capas.md) y alimenta:
+• 05-comunicacion-padre-hijo.md: usa exactamente estos nombres de props y callbacks.
+• 07-mockups-y-experiencia-usuario.md: cada pantalla se compone de estos componentes.
+• 08-diagramas-tecnicos.md (diagrama 2): árbol derivado de esta sección.
+• 09-mvp-moscow-y-plan.md: estimaciones por componente/hook.
+
+
+===== PAGINA 23 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 23
+05 — Comunicación entre componentes: padre e hijo
+Fase 4. Entregable 7: diagramas de comunicación padre→hijo e hijo→padre (además de los diagramas de
+procesos, reforzados en 08-diagramas-tecnicos.md). Regla del taller: NO PROGRAMAR. Los diagramas y las tablas
+son documentación; no hay código ejecutable. Datos: dataset EJEMPLO / SIMULADO de
+00-nota-materia-prima-y-dataset-simulado.md. Los 15 puntos, el punto 7 «Café Rodante Boyacá» y la categoría
+hidratacion son ejemplos inventados.
+1. Principios de comunicación acordados
+Principio
+Explicación
+El padre tiene el estado
+PantallaMapa recibe el estado de los hooks y es el único dueño de
+puntosOriginales, puntosFiltrados, categoriaActiva e idSeleccionado.
+Los datos bajan por props
+El padre entrega valores inmutables a los hijos; los hijos no consultan el servicio
+(pregunta A-5).
+Los eventos suben por callbacks
+El hijo llama a una función que recibió como prop, pasando el identificador, no el
+objeto completo.
+El id es la moneda de cambio
+Un número entero es estable, pequeño y permite recuperar el objeto desde la
+colección original.
+El hijo es presentacional
+No filtra, no interpreta status, no decide qué punto mostrar.
+El detalle se cierra desde el padre
+El hijo avisa; el padre limpia idSeleccionado y deja de renderizar el detalle.
+2. Escenario A — Visualización de los 15 puntos (padre → hijo)
+Situación: la aplicación recibe la colección de 15 puntos (EJEMPLO) y debe presentarla en mapa y lista.
+2.1 Respuestas a las 8 preguntas del escenario A
+#
+Pregunta
+Respuesta
+1
+¿Qué componente obtiene o recibe la colección?
+PantallaMapa, a través del hook usePuntos, que a su vez recibe
+los datos validados del servicio.
+2
+¿Qué componente presenta los puntos?
+MapaPuntos (marcadores) y ListaPuntos (tarjetas), ambos hijos
+directos de la pantalla.
+3
+¿Cómo se transmite la colección al hijo?
+Mediante la prop puntosFiltrados, que el padre entrega a
+ambos componentes. Al inicio, esa colección es la original
+completa (15 puntos).
+4
+¿Qué información recibe el componente individual?
+TarjetaPunto recibe un objeto punto con id, nombre,
+categoria, icono, referencia y, opcionalmente,
+descripcion; MarcadorPunto recibe id, icono, categoria y
+nombre. Ninguno recibe el envelope.
+5
+¿El hijo consulta nuevamente el servicio?
+No. Consultar en cada tarjeta produciría 15 peticiones y acoplaría
+la vista al mock.
+6
+¿Qué mecanismo usa el padre para entregar datos?
+Props inmutables de lectura; el hijo solo las muestra.
+7
+¿Qué pasa cuando cambia la colección recibida?
+El padre recalcula puntosFiltrados, pasa una nueva prop y los
+hijos se redibujan. La colección original queda intacta.
+8
+¿Cómo se identifica cada elemento de la lista?
+Por el campo id (clave única). En el ejemplo, del 1 al 15; nunca por
+la posición del arreglo, porque el filtro cambia las posiciones.
+2.2 Diagrama de comunicación padre → hijo
+Diagrama Mermaid (código fuente)
+
+
+===== PAGINA 24 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 24
+flowchart TD
+    S["Servicio: puntos validados (15, EJEMPLO)"] --> H["usePuntos / useValidacionPuntos"]
+    H --> P["PantallaMapa (padre, dueño del estado)"]
+    P -->|"props: puntosFiltrados"| M["MapaPuntos"]
+    P -->|"props: puntosFiltrados"| L["ListaPuntos"]
+    P -->|"props: puntosSinUbicacion"| M
+    P -->|"props: categoriaActiva + cantidadVisible"| F["FiltroCategorias"]
+    M -->|"props: punto (id, icono, categoria, nombre)"| MK["MarcadorPunto × N"]
+    L -->|"props: punto (id, nombre, categoria, icono, referencia)"| T["TarjetaPunto × 15"]
+    MK -.->|"NO consulta el servicio"| X["(sin flecha de datos)"]
+    T -.->|"NO consulta el servicio"| X
+Lectura: toda flecha sólida baja desde el padre. Las tarjetas y los marcadores son hojas: no tienen hijos ni acceso a
+datos.
+3. Escenario B — Selección del punto 7 «Café Rodante Boyacá» (hijo → padre)
+Situación: el usuario toca la tarjeta o el marcador del punto 7 (EJEMPLO) y se abre su detalle.
+3.1 Respuestas a las 10 preguntas del escenario B
+#
+Pregunta
+Respuesta
+1
+¿Qué componente detecta la selección?
+TarjetaPunto o MarcadorPunto (el que el usuario tocó).
+Ambos comparten el mismo contrato de callback.
+2
+¿Cómo informa al padre?
+Llamando a la prop onSeleccionarPunto con el valor 7.
+3
+¿Qué mecanismo envía información del hijo al padre?
+Un callback recibido como prop: el padre define la acción, el hijo
+solo la dispara.
+4
+¿Objeto completo o solo identificador?
+Solo el id. Enviar el objeto duplicaría datos y generaría
+inconsistencia si la colección se actualiza.
+5
+¿Quién conserva el punto seleccionado?
+El padre (PantallaMapa), mediante el hook
+usePuntoSeleccionado, que guarda idSeleccionado = 7.
+6
+¿Cómo se recupera el objeto a partir del id?
+El hook busca en puntosOriginales el elemento cuyo id
+coincide con 7 y expone puntoSeleccionado.
+7
+¿Qué componente recibe el punto para el detalle?
+DetallePunto, por la prop puntoSeleccionado.
+8
+¿Cómo se cierra el detalle?
+El usuario pulsa «Cerrar» o usa el gesto/ botón de retroceso; el
+componente avisa al padre.
+9
+¿Cómo se comunica el cierre?
+Con el callback onCerrarDetalle(); el padre limpia
+idSeleccionado y desmonta DetallePunto.
+10
+¿Si se selecciona otro punto con el detalle abierto?
+El nuevo id sobrescribe al anterior; se recupera el otro objeto y
+el detalle muestra la información nueva sin pasar por un estado
+«cerrado» intermedio.
+3.2 Diagrama de secuencia hijo → padre y presentación del detalle
+Diagrama Mermaid (código fuente)
+
+
+===== PAGINA 25 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 25
+sequenceDiagram
+    actor U as Usuario
+    participant T as TarjetaPunto / MarcadorPunto (hijo)
+    participant P as PantallaMapa (padre)
+    participant H as usePuntoSeleccionado
+    participant D as DetallePunto (hijo)
+    U->>T: toca el punto id=7 (EJEMPLO)
+    T->>P: callback onSeleccionarPunto(7)
+    P->>H: seleccionar(7)
+    H->>H: buscar id=7 en puntosOriginales
+    H-->>P: puntoSeleccionado = "Café Rodante Boyacá"
+    P->>D: props puntoSeleccionado
+    D-->>U: nombre, categoria hidratacion, icono, descripcion, ubicacion, referencia
+    U->>D: pulsa "Cerrar"
+    D->>P: callback onCerrarDetalle()
+    P->>H: cerrarDetalle()
+    H-->>P: idSeleccionado = null
+    P-->>D: desmontar detalle
+    P-->>U: vuelve a verse mapa + lista con el filtro activo
+4. Escenario C — Comunicación del filtro por hidratacion
+Situación: el usuario selecciona la categoría hidratacion (EJEMPLO). El resultado esperado son 4 puntos: ids 1, 6, 7 y
+12.
+4.1 Respuestas a las 11 preguntas del escenario C
+#
+Pregunta
+Respuesta
+1
+¿Qué componente presenta las opciones?
+FiltroCategorias, auxiliado por ChipCategoria para cada
+opción.
+2
+¿Quién detecta el cambio?
+ChipCategoria detecta el toque y lo reenvía a
+FiltroCategorias, que llama al callback del padre.
+3
+¿Cómo se comunica la selección al padre?
+Con onSeleccionarCategoria("hidratacion").
+4
+¿Dónde se ejecuta la lógica de filtrado?
+En el hook useFiltroCategoria, no en el componente de
+filtros ni en la lista.
+5
+¿Qué información necesita la función de filtrado?
+La colección original de puntos y la categoría elegida;
+opcionalmente el enumerado de categorías válidas.
+6
+¿Cómo se obtiene una colección nueva?
+Recorriendo la original y conservando los puntos cuya
+categoria coincide con hidratacion; se produce un arreglo
+nuevo sin mutar el original (RN-09).
+7
+¿Qué componente recibe los resultados?
+MapaPuntos y ListaPuntos, por la prop puntosFiltrados;
+FiltroCategorias recibe el contador.
+8
+¿Cómo se actualiza la interfaz?
+El padre pasa nuevas props; el mapa redibuja 4 marcadores y la
+lista 4 tarjetas. EstadoVacio aparece solo si el arreglo resultante
+está vacío.
+9
+¿Qué pasa con «Todos»?
+El hook restaura la colección original completa (15) sin volver a
+consultar el servicio; se limpia categoriaActiva.
+10
+¿Si el filtro no encuentra coincidencias?
+Se muestra el estado «sin resultados» con mensaje y botón «Ver
+todos». No es un error (RN-13).
+11
+¿Si había un punto seleccionado y cambia el filtro?
+Si el punto sigue en la nueva colección, el detalle se mantiene; si
+no, usePuntoSeleccionado limpia idSeleccionado y se
+cierra el detalle (RN-12).
+4.2 Diagrama de comunicación del filtro y flujo de actualización
+Diagrama Mermaid (código fuente)
+
+
+===== PAGINA 26 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 26
+flowchart TD
+    U["Usuario toca chip 'hidratacion'"] --> CH["ChipCategoria"]
+    CH -->|"onPresionar('hidratacion')"| FC["FiltroCategorias"]
+    FC -->|"onSeleccionarCategoria('hidratacion')"| P["PantallaMapa (padre)"]
+    P --> H["useFiltroCategoria"]
+    OR["puntosOriginales (15, inmutable)"] --> H
+    H -->|"comparar categoria por igualdad exacta normalizada"| R["puntosFiltrados = ids 1, 6, 7, 12
+    (EJEMPLO)"]
+    R --> M["MapaPuntos: 4 marcadores"]
+    R --> L["ListaPuntos: 4 tarjetas"]
+    R -->|"cantidadVisible = 4"| FC
+    R --> V{"¿cantidadVisible = 0?"}
+    V -- "sí" --> E["EstadoVacio: 'No hay puntos para esta categoría' + Ver todos"]
+    V -- "no" --> M
+    E -->|"onVerTodos()"| P
+    P -->|"cambiarCategoria('Todos')"| H
+    H --> OR
+Colección original vs. filtrada:
+Aspecto
+puntosOriginales
+puntosFiltrados
+Origen
+Resultado validado del servicio
+Resultado de aplicar categoriaActiva
+Cantidad inicial (EJEMPLO)
+15
+15 (con «Todos»)
+Con hidratacion
+(EJEMPLO)
+Sigue siendo 15
+4 (ids 1, 6, 7, 12)
+Se muta
+Nunca
+Se recalcula en cada cambio
+Usada por
+Detalle (búsqueda por id) y filtrado
+Mapa, lista y contador
+Si se pierde
+No se puede restaurar ni consultar el detalle de un punto
+filtrado fuera de vista
+Se puede volver a generar desde la original
+5. Cierre del detalle y cambios de filtro: resumen de decisiones
+Situación
+Acción del hijo
+Acción del padre / hook
+Resultado visible
+Toca punto 7
+onSeleccionarPunto(7)
+Guarda idSeleccionado; recupera objeto
+Detalle de «Café
+Rodante Boyacá»
+Pulsa «Cerrar»
+onCerrarDetalle()
+idSeleccionado = null
+Vuelve a mapa y lista
+Selecciona otro punto con detalle
+abierto
+onSeleccionarPunto(nue
+voId)
+Sobrescribe idSeleccionado
+El detalle cambia de
+contenido
+Cambia a hidratacion con el
+punto 7 abierto
+onSeleccionarCategoria
+("hidratacion")
+El punto 7 sí coincide: se mantiene
+Detalle sigue visible
+Cambia a mantenimiento con el
+punto 7 abierto
+onSeleccionarCategoria
+("mantenimiento")
+El punto 7 no coincide: se limpia
+idSeleccionado (RN-12)
+Detalle se cierra
+6. Trazabilidad
+Cubre el Entregable 7 (comunicación padre-hijo e hijo-padre) y refuerza el Entregable 9 con el flujo de filtrado. Se
+apoya en:
+• 04-inventario-hooks-y-componentes.md: nombres de props y callbacks.
+• 01-analisis-datos-y-diccionario.md: uso del id.
+• 06-logica-negocio-y-reglas.md: RN-09, RN-11, RN-12, RN-13.
+• 08-diagramas-tecnicos.md: diagramas 3, 4 y 5 formalizan estos flujos.
+
+
+===== PAGINA 27 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 27
+06 — Lógica de negocio y reglas
+Fase 5. Entregable 8: descripción de la lógica de negocio y reglas de validación; Entregable 9 (parte): diagramas
+de procesos y secuencias mediante flujos y pseudocódigo. Regla del taller: NO PROGRAMAR. El pseudocódigo
+de abajo es texto descriptivo en lenguaje natural estructurado, no código ejecutable. No se crean archivos
+.js/.tsx. Datos: dataset EJEMPLO / SIMULADO de 00-nota-materia-prima-y-dataset-simulado.md (15 puntos;
+punto 7 «Café Rodante Boyacá»; hidratacion con 4 puntos).
+1. Los siete procesos
+Cada proceso se describe con entrada, reglas, procesamiento y resultado, tal como pide el PDF.
+Proceso
+Entrada
+Reglas aplicadas
+Procesamiento (resumen)
+Resultado
+P1 Cargar
+puntos
+Respuesta simulada (envelope
+con status, mensaje, error,
+data).
+RN-01, RN-02, RN-03,
+RN-04, RN-05, RN-06,
+RN-14
+Verificar envelope → leer
+status → si es error, convertir
+en error tipado; si es éxito,
+validar cada punto y
+normalizar categorías.
+puntosOriginales (15 en el
+ejemplo) y estado listo; o
+estado error con mensaje.
+P2
+Mostrar
+puntos
+puntosOriginales o
+puntosFiltrados.
+RN-05, RN-07, RN-10
+Recorrer la colección; separar
+puntos con coordenadas
+válidas para el mapa; ordenar
+por id para la lista; contar
+visibles.
+Marcadores en mapa +
+tarjetas en lista + contador «N
+puntos».
+P3 Filtrar
+puntos
+Colección original + categoría
+elegida.
+RN-04, RN-08, RN-09,
+RN-12, RN-13
+Comparar categoria del
+punto con la categoría activa
+en minúsculas y sin tildes;
+construir arreglo nuevo;
+decidir si el detalle sigue
+vigente.
+puntosFiltrados (p. ej. 4
+puntos para hidratacion) y
+estado listo o
+sinResultados.
+P4 Selecci
+onar
+punto
+id enviado por el hijo (p. ej. 7).
+RN-11
+Validar que el id exista en la
+colección original; guardar
+idSeleccionado; recuperar
+el objeto.
+puntoSeleccionado listo
+para el detalle; o aviso si el id
+no existe.
+P5
+Consultar
+detalle
+puntoSeleccionado.
+RN-06, RN-07, RN-11
+Tomar todos los campos del
+objeto; si descripcion está
+ausente, usar texto alternativo;
+si no hay coordenadas,
+mostrar aviso textual.
+Pantalla de detalle completa y
+coherente.
+P6 Limpiar
+filtros
+Acción «Ver todos» / «Todos».
+RN-10, RN-12
+Restaurar
+puntosOriginales como
+colección visible; fijar
+categoriaActiva = Todos;
+cerrar detalle si aplica.
+Los 15 puntos visibles otra vez,
+sin nueva consulta al servicio.
+P7
+Gestionar
+estados
+Resultado de P1, tamaño de
+puntosFiltrados, errores.
+RN-02, RN-13, RN-14
+Clasificar la situación en
+cargando, listo, error o
+sinResultados; exponer la
+acción de reintento o de ver
+todos.
+Un único estado que decide
+qué componente se renderiza
+(EstadoCarga,
+EstadoError, EstadoVacio
+o mapa/lista).
+2. Pseudocódigo de los procesos (texto, NO código ejecutable)
+P1 — Cargar puntos
+Estructura / texto
+
+
+===== PAGINA 28 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 28
+PROCESO CargarPuntos
+  ENTRADA: respuestaMock (envelope)
+  PASO 1: Si respuestaMock es nulo o no tiene las cuatro claves esperadas
+            -> ENTREGAR error tipado FORMATO_INVALIDO
+  PASO 2: Leer status
+            - Si status no es exitoso -> ENTREGAR error tipado con mensaje y contenido de error
+            - Si status es exitoso, continuar
+  PASO 3: Leer mensaje y guardarlo como mensaje del servicio
+  PASO 4: Si data no es una colección -> ENTREGAR error tipado FORMATO_INVALIDO
+  PASO 5: Si data está vacía -> ENTREGAR colección vacía y estado sinResultados
+  PASO 6: Para cada punto de data:
+            6.1 Verificar id único y positivo
+            6.2 Verificar nombre y categoria no vacíos
+            6.3 Normalizar categoria a minúsculas sin tildes
+            6.4 Validar par ubicacion.latitud / ubicacion.longitud
+            6.5 Si descripcion está ausente, marcar para texto alternativo (no descartar)
+            6.6 Agregar el punto a puntosOriginales o a la lista de advertencias
+  PASO 7: ENTREGAR puntosOriginales + advertencias + estado listo
+FIN PROCESO
+P2 — Mostrar puntos
+Estructura / texto
+PROCESO MostrarPuntos
+  ENTRADA: colección a mostrar (original o filtrada), puntosSinUbicacion
+  PASO 1: Ordenar la colección por id ascendente
+  PASO 2: Para cada punto con coordenadas válidas -> crear un marcador
+  PASO 3: Para cada punto sin coordenadas -> omitir marcador y contarlo en el aviso
+  PASO 4: Para cada punto -> crear una tarjeta con nombre, icono, categoria y referencia
+  PASO 5: ENTREGAR marcadores, tarjetas, contador de visibles y aviso de sin ubicación
+FIN PROCESO
+P3 — Filtrar puntos
+Estructura / texto
+PROCESO FiltrarPuntos
+  ENTRADA: puntosOriginales, categoriaSolicitada
+  PASO 1: Si categoriaSolicitada es "Todos" -> ENTREGAR copia de puntosOriginales
+  PASO 2: Normalizar categoriaSolicitada
+  PASO 3: Crear colección nueva vacía
+  PASO 4: Para cada punto de puntosOriginales:
+            Si categoria del punto = categoriaSolicitada -> agregar a la colección nueva
+  PASO 5: Si la colección nueva está vacía -> ENTREGAR estado sinResultados
+  PASO 6: Si hay un idSeleccionado y su punto no está en la colección nueva
+            -> pedir a usePuntoSeleccionado que lo limpie
+  PASO 7: ENTREGAR colección nueva + estado listo/sinResultados + cantidadVisible
+FIN PROCESO
+P4 y P5 — Seleccionar punto y consultar detalle
+Estructura / texto
+PROCESO SeleccionarPunto
+  ENTRADA: id enviado por TarjetaPunto o MarcadorPunto
+  PASO 1: Buscar en puntosOriginales el punto cuyo id = id recibido
+  PASO 2: Si no se encuentra -> ENTREGAR aviso y no abrir detalle
+  PASO 3: Guardar idSeleccionado
+  PASO 4: ENTREGAR puntoSeleccionado al componente DetallePunto
+FIN PROCESO
+PROCESO ConsultarDetalle
+  ENTRADA: puntoSeleccionado
+  PASO 1: Tomar nombre, categoria e icono para la cabecera
+  PASO 2: Si descripcion existe y no está vacía -> usarla
+            Si no -> usar "Sin descripción disponible" (texto controlado)
+  PASO 3: Si ubicacion es válida -> mostrar latitud y longitud como texto
+            Si no -> mostrar "Ubicación no disponible"
+  PASO 4: Mostrar referencia
+  PASO 5: ENTREGAR vista de detalle
+FIN PROCESO
+
+
+===== PAGINA 29 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 29
+P6 y P7 — Limpiar filtros y gestionar estados
+Estructura / texto
+PROCESO LimpiarFiltros
+  ENTRADA: acción "Ver todos"
+  PASO 1: categoriaActiva := "Todos"
+  PASO 2: puntosFiltrados := copia de puntosOriginales
+  PASO 3: Si hay detalle abierto -> cerrarlo
+  PASO 4: ENTREGAR colección completa y estado listo
+FIN PROCESO
+PROCESO GestionarEstados
+  ENTRADA: fase de la consulta, resultado del filtro, errores
+  PASO 1: Si la consulta está en curso -> estado cargando
+  PASO 2: Si hubo error de consulta -> estado error (con mensaje y reintento)
+  PASO 3: Si la consulta terminó pero la colección visible está vacía -> estado sinResultados
+  PASO 4: En cualquier otro caso -> estado listo
+  PASO 5: ENTREGAR el estado al padre para que elija el componente visual
+FIN PROCESO
+3. Tabla de reglas de negocio (RN)
+Código
+Regla
+Entrada que la dispara
+Resultado
+Relación
+RN-01
+La respuesta debe ser un envelope con
+status, mensaje, error y data.
+Cualquier respuesta del
+servicio.
+Si falta alguna clave, se rechaza como
+FORMATO_INVALIDO.
+RF01,
+RNF03
+RN-02
+Solo status = "success" permite
+procesar data.
+Envelope recibido.
+Con error, se muestra pantalla de error;
+nunca se dibujan puntos.
+RF08
+RN-03
+id debe ser entero positivo y único.
+Validación de cada punto.
+Duplicado o inválido → se conserva el
+primero y se registra advertencia.
+RF01,
+diccionario
+RN-04
+categoria debe pertenecer al
+enumerado acordado (hidratacion,
+alimentacion, descanso,
+mantenimiento, atractivo).
+Validación y filtrado.
+Fuera del enumerado → se etiqueta
+como «otra» y no coincide con filtros
+conocidos.
+RF05
+RN-05
+latitud  [-90, 90] y longitud [-180, 180], ambos numéricos y
+presentes.
+Validación de ubicacion.
+Si falla, el punto pasa a
+puntosSinUbicacion.
+RF02
+RN-06
+descripcion es opcional; su ausencia
+no elimina el punto.
+Detalle de un punto.
+Se muestra «Sin descripción
+disponible»; no se inventa texto.
+RF04
+RN-07
+Un punto sin coordenadas válidas no se
+dibuja en el mapa, pero sí aparece en la
+lista.
+Puntos sin ubicación.
+Marcador omitido + aviso en la interfaz;
+nunca (0,0).
+RF02, RF03
+RN-08
+El filtro compara categoria por
+igualdad exacta después de normalizar
+(minúsculas, sin tildes).
+Selección de categoría.
+hidratacion → ids 1, 6, 7, 12
+(EJEMPLO).
+RF05
+RN-09
+La colección original nunca se muta; el
+filtrado crea una colección nueva.
+Cambio de categoría.
+Se puede restaurar «Todos» y consultar
+cualquier detalle por id.
+RF06,
+pregunta 2
+RN-10
+La opción «Todos» restaura la original
+sin nueva consulta.
+Acción «Ver todos».
+15 puntos visibles (EJEMPLO).
+RF06
+RN-11
+El detalle se obtiene buscando el id en
+puntosOriginales.
+onSeleccionarPunto(i
+d).
+id = 7 → «Café Rodante Boyacá».
+RF04,
+Escenario B
+RN-12
+Al cambiar el filtro, si el punto
+seleccionado ya no coincide, se cierra el
+detalle.
+Cambio de categoría con
+detalle abierto.
+idSeleccionado = null; si coincide,
+se mantiene.
+RF05,
+pregunta
+C-11
+RN-13
+Colección vacía significa «sin
+resultados», no error.
+data vacío o filtro sin
+coincidencias.
+EstadoVacio con mensaje y «Ver
+todos».
+RF09
+RN-14
+Todo fallo se convierte en error tipado y
+ofrece reintento.
+Error de envelope o de
+consulta.
+EstadoError con mensaje y botón
+«Reintentar».
+RF08
+RN-15
+El orden de presentación es por id
+ascendente.
+Mostrar mapa/lista.
+Orden estable y predecible en los 15
+puntos.
+RF02, RF03
+4. Validación de coordenadas (regla RN-05 en detalle)
+
+
+===== PAGINA 30 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 30
+Comprobación
+Criterio
+Acción si falla
+Presencia
+ubicacion existe y contiene latitud y
+longitud.
+Punto marcado como sin ubicación (RN-07).
+Tipo
+Ambos valores son numéricos, no texto y no
+nulos.
+Punto marcado como sin ubicación.
+Rango de latitud
+-90 ≤ latitud ≤ 90.
+Punto marcado como sin ubicación.
+Rango de longitud
+-180 ≤ longitud ≤ 180.
+Punto marcado como sin ubicación.
+Coherencia geográfica (opcional, solo
+advertencia)
+En el ejemplo, los puntos están en Boyacá:
+latitud aproximada 5.0–6.0 y longitud
+aproximada -74.0 a -72.8.
+No bloquea; genera una advertencia para
+revisión porque el PDF no define cobertura
+oficial.
+Por qué no basta con que existan: un valor 0 en ambos campos es numérico y está en rango, pero ubica el punto en
+el océano. Por eso se valida el par, no cada número por separado, y se prefiere omitir el marcador antes que mostrar
+una ubicación falsa.
+5. Respuestas a las 10 preguntas de profundización
+#
+Pregunta del PDF
+Respuesta
+1
+¿Diferencia entre colección original y filtrada?
+La original es el resultado validado del servicio (15 puntos,
+EJEMPLO) y nunca cambia; la filtrada es un arreglo nuevo
+calculado a partir de ella según categoriaActiva (4 puntos
+con hidratacion, EJEMPLO).
+2
+¿Por qué no perder la original al filtrar?
+Porque permite restaurar «Todos» sin consultar de nuevo,
+recuperar el detalle de un punto que ya no está visible y
+volver a filtrar por otra categoría sin acumular filtros.
+3
+¿Condiciones para visualizar un punto en el mapa?
+Punto válido (RN-03, RN-04) + ubicacion presente con
+latitud y longitud numéricas en rango (RN-05) + pertenecer a
+la colección filtrada actual.
+4
+¿Cómo se valida que las coordenadas sean correctas?
+Ver sección 4: presencia del par, tipo numérico, rangos
+[-90,90] y [-180,180], y advertencia opcional de coherencia
+con el área de ejemplo.
+5
+¿Cómo se determina que dos puntos pertenecen a la misma
+categoría?
+Comparando el valor normalizado de categoria
+(minúsculas, sin tildes) con igualdad exacta; p. ej. ids 1, 6, 7 y
+12 comparten hidratacion.
+6
+¿Qué si la categoría seleccionada no existe?
+Si está fuera del enumerado, RN-04 la trata como «otra» y no
+hay coincidencias conocidas: se muestra EstadoVacio
+(RN-13), no un error.
+7
+¿Qué si el punto seleccionado no está en la colección?
+El id se busca en la original, no en la filtrada, así que el
+detalle puede abrirse aunque el punto no esté visible; si el id
+no existe en la original, se avisa y no se abre nada (RN-11).
+8
+¿Qué información se conserva al cambiar de filtro?
+puntosOriginales, el mensaje del servicio y las
+advertencias de validación. Se recalculan puntosFiltrados,
+categoriaActiva y, si aplica, idSeleccionado (RN-12).
+9
+¿Qué reglas conviene centralizar?
+Validación del envelope (RN-01/02), integridad de id y
+categoria (RN-03/04), coordenadas (RN-05/07), filtrado
+(RN-08/09/10), recuperación por id (RN-11) y clasificación de
+estados (RN-13/14). Todas viven en servicios/hooks, no en la
+vista.
+10
+¿Qué es lógica de negocio y qué es presentación?
+Negocio: decidir si la respuesta es válida, qué puntos
+coinciden, si el detalle sigue vigente y qué estado
+corresponde. Presentación: colores por categoría, icono
+elegido, tamaño de la tarjeta, texto del mensaje y animación
+de carga. Regla práctica: si la decisión cambia qué datos se
+ven, es negocio; si cambia cómo se ven, es presentación.
+6. Relación entre procesos y reglas (matriz rápida)
+Proceso
+RN aplicadas
+Hook responsable
+P1 Cargar puntos
+RN-01, 02, 03, 04, 05, 06, 14
+usePuntos + useEstadoConsulta + useValidacionPuntos
+P2 Mostrar puntos
+RN-05, 07, 10, 15
+useFiltroCategoria + componentes visuales
+
+
+===== PAGINA 31 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 31
+Proceso
+RN aplicadas
+Hook responsable
+P3 Filtrar puntos
+RN-04, 08, 09, 12, 13
+useFiltroCategoria
+P4 Seleccionar punto
+RN-11
+usePuntoSeleccionado
+P5 Consultar detalle
+RN-06, 07, 11
+usePuntoSeleccionado + DetallePunto
+P6 Limpiar filtros
+RN-10, 12
+useFiltroCategoria
+P7 Gestionar estados
+RN-02, 13, 14
+useEstadoConsulta
+7. Trazabilidad
+Cubre el Entregable 8 y parte del Entregable 9 (flujos y pseudocódigo de procesos). Se apoya en 01 (diccionario y
+casos límite), 02 (RF01–RF10), 03 (capa de hooks) y 05 (Escenarios B y C). Los diagramas formales de procesos y
+secuencias están en 08-diagramas-tecnicos.md.
+
+
+===== PAGINA 32 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 32
+07 — Mockups y experiencia de usuario
+Fase 6. Entregable 10: mockups de las pantallas principales. Regla del taller: NO PROGRAMAR. Los wireframes
+ASCII son documentación visual, no código. Datos: los textos, cantidades y coordenadas mostrados son EJEMPLO /
+SIMULADO, tomados de 00-nota-materia-prima-y-dataset-simulado.md. En las pantallas se marca «EJEMPLO»
+cuando el texto es inventado.
+1. Respuesta a las 11 preguntas de la Fase 6
+#
+Pregunta del PDF
+Respuesta
+1
+¿Cuántas pantallas necesita la aplicación?
+4 vistas: (1) mapa principal, (2) panel de filtros, (3) detalle del
+punto, (4) sin resultados. Las vistas 2, 3 y 4 son capas o
+paneles sobre la vista 1, no rutas independientes, para
+conservar el contexto del mapa.
+2
+¿Qué información se visualiza inicialmente?
+Encabezado «Puntos ciclistas», contador «15 puntos»
+(EJEMPLO), barra de filtros con «Todos» activo, mapa con los
+marcadores y una tarjeta inferior con el punto más cercano o
+primero de la lista.
+3
+¿Dónde están los filtros?
+En una barra horizontal fija bajo el encabezado del mapa; al
+tocar «Filtros» se abre el panel completo (Pantalla 2).
+4
+¿Cómo se diferencian las categorías?
+Por icono + color + etiqueta: [icono] hidratacion, [icono]
+alimentacion, [icono] descanso, [icono] mantenimiento,
+[icono] atractivo (EJEMPLO). El color se define en
+styles/tema.js.
+5
+¿Cómo identifica el usuario un punto seleccionado?
+El marcador cambia de tamaño/color y aparece una tarjeta
+inferior con nombre y referencia; la tarjeta de la lista queda
+resaltada.
+6
+¿Cómo se visualiza el detalle?
+Como panel deslizante desde abajo sobre el mapa, con
+cabecera, descripción, coordenadas y referencia.
+7
+¿Cómo se cierra el detalle?
+Botón «X» en la cabecera, botón «Cerrar y volver al mapa» al
+pie y gesto de deslizar hacia abajo; los tres llaman al mismo
+callback onCerrarDetalle().
+8
+¿Qué mensaje si no hay puntos?
+«No hay puntos para esta categoría. Prueba con «Todos»
+para ver los 15 puntos disponibles.» (EJEMPLO). Es un estado,
+no un error.
+9
+¿Cómo se representa la carga?
+Texto «Cargando puntos…» con barra de progreso
+indeterminada; se ocultan marcadores y tarjetas hasta validar
+la respuesta.
+10
+¿Qué elementos se mantienen visibles al cambiar de
+categoría?
+El encabezado, el contador y la barra de filtros (con la
+categoría activa resaltada). El mapa y la lista se actualizan; el
+detalle se cierra solo si el punto ya no coincide (RN-12).
+11
+¿Cómo se adapta a tamaños?
+En teléfono (320–430 px) el mapa ocupa la mayor parte y la
+lista es una hoja inferior; en tablet (≥600 px) se muestran
+mapa a la izquierda y lista a la derecha, con el panel de filtros
+como franja superior.
+2. Pantalla 1 — Mapa principal (EJEMPLO)
+Estructura / texto
+
+
+===== PAGINA 33 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 33
++------------------------------------------------------+
+|    Puntos ciclistas              15 puntos (EJEMPLO) |
++------------------------------------------------------+
+| [ Todos ] [[icono]] [[icono]] [[icono]] [[icono]] [[icono]]        [ Filtros ] |
++------------------------------------------------------+
+|                                                      |
+|        [icono]1            7                             |
+|                                                      |
+|   [icono]2          [icono]5              [icono]4                   |
+|                                                      |
+|                 [icono]3                                  |
+|                                                      |
+|        (los marcadores son EJEMPLO / SIMULADO)        |
++------------------------------------------------------+
+|    Café Rodante Boyacá                              |
+|     hidratacion · carrera 10 con calle 20 (EJEMPLO)  |
+|     [ Ver detalle ]                                  |
++------------------------------------------------------+
+|  Lista: 1 Fuente Agua | 2 Panadería | 3 Mirador ...  |
++------------------------------------------------------+
+Componentes visibles: PantallaMapa → FiltroCategorias, MapaPuntos → MarcadorPunto, ListaPuntos → TarjetaPunto.
+Interacción: tocar un marcador o una tarjeta dispara onSeleccionarPunto(id); con id = 7 se abre el detalle de «Café
+Rodante Boyacá».
+3. Pantalla 2 — Filtros (panel sobre el mapa, EJEMPLO)
+Estructura / texto
++------------------------------------------------------+
+|  ←  Filtros                            [ Cerrar ]    |
++------------------------------------------------------+
+|  Categoría activa: Todos                             |
++------------------------------------------------------+
+|  (•) Todos                              15 puntos   |
+|  ( ) [icono] Hidratacion                      4 puntos   |
+|  ( ) [icono] Alimentacion                     3 puntos   |
+|  ( ) [icono] Descanso                         2 puntos   |
+|  ( ) [icono] Mantenimiento                    3 puntos   |
+|  ( ) [icono] Atractivo                        3 puntos   |
+|      (conteos EJEMPLO / SIMULADO)                   |
++------------------------------------------------------+
+|  [ Aplicar filtro ]      [ Limpiar filtros ]        |
++------------------------------------------------------+
+Componentes visibles: FiltroCategorias → ChipCategoria, más PantallaMapa al fondo. Interacción: al elegir
+hidratacion se envía onSeleccionarCategoria("hidratacion"); el panel se cierra y el mapa queda con 4 marcadores
+(ids 1, 6, 7, 12). «Limpiar filtros» envía la acción de RN-10.
+4. Pantalla 3 — Detalle del punto (EJEMPLO)
+Estructura / texto
++------------------------------------------------------+
+|  Detalle del punto                       [ Cerrar X ]|
++------------------------------------------------------+
+|     Café Rodante Boyacá                             |
+|      Categoría: hidratacion                         |
++------------------------------------------------------+
+|  Descripción                                         |
+|  EJEMPLO: café de origen boyacense con zona de       |
+|  descanso para ciclistas, recarga de botellas y WiFi.|
++------------------------------------------------------+
+|  Ubicación                                           |
+|  Latitud:  5.5342      Longitud: -73.3698           |
+|  Referencia: carrera 10 con calle 20, centro de      |
+|  Tunja (EJEMPLO / SIMULADO).                         |
++------------------------------------------------------+
+|  [ Cerrar y volver al mapa ]                         |
++------------------------------------------------------+
+
+
+===== PAGINA 34 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 34
+Componente visible: DetallePunto, con la prop puntoSeleccionado recuperada por id desde la colección original
+(RN-11). Casos de texto alternativo:
+• Sin descripción: «Sin descripción disponible» (RN-06).
+• Sin coordenadas: «Ubicación no disponible» (RN-07). El punto no aparece en el mapa, pero sí en la lista y en el
+detalle.
+5. Pantalla 4 — Sin resultados (EJEMPLO)
+Estructura / texto
++------------------------------------------------------+
+|    Puntos ciclistas               0 puntos (EJEMPLO) |
++------------------------------------------------------+
+| [ Todos ] [[icono]] [[icono]] [[icono]] [[icono]] [[icono]]        [ Filtros ] |
++------------------------------------------------------+
+|                                                      |
+|              [icono]   No hay puntos                      |
+|                                                      |
+|     No hay puntos para esta categoría.               |
+|     Prueba con «Todos» para ver los 15 puntos        |
+|     disponibles. (Texto EJEMPLO)                     |
+|                                                      |
+|          [ Ver todos los puntos ]                    |
++------------------------------------------------------+
+Componentes visibles: EstadoVacio con FiltroCategorias reutilizado. No es pantalla de error (RN-13).
+6. Estados de carga y error
+6.1 Estado de carga (RF07)
+Estructura / texto
++------------------------------------------------------+
+|    Puntos ciclistas                                 |
++------------------------------------------------------+
+|                                                      |
+|          Cargando puntos…                            |
+|          ██████████░░░░░░░░                          |
+|          (mensaje del servicio: EJEMPLO)             |
++------------------------------------------------------+
+6.2 Estado de error (RF08 / RN-14)
+Estructura / texto
++------------------------------------------------------+
+|  No fue posible consultar los puntos                 |
++------------------------------------------------------+
+|  El servicio no devolvió una respuesta válida.       |
+|  Mensaje recibido: (EJEMPLO)                         |
+|                                                      |
+|            [ Reintentar ]                            |
++------------------------------------------------------+
+Estado
+Cuándo aparece
+Componente
+Acción disponible
+cargando
+Desde que se inicia la consulta hasta que llega la
+respuesta validada.
+EstadoCarga
+Ninguna (no se debe interactuar con
+datos aún).
+listo
+Hay puntos visibles.
+MapaPuntos +
+ListaPuntos
+Seleccionar, filtrar, abrir detalle.
+sinResult
+ados
+La colección visible está vacía por filtro o por data
+vacío.
+EstadoVacio
+«Ver todos».
+error
+status de error o envelope inválido.
+EstadoError
+«Reintentar».
+7. Navegación entre vistas
+
+
+===== PAGINA 35 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 35
+Diagrama Mermaid (código fuente)
+flowchart LR
+    IN["Inicio"] --> C["Cargando puntos"]
+    C -->|"respuesta válida con puntos"| M["Pantalla 1: Mapa principal"]
+    C -->|"error"| E["Pantalla: Error"]
+    C -->|"sin datos"| V["Pantalla 4: Sin resultados"]
+    E -->|"Reintentar"| C
+    M -->|"tocar Filtros"| F["Pantalla 2: Filtros (panel)"]
+    F -->|"elegir categoría"| M
+    F -->|"Limpiar filtros"| M
+    M -->|"onSeleccionarPunto(id)"| D["Pantalla 3: Detalle (panel)"]
+    D -->|"onCerrarDetalle()"| M
+    M -->|"filtro sin coincidencias"| V
+    V -->|"Ver todos"| M
+Regla de navegación: el mapa nunca se desmonta al abrir filtros, detalle o sin resultados. Así se conserva el contexto
+geográfico y se evita repetir la consulta.
+8. Adaptación a tamaños de pantalla
+Tamaño
+Disposición
+Filtros
+Detalle
+Lista
+Teléfono
+pequeño
+(320–360 px)
+Mapa a pantalla completa;
+controles compactos.
+Chips desplazables
+horizontalmente + botón
+«Filtros».
+Panel inferior que cubre hasta
+el 85% de la altura.
+Hoja inferior accesible
+desde «Lista».
+Teléfono
+estándar
+(361–430 px)
+Mapa con tarjeta inferior
+fija.
+Barra de chips visible.
+Panel inferior.
+Lista desplazable bajo
+la tarjeta.
+Tablet (≥600 px)
+Mapa a la izquierda, lista a
+la derecha.
+Franja superior con todos los
+chips.
+Panel lateral derecho.
+Lista permanente en
+columna.
+Elementos que nunca desaparecen: encabezado, contador de puntos y botón de cierre del detalle. Esto responde al
+RNF05 y a la pregunta 10.
+9. Trazabilidad
+Cubre el Entregable 10 y responde las 11 preguntas de la Fase 6. Se apoya en:
+• 02: RF03 (lista), RF05/RF06 (filtros), RF07/RF08/RF09 (estados), RF10 (cierre).
+• 04: componentes EstadoCarga, EstadoVacio, EstadoError, DetallePunto, FiltroCategorias.
+• 05: callbacks onSeleccionarPunto, onSeleccionarCategoria, onCerrarDetalle, onVerTodos, onReintentar.
+• 06: RN-06, RN-07, RN-12, RN-13, RN-14.
+• 08: diagrama 7 (flujo de navegación) y diagrama 6 (estados).
+
+
+===== PAGINA 36 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 36
+08 — Diagramas técnicos
+Fase 7. Entregable 9 (parte): diagramas de procesos y secuencias, más los siete diagramas exigidos por la Fase
+7. Regla del taller: NO PROGRAMAR. Mermaid es documentación gráfica, no código de la aplicación. Nota: los
+nombres y cantidades son EJEMPLO / SIMULADO (15 puntos, punto 7 «Café Rodante Boyacá», categoría hidratacion
+con 4 puntos).
+Diagrama 1 — Arquitectura general
+*Qué debe representar: relación entre servicios, hooks, componentes y datos.*
+Diagrama Mermaid (código fuente) (parte 1)
+flowchart TD
+    subgraph DATOS["Datos"]
+        MOCK["puntos.mock.js<br/>envelope EJEMPLO / SIMULADO<br/>status, mensaje, error, data(15)"]
+        API[("Futura API REST<br/>GET /puntos")]
+    end
+    subgraph SERVICIOS["Capa de consumo de datos"]
+        SVC["puntosServicio.consultarPuntos()"]
+        VAL["validarRespuesta<br/>envelope + RN-01..RN-07"]
+        CONST["constantes<br/>categorías, rangos, textos"]
+    end
+    subgraph HOOKS["Capa de lógica / hooks"]
+        H0["useEstadoConsulta"]
+        H1["usePuntos"]
+        H2["useFiltroCategoria"]
+        H3["usePuntoSeleccionado"]
+        H4["useValidacionPuntos"]
+    end
+    subgraph VIEW["Capa de componentes visuales"]
+        P["PantallaMapa<br/>padre / orquestador"]
+        F["FiltroCategorias"]
+        MAP["MapaPuntos"]
+        LIST["ListaPuntos"]
+        DET["DetallePunto"]
+        ST["EstadoCarga / EstadoVacio / EstadoError"]
+    end
+Diagrama Mermaid (código fuente) (continuación)
+    MOCK -->|"hoy"| SVC
+    API -.->|"después: único cambio"| SVC
+    SVC --> VAL
+    CONST --> VAL
+    VAL -->|"puntosOriginales o error tipado"| H0
+    H0 --> H1
+    H1 --> H4
+    H4 --> H1
+    H1 --> H2
+    H1 --> H3
+    H0 --> P
+    H2 --> P
+    H3 --> P
+    P --> F
+    P --> MAP
+    P --> LIST
+    P --> DET
+    P --> ST
+    F -.->|"onSeleccionarCategoria"| H2
+    MAP -.->|"onSeleccionarPunto(id)"| H3
+    LIST -.->|"onSeleccionarPunto(id)"| H3
+    DET -.->|"onCerrarDetalle"| H3
+Lectura: datos y servicios bajan; eventos de los componentes suben hasta un hook; nunca llegan al mock.
+Diagrama 2 — Árbol de componentes
+*Qué debe representar: jerarquía padre-hijo.*
+
+
+===== PAGINA 37 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 37
+Diagrama Mermaid (código fuente)
+flowchart TD
+    ROOT["app/index.js (Expo Router)"] --> P["PantallaMapa"]
+    P --> F["FiltroCategorias"]
+    F --> CH["ChipCategoria × 6<br/>5 categorías + Todos"]
+    P --> MAP["MapaPuntos"]
+    MAP --> MK["MarcadorPunto × N<br/>N = puntos con coordenadas válidas"]
+    P --> LIST["ListaPuntos"]
+    LIST --> TAR["TarjetaPunto × N<br/>N = puntos filtrados"]
+    P --> EC["EstadoCarga"]
+    P --> EV["EstadoVacio"]
+    EV --> F2["FiltroCategorias<br/>(reutilizado)"]
+    P --> EE["EstadoError"]
+    P --> DET["DetallePunto"]
+Total: 12 componentes, justificados en 04-inventario-hooks-y-componentes.md.
+Diagrama 3 — Flujo de consulta
+*Qué debe representar: desde la solicitud de datos hasta su visualización.*
+Diagrama Mermaid (código fuente)
+flowchart TD
+    A["Inicio de la app / Reintentar"] --> B["PantallaMapa pide consultar"]
+    B --> C["useEstadoConsulta := cargando"]
+    C --> D["Se muestra EstadoCarga"]
+    B --> E["puntosServicio.consultarPuntos()"]
+    E --> F{"¿Envelope válido<br/>con status exitoso?"}
+    F -- "no" --> G["Error tipado<br/>RN-01 / RN-02 / RN-14"]
+    G --> H["Estado = error"]
+    H --> I["EstadoError + botón Reintentar"]
+    I --> A
+    F -- "sí" --> J{"¿data vacío?"}
+    J -- "sí" --> K["Estado = sinResultados<br/>RN-13"]
+    K --> L["EstadoVacio + Ver todos"]
+    J -- "no" --> M["Validar cada punto<br/>RN-03..RN-07"]
+    M --> N["puntosOriginales (15, EJEMPLO)"]
+    N --> O["colección filtrada inicial = original"]
+    O --> P["Estado = listo"]
+    P --> Q["MapaPuntos + ListaPuntos<br/>+ contador 15 puntos"]
+Diagrama 4 — Flujo de filtrado
+*Qué debe representar: desde la selección de categoría hasta la actualización de resultados.*
+Diagrama Mermaid (código fuente)
+flowchart TD
+    A["Usuario toca chip 'hidratacion' (EJEMPLO)"] --> B["ChipCategoria → FiltroCategorias"]
+    B --> C["callback onSeleccionarCategoria('hidratacion')"]
+    C --> D["PantallaMapa → useFiltroCategoria"]
+    E["puntosOriginales (15, inmutable)"] --> D
+    D --> F["Comparar categoria normalizada<br/>RN-08"]
+    F --> G["puntosFiltrados = ids 1, 6, 7, 12 (EJEMPLO)"]
+    G --> H{"¿Está vacío?"}
+    H -- "sí" --> I["EstadoVacio<br/>RN-13"]
+    H -- "no" --> J["Estado = listo"]
+    J --> K["MapaPuntos: 4 marcadores"]
+    J --> L["ListaPuntos: 4 tarjetas"]
+    J --> M["Contador: 4 puntos"]
+    D --> N{"¿Punto seleccionado<br/>sigue en la colección?"}
+    N -- "no" --> O["RN-12: cerrar detalle<br/>idSeleccionado = null"]
+    N -- "sí" --> P["Mantener detalle abierto"]
+    I --> Q["Acción Ver todos → RN-10"]
+    Q --> R["categoriaActiva = Todos<br/>puntosFiltrados = original (15)"]
+    R --> K
+Diagrama 5 — Secuencia de selección y detalle
+*Qué debe representar: comunicación para seleccionar un punto y mostrar el detalle (Escenario B).*
+
+
+===== PAGINA 38 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 38
+Diagrama Mermaid (código fuente)
+sequenceDiagram
+    actor U as Usuario
+    participant T as TarjetaPunto / MarcadorPunto
+    participant P as PantallaMapa
+    participant H as usePuntoSeleccionado
+    participant O as puntosOriginales
+    participant D as DetallePunto
+    U->>T: toca punto id=7 (Café Rodante Boyacá, EJEMPLO)
+    T->>P: onSeleccionarPunto(7)
+    P->>H: seleccionar(7)
+    H->>O: buscar objeto con id=7 (RN-11)
+    O-->>H: punto encontrado
+    H-->>P: puntoSeleccionado
+    P->>D: props puntoSeleccionado
+    D-->>U: nombre, categoria, icono, descripcion,<br/>coordenadas y referencia
+    U->>D: pulsa "Cerrar X"
+    D->>P: onCerrarDetalle()
+    P->>H: cerrarDetalle()
+    H-->>P: idSeleccionado = null
+    P-->>D: desmontar detalle
+Diagrama 6 — Estados: carga, datos, error y sin resultados
+*Qué debe representar: estados de la aplicación.*
+Diagrama Mermaid (código fuente)
+stateDiagram-v2
+    [*] --> cargando : inicio / reintento
+    cargando --> listo : envelope válido con puntos
+    cargando --> sinResultados : envelope válido sin datos o filtro vacío
+    cargando --> error : status de error o formato inválido
+    listo --> sinResultados : filtro sin coincidencias
+    sinResultados --> listo : Ver todos (RN-10) o nueva categoría válida
+    listo --> listo : cambiar de categoría con resultados
+    error --> cargando : Reintentar (RN-14)
+    listo --> [*] : salir de la pantalla
+Estado
+Entrada
+Componente que se muestra
+cargando
+Inicio o reintento
+EstadoCarga
+listo
+Puntos disponibles y filtro con coincidencias
+MapaPuntos + ListaPuntos
+sinResultados
+Colección visible vacía
+EstadoVacio
+error
+Envelope inválido o status de error
+EstadoError
+Diagrama 7 — Flujo de navegación
+*Qué debe representar: transición entre pantallas y vistas.*
+Diagrama Mermaid (código fuente)
+flowchart LR
+    IN["Inicio"] --> LOAD["EstadoCarga"]
+    LOAD -->|"datos válidos"| MAIN["Pantalla 1: Mapa principal"]
+    LOAD -->|"error"| ERR["EstadoError"]
+    LOAD -->|"sin datos"| EMPTY["Pantalla 4: Sin resultados"]
+    ERR -->|"Reintentar"| LOAD
+    MAIN -->|"tocar Filtros"| FILT["Pantalla 2: Filtros (panel)"]
+    FILT -->|"elegir categoría"| MAIN
+    FILT -->|"Limpiar filtros"| MAIN
+    MAIN -->|"seleccionar punto"| DETAIL["Pantalla 3: Detalle (panel)"]
+    DETAIL -->|"Cerrar"| MAIN
+    MAIN -->|"filtro sin coincidencias"| EMPTY
+    EMPTY -->|"Ver todos"| MAIN
+
+
+===== PAGINA 39 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 39
+8. Pregunta central
+Pregunta del PDF: *¿Un desarrollador que no participó en el análisis podría comprender cómo funciona la aplicación
+utilizando únicamente estos diagramas?*
+Respuesta: Sí para el funcionamiento general, pero no de forma completa sin los otros entregables.
+Lo que SÍ se comprende solo con los diagramas
+Por qué
+Qué capas existen y quién depende de quién
+Diagrama 1 muestra servicios → hooks → componentes y la dirección de
+los eventos.
+Cuántos componentes hay y cómo se anidan
+Diagrama 2 y 04 enumeran los 12 componentes.
+Cómo se consultan, filtran y seleccionan los puntos
+Diagramas 3, 4 y 5 cubren los tres flujos del taller.
+Qué pasa en carga, error y sin resultados
+Diagrama 6 y la tabla de estados.
+Cómo se navega entre vistas
+Diagrama 7.
+Lo que NO basta con los diagramas
+Documento que lo complementa
+Significado exacto de cada campo y sus validaciones
+01-analisis-datos-y-diccionario.md
+Nombres y formatos de props/callbacks
+04 y 05
+Reglas de negocio RN-01..RN-15
+06-logica-negocio-y-reglas.md
+Textos visibles, colores y adaptación a pantallas
+07-mockups-y-experiencia-usuario.md
+Prioridad y orden de implementación
+09-mvp-moscow-y-plan.md
+Veredicto razonado: los siete diagramas cumplen el criterio de éxito del PDF respecto a *cómo fluye la información*:
+un desarrollador nuevo puede reconstruir la arquitectura y los procesos sin inventarlos. Para empezar a programar sin
+tomar decisiones adicionales necesita además el diccionario, las RN y la especificación de RF; por eso el taller exige los
+12 entregables y no solo los diagramas.
+9. Trazabilidad
+Cubre los Entregables 7 y 9 de forma consolidada y responde la pregunta central de la Fase 7. Se deriva de 03, 04, 05,
+06 y 07; es la referencia visual usada en 09 para estimar dependencias.
+
+
+===== PAGINA 40 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 40
+09 — MVP, priorización MoSCoW, plan de implementación y
+autoevaluación
+Fase 8 (definición del MVP y priorización) y Fase 10 (entrega final del aprendiz); autoevaluación de la Fase 11.
+Cubre explícitamente el Entregable 11 (definición del MVP y matriz MoSCoW) y el Entregable 12 (plan de
+implementación por etapas y dependencias). Regla del taller: NO PROGRAMAR. Las estimaciones son orientativas
+y se basan en el dataset EJEMPLO / SIMULADO de 00-nota-materia-prima-y-dataset-simulado.md.
+1. Respuestas a las 8 preguntas de la Fase 8
+#
+Pregunta del PDF
+Respuesta
+1
+¿Cuál es la funcionalidad mínima que permite utilizar la
+aplicación?
+Consultar los puntos y verlos en un mapa con la opción de
+abrir el detalle de uno. Sin esas tres cosas no se puede decidir
+dónde parar.
+2
+¿Se puede considerar funcional una aplicación que muestra
+puntos, pero no permite seleccionarlos?
+No. Mostrar marcadores sin detalle deja al ciclista sin
+nombre, descripción ni referencia útil; el PDF dedica el
+Escenario B completo a la selección. RF04 es Must.
+3
+¿Qué funcionalidades son obligatorias para el MVP?
+RF01 (consultar), RF02 (mapa), RF04 (detalle), RF07 (carga),
+RF08 (error con reintento) y RF10 (cerrar detalle).
+4
+¿Qué funcionalidades pueden desarrollarse en una segunda
+iteración?
+RF03 (lista), RF05 (filtro por categoría), RF06 (limpiar filtro) y
+RF09 (sin resultados).
+5
+¿Qué representan mejoras y no necesidades esenciales?
+RF11 (contador), búsqueda por texto, favoritos y agrupación
+por categoría en la lista.
+6
+¿Qué funcionalidades se excluyen expresamente?
+Navegación GPS con rumbo, cálculo de rutas, autenticación
+de usuarios, backend real, notificaciones y sincronización
+offline (Won't have en esta versión).
+7
+¿Qué dependencias existen?
+RF01 → RF02/RF03 → RF04 → RF10; RF05 → RF06 y RF09;
+RF07 y RF08 envuelven a RF01; RF11 depende de tener una
+colección visible.
+8
+¿En qué orden se implementan?
+Servicio y validación → estados de consulta → hooks de
+puntos/selección → mapa y marcadores → detalle → filtros →
+estados vacío/carga/error → mejoras. Ver sección 4.
+2. Matriz MoSCoW (Entregable 11)
+Funcionalidad
+Código
+Prioridad
+MoSCoW
+Justificación
+Dependencias
+Consulta y validación de puntos
+RF01
+Must
+Sin datos no existe la aplicación; es la base del
+envelope descrito en el PDF.
+Ninguna
+Visualización en mapa
+RF02
+Must
+Las coordenadas son el dato central; el mapa es la
+vista principal.
+RF01
+Detalle del punto
+RF04
+Must
+Permite decidir; una app que solo muestra puntos
+no cumple el Escenario B.
+RF01, RF02
+Estado de carga
+RF07
+Must
+Evita confundir «aún no hay datos» con «no hay
+datos».
+RF01
+Error con reintento
+RF08
+Must
+El envelope trae error; ignorarlo deja al usuario sin
+salida.
+RF01
+Cierre del detalle
+RF10
+Must
+Sin cierre el usuario queda atrapado en el detalle.
+RF04
+Lista de tarjetas
+RF03
+Should
+Aporta legibilidad y acceso por texto, pero el mapa
+ya cumple lo mínimo.
+RF01, RF02
+Filtro por categoría
+RF05
+Should
+Mejora la búsqueda; el PDF lo exige como escenario
+C, pero no bloquea el MVP.
+RF01, colección
+original
+Limpiar filtro / «Todos»
+RF06
+Should
+Necesario para que el filtro sea reversible.
+RF05
+Estado sin resultados
+RF09
+Should
+Distinto de error; se vuelve visible al introducir
+filtros.
+RF05
+Contador de puntos
+RF11
+Could
+Información útil, prescindible para la tarea de elegir
+un punto.
+RF01/RF05
+
+
+===== PAGINA 41 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 41
+Funcionalidad
+Código
+Prioridad
+MoSCoW
+Justificación
+Dependencias
+Búsqueda por nombre o
+referencia
+Mejora
+Could
+Posible por el diccionario, no exigida en la Fase 2.
+RF01, RF03
+Favoritos / guardado local
+Mejora
+Could
+Requiere persistencia fuera del mock.
+RF04
+Navegación GPS y rutas
+Mejora
+Won't
+No hay datos de rumbo ni requerimiento en la
+materia prima.
+—
+Autenticación de usuarios
+Mejora
+Won't
+El servicio simulado no define usuarios ni roles.
+—
+API REST real, notificaciones y
+offline
+Mejora
+Won't
+Queda para la migración documentada en 03; no
+entra en la primera versión.
+—
+Regla aplicada: todo lo *Must* forma el MVP; *Should* va en la iteración 2; *Could* es backlog; *Won't* se excluye
+explícitamente para evitar que otro desarrollador lo dé por incluido.
+3. Plan de implementación por etapas (Entregable 12)
+Las Estimaciones son orientativas (EJEMPLO) y se expresan en sesiones de 4 horas para una persona. Total: 12
+sesiones ≈ 48 horas. No se ejecutaron: solo se planifican.
+Etapa
+Actividades (según la documentación)
+Dependencias
+Estimación
+Entregable que
+se cierra
+E1 — Contrato y datos
+Confirmar el envelope real si aparece
+puntos.mock.js; fijar diccionario,
+enumerado de categorías y rangos de
+coordenadas; definir error tipado.
+Archivo de datos (hoy
+simulado)
+1 sesión (4
+h)
+1
+E2 — Servicio y validación
+Implementar
+puntosServicio.consultarPuntos(),
+validarRespuesta y constantes según
+RN-01..RN-07.
+E1
+2 sesiones
+(8 h)
+3, 4
+E3 — Hooks base
+useEstadoConsulta, usePuntos,
+useValidacionPuntos; estados
+cargando/listo/error/sinResultados.
+E2
+2 sesiones
+(8 h)
+4
+E4 — Mapa y detalle
+(MVP)
+PantallaMapa, MapaPuntos,
+MarcadorPunto, DetallePunto;
+propagación de props y callbacks de
+selección/cierre.
+E3
+3 sesiones
+(12 h)
+5, 6, 7
+E5 — Iteración 2: lista y
+filtros
+ListaPuntos, TarjetaPunto,
+FiltroCategorias, ChipCategoria,
+useFiltroCategoria, RN-08..RN-12.
+E4
+2 sesiones
+(8 h)
+5, 6, 7
+E6 — Estados y pulido final
+EstadoCarga, EstadoError, EstadoVacio;
+textos alternativos RN-06/RN-07; accesibilidad
+y adaptación a tamaños; verificación
+MoSCoW.
+E5
+2 sesiones
+(8 h)
+8, 9, 10, 11, 12
+3.1 Orden de dependencias (resumen gráfico)
+Diagrama Mermaid (código fuente)
+flowchart LR
+    E1["E1 Datos y contrato"] --> E2["E2 Servicio y validación"]
+    E2 --> E3["E3 Hooks base"]
+    E3 --> E4["E4 Mapa y detalle — MVP"]
+    E4 --> E5["E5 Lista y filtros"]
+    E5 --> E6["E6 Estados y pulido"]
+    E4 -.->|"versión funcional mínima"| MVP["Entrega MVP"]
+    E6 -.->|"versión completa del taller"| FULL["Documentación final"]
+3.2 Criterios de aceptación por etapa
+Etapa
+Criterio verificable
+E1
+Existe una tabla de campos con tipo, validación y uso para los 11 campos del diccionario.
+E2
+El servicio entrega siempre «puntos validados o error tipado»; el mock no es tocado por ningún componente.
+E3
+Los cuatro estados son distinguibles y el reintento vuelve a cargar.
+
+
+===== PAGINA 42 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 42
+Etapa
+Criterio verificable
+E4
+Toca el punto 7 y se abre «Café Rodante Boyacá»; «Cerrar» devuelve al mapa.
+E5
+hidratacion muestra 4 puntos y «Todos» restaura los 15 sin nueva consulta.
+E6
+Sin resultados y error muestran mensajes distintos con sus acciones; la interfaz se adapta a los tres tamaños del RNF05.
+4. Autoevaluación (criterios del PDF, Fase 11)
+Criterio del PDF
+Porcenta
+je
+Evidencia en esta carpeta
+Estado
+Análisis y comprensión de los datos
+10%
+00-nota...md, 01-analisis-datos-y-diccionario.md
+(13 preguntas + diccionario de 11 campos)
+Cubierto
+Definición de requerimientos
+10%
+02-especificacion-funcional.md (11 RF + 7 RNF
+verificables)
+Cubierto
+Arquitectura y separación de responsabilidades
+20%
+03-arquitectura-por-capas.md (capas, carpetas,
+migración a REST)
+Cubierto
+Diseño de componentes y comunicación
+15%
+04-inventario-hooks-y-componentes.md,
+05-comunicacion-padre-hijo.md
+Cubierto
+Lógica de negocio y procesos
+15%
+06-logica-negocio-y-reglas.md (7 procesos,
+RN-01..RN-15, 10 preguntas)
+Cubierto
+Mockups y experiencia de usuario
+10%
+07-mockups-y-experiencia-usuario.md (4 pantallas +
+estados + 11 preguntas)
+Cubierto
+Diagramas técnicos
+10%
+08-diagramas-tecnicos.md (7 diagramas Mermaid +
+pregunta central)
+Cubierto
+MVP y priorización MoSCoW
+10%
+09-mvp-moscow-y-plan.md (matriz + plan +
+autoevaluación)
+Cubierto
+Total
+100%
+—
+—
+Observación honesta sobre la autoevaluación: los porcentajes corresponden a la estructura de evaluación del
+PDF, no a una calificación recibida. La calidad real depende de que el instructor valide el análisis una vez se disponga
+del puntos.mock.js original; la ausencia del archivo está declarada en 00.
+5. Trazabilidad final de la entrega
+Entregable del PDF
+Archivo
+Sección concreta
+1. Análisis y diccionario
+00, 01
+01 §1 y §2
+2. Especificación de requerimientos
+02
+§4 y §5
+3. Arquitectura propuesta
+03
+§2 y §3
+4. Carpetas y responsabilidades
+03
+§4
+5. Inventario de hooks
+04
+§1
+6. Inventario de componentes y árbol
+04
+§2 y §3
+7. Comunicación padre-hijo e hijo-padre
+05, 08
+05 §2–§4; 08 diagramas 4 y 5
+8. Lógica y reglas de validación
+06
+§1–§4
+9. Diagramas de procesos y secuencias
+05, 06, 08
+08 diagramas 3–6
+10. Mockups de pantallas
+07
+§2–§6
+11. MVP y MoSCoW
+09
+§2
+12. Plan por etapas y dependencias
+09
+§3
+Autoevaluación (Fase 11)
+09
+§4
+Reflexión final (Fase 12)
+10
+§1–§7
+Regla "NO PROGRAMAR" verificada: esta carpeta contiene únicamente archivos .md; no se crearon archivos .js,
+.tsx ni cualquier otro código ejecutable.
+
+
+===== PAGINA 43 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 43
+10 — Reflexión final del aprendiz
+Fase 12 — Reflexión final del aprendiz (adicional a los 12 entregables obligatorios). Regla del taller: NO
+PROGRAMAR. Respuestas individuales, concretas y razonadas, vinculadas a las decisiones tomadas en 01–09.
+Contexto: el archivo puntos.mock.js no fue entregado; el análisis se hizo sobre un dataset EJEMPLO / SIMULADO de
+15 puntos, con el punto 7 «Café Rodante Boyacá» y la categoría hidratacion (ver
+00-nota-materia-prima-y-dataset-simulado.md).
+1. ¿Por qué es importante analizar los datos antes de comenzar a programar?
+Porque los datos determinan qué es posible construir y qué decisiones hay que tomar. En este ejercicio, leer la
+estructura permitió descubrir cuatro hechos que cambian el diseño:
+1. El envelope (status, mensaje, error, data) es distinto del punto: por eso se creó una capa de servicio que lo
+interpreta una sola vez (03).
+2. Las coordenadas están anidadas en ubicacion: por eso se valida el par latitud/longitud y no cada número por
+separado (RN-05).
+3. descripcion no es obligatoria: por eso se definió el texto alternativo «Sin descripción disponible» antes de dibujar
+la tarjeta (RN-06).
+4. id es la única clave estable: por eso el hijo envía solo el id y el padre recupera el objeto (Escenario B, RN-11).
+Si se hubiera empezado a programar primero, lo más probable es que el status se revisara dentro de cada tarjeta, que
+se usara la posición del arreglo como clave y que un punto sin descripción rompiera la vista. Analizar primero convierte
+esas sorpresas en reglas documentadas (RN-01..RN-15) y evita reescrituras. Además, en este caso concreto el análisis
+obligó a reconocer que la materia prima no estaba disponible; fingir lo contrario habría contaminado todo el
+entregable.
+2. ¿Qué problemas podrían aparecer si toda la lógica se implementa dentro de un único
+componente?
+Aparecerían, al menos, seis problemas concretos:
+Problema
+Consecuencia en este taller
+El componente tendría que leer el envelope y dibujar marcadores a
+la vez
+Un cambio en status obligaría a tocar la vista completa.
+El filtro se aplicaría sobre la colección ya filtrada
+Al cambiar tres veces de categoría se perderían los 15 puntos
+originales y aparecerían falsos «sin resultados» (RN-09).
+La selección se guardaría en la tarjeta
+Al filtrar se desmontaría la tarjeta y se perdería el punto abierto.
+Cada tarjeta podría consultar el mock
+15 lecturas del archivo y acoplamiento total a la fuente (RNF06).
+Carga, error y vacío se representarían con condicionales mezclados
+El mensaje de error se confundiría con «no hay puntos» (RN-13 vs
+RN-14).
+No se podría probar una regla sin renderizar la interfaz
+Corregir RN-05 exigiría abrir el mapa en un emulador cada vez.
+La alternativa adoptada (5 hooks + 12 componentes con una responsabilidad principal cada uno) evita estos
+problemas y permite responder «quién administra el punto seleccionado» señalando un único módulo:
+usePuntoSeleccionado.
+3. ¿Qué ventajas tiene separar servicios, hooks y componentes?
+La separación adopta una ventaja distinta en cada capa:
+• Servicios: concentran el acceso a datos. Hoy leen el mock; mañana harán GET /puntos. El resto de la aplicación no
+cambia (03 §5). Además, convierten cualquier fallo en un error tipado, de modo que la vista nunca interpreta
+códigos HTTP ni formatos de envelope.
+• Hooks: concentran estado y reglas de negocio. La colección original se conserva en usePuntos; el filtro se recalcula
+en useFiltroCategoria; la selección se resuelve en usePuntoSeleccionado. Esto permite reutilizar la misma lógica en
+el mapa y en la lista sin copiarla.
+• Componentes: concentran presentación y captura de eventos. TarjetaPunto y ChipCategoria se reutilizan en varias
+vistas y no necesitan saber de dónde vienen los datos.
+
+
+===== PAGINA 44 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 44
+En conjunto, la separación cumple el criterio de éxito del PDF: otro desarrollador puede tomar 01–09 y programar sin
+inventar responsabilidades. También mejora la verificación: cada RNF se puede comprobar en una capa distinta (RNF03
+en validación, RNF04 en componentes, RNF06 en dependencias).
+4. ¿Por qué es importante definir la comunicación entre componentes antes de
+desarrollarlos?
+Porque la comunicación define el contrato que deben cumplir las piezas, y un contrato cambia más caro después de
+escrito el código. En este taller se definieron tres contratos antes de dibujar cualquier pantalla:
+Contrato
+Decisión tomada
+Qué se evita
+Padre → hijo
+El padre entrega props inmutables (puntosFiltrados,
+puntoSeleccionado, categoriaActiva).
+Que cada hijo consulte el servicio por su cuenta.
+Hijo → padre
+El hijo devuelve solo id mediante
+onSeleccionarPunto(id).
+Enviar objetos duplicados que se desincronicen del original.
+Cierre y filtro
+onCerrarDetalle(), onSeleccionarCategoria(cat),
+onVerTodos(), onReintentar().
+Que el detalle quede abierto o que el usuario no pueda
+volver al mapa.
+Además, definir la comunicación obligó a resolver casos límite que de otro modo aparecerían tarde: qué pasa si el
+punto 7 está abierto y se filtra por mantenimiento (RN-12: se cierra), o si el id no existe (RN-11: se avisa). Esas
+decisiones quedaron en 05 y en los diagramas 4 y 5 de 08.
+5. ¿Qué decisiones técnicas fueron las más difíciles de tomar?
+Cuatro, en orden de dificultad:
+1. Separar usePuntos de useEstadoConsulta. Podrían ser un solo hook, pero «qué puntos trajo» y «cómo salió la
+consulta» provienen de campos distintos del envelope (data frente a status/error). Separarlos añade un hook,
+pero evita que la vista vuelva a interpretar el envelope. Elegí la separación porque el PDF evalúa explícitamente la
+separación de responsabilidades (20%).
+2. Decidir cuántos componentes proponer. Doce parece mucho para 15 datos, pero cada uno responde a una
+responsabilidad distinta. Reducir a ocho obligaría a mezclar mapa con lista o carga con error; aumentar a dieciséis
+añadiría capas sin RF asociado. La justificación quedó tabulada en 04 §4.
+3. Ubicar la lógica de filtrado. El componente FiltroCategorias detecta el toque, pero filtrar en él obligaría a
+pasarle la colección completa y a gestionar el detalle desde la vista. Se decidió que el filtro vive en
+useFiltroCategoria (RN-08/RN-09/RN-12) y que el componente solo emite la categoría elegida.
+4. Tratar la ausencia de materia prima. La decisión más difícil fue no inventar silenciosamente un archivo original. Se
+documentó la búsqueda, se reconstruyó un dataset simulado y se marcaron todos los valores como EJEMPLO. Eso
+hace el documento honesto, aunque obliga a repetir la Fase 1 si aparece el archivo real.
+6. ¿Qué problemas de mantenimiento podrían evitarse con una buena arquitectura?
+Problema de mantenimiento
+Cómo se evita aquí
+Cambiar de mock a REST obliga a revisar todas las pantallas
+Solo cambia puntosServicio; hooks, props y componentes
+quedan iguales (03 §5).
+Cambiar el formato de coordenadas obliga a tocar 12 componentes
+Se ajusta validarRespuesta y useValidacionPuntos.
+Añadir una categoría nueva rompe los filtros
+El enumerado vive en constantes (RN-04); los chips se derivan de
+él.
+Un id duplicado genera detalle equivocado
+RN-03 lo detecta en la validación, antes de que llegue al mapa.
+El detalle se pierde al filtrar
+idSeleccionado vive en un hook, no en la tarjeta que se
+desmonta.
+Textos de error inconsistentes
+Los mensajes (EstadoError, EstadoVacio, texto alternativo) se
+definen en una sola tabla de reglas y constantes.
+Nadie entiende el proyecto al entrar
+La trazabilidad de 00 y 09 indica qué archivo responde cada
+entregable y cada pregunta del PDF.
+En términos concretos: una buena arquitectura convierte un cambio «de fuente de datos» en una modificación de un
+módulo, y un cambio «de presentación» en una modificación de un componente, sin cruzar las capas.
+
+
+===== PAGINA 45 =====
+Centro de gestión de mercados logística y tecnologías de la información
+Teleinformática — Análisis y Desarrollo de Software
+Instructor: Jesús Ropero Barbosa
+jropero@sena.edu.co
+Taller 2  |  Página 45
+7. ¿Qué información adicional necesitarías para pasar del mock a una API REST real?
+Información adicional
+Para qué se necesita
+Consecuencia de no tenerla
+URL base y ruta real (por ejemplo GET
+/puntos)
+Configurar puntosServicio.
+El servicio no sabe dónde consultar.
+Contrato publicado del envelope (OpenAPI
+u ejemplo autorizado)
+Confirmar que status, mensaje, error y
+data conservan su forma.
+validarRespuesta podría rechazar
+respuestas válidas.
+Códigos de estado HTTP y su equivalencia
+con status
+Mapear 4xx/5xx al error tipado (RN-14).
+La pantalla de error mostraría mensajes
+incorrectos.
+Autenticación (token, API key, OAuth)
+Autorizar la petición.
+La API devolvería 401 y la app no sabría
+cómo responder.
+Paginación, filtros server-side y límite de
+resultados
+Definir si los 15 puntos son todos o una
+página.
+La lista podría estar incompleta sin aviso.
+Política de errores y reintentos (timeout,
+backoff)
+Ajustar RF08 y RNF02.
+Reintentos infinitos o demasiado rápidos.
+CORS, certificados y red permitida
+(HTTP/HTTPS en Android/iOS)
+Evitar bloqueos de plataforma en Expo.
+La petición falla aunque el servicio funcione.
+Cobertura geográfica oficial y actualización
+de datos
+Sustituir la advertencia opcional de RN-05
+por una regla real.
+Se podrían marcar como inválidos puntos
+legítimos de otra región.
+Frecuencia de actualización y caché
+Decidir cuándo volver a consultar.
+Datos obsoletos o peticiones innecesarias.
+Conclusión: con esos datos, la migración se limitaría a reemplazar el adaptador en services/ y a ampliar el mapeo de
+errores. Hoy no se puede hacer porque, además, el propio puntos.mock.js no fue entregado: primero hay que
+conseguir la materia prima real y repetir el análisis de la Fase 1.
+8. Cierre
+Este documento cierra la Fase 12 y, junto con 00–09, completa los 12 entregables obligatorios del PDF, la
+autoevaluación con porcentajes que suman 100% y la reflexión final. En toda la carpeta se respetó la regla NO
+PROGRAMAR: no se crearon archivos .js/.tsx; el JSON es un ejemplo documental, el pseudocódigo es texto
+descriptivo y los diagramas y wireframes son documentación.

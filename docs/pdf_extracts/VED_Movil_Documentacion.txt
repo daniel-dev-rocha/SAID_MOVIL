@@ -1,0 +1,805 @@
+
+
+===== PAGINA 1 =====
+VED
+V E D S Y S T E M
+V E L A S E S T R E L L A D E D A V I D
+I N F O R M E T É C N I C O · C L I E N T E M Ó V I L
+VED Móvil
+Aplicación móvil en React Native + Expo para la gestión
+comercial de VED System
+I N T E G R A N T E S
+Camilo Quintero · Nicol Ducuara · Nicolas Vargas · Sebastian Macias
+F E C H A
+06/12/2026
+D o c u m e n t a c i ó n d e a n á l i s i s , a r q u i t e c t u r a , i m p l e m e n t a c i ó n y e v i d e n c i a s
+
+
+===== PAGINA 2 =====
+C O N T E N I D O
+Estructura del documento
+1
+Análisis del proyecto inicial
+2
+Arquitectura propuesta
+3
+Implementación
+4
+Evidencias de funcionamiento
+5
+Conclusiones
+Alcance. Este documento describe el cliente móvil de VED System: el análisis del sistema existente, la arquitectura del
+cliente, la implementación por capas, la integración con la API REST y las evidencias de funcionamiento obtenidas del
+build web de la misma aplicación.
+VED Móvil · Documentación técnica
+Página 2 de 27
+
+
+===== PAGINA 3 =====
+1. Análisis del proyecto inicial
+VED System es el sistema de gestión comercial de Velas Estrella de David. Permite administrar productos, pedidos,
+inventario, usuarios, reportes y auditoría desde una aplicación web. La versión web está construida con React 19, Vite y
+TypeScript, y consume una API REST desarrollada con FastAPI, SQLAlchemy y PostgreSQL.
+Capa
+Tecnología
+Responsabilidad
+Frontend web
+React 19 + Vite 8 + TypeScript 6
+Pantallas de administración y consulta
+Enrutamiento web
+react-router-dom 7
+Navegación entre módulos
+API
+FastAPI 0.165
+Reglas de negocio y endpoints REST
+Persistencia
+SQLAlchemy 2.1 + PostgreSQL (Supabase)
+Almacenamiento de la información
+Autenticación
+JWT HS256 + bcrypt
+Sesión y control de acceso
+Despliegue
+Vercel + runtime Python
+Frontend y API en producción
+1.1 Módulos existentes
+Módulo
+Responsabilidad
+Uso en la app móvil
+Autenticación
+Validar credenciales y emitir el token JWT
+Pantalla de inicio de sesión
+Productos
+Catálogo, precios, stock y alertas
+Lista, detalle y formulario
+Pedidos
+Registro, edición, estado y pago
+Lista, detalle y formulario
+Inventario
+Entradas, salidas y resumen de stock
+Resumen, alertas y movimientos
+Reportes
+Dashboard, balance y ventas por canal
+Panel de inicio y reportes
+Usuarios
+Administradores, vendedores y clientes
+Lista y formulario (solo admin)
+Auditoría
+Eventos del sistema y actividad de clientes
+Consulta (solo admin)
+1.2 Limitaciones del acceso web
+El sistema funciona correctamente en escritorio, pero su uso desde un teléfono presenta limitaciones:
+Las tablas y formularios están diseñados para pantallas grandes.
+No existe una sesión persistente pensada para uso móvil.
+Los flujos de pedidos e inventario requieren varios pasos y scroll.
+El panel de reportes no tiene una versión resumida para consulta rápida.
+No hay una aplicación instalable ni un acceso directo desde el celular.
+1.3 Oportunidades de mejora
+Construir un cliente móvil que reutilice la misma API, sin duplicar la lógica de negocio.
+VED Móvil · Documentación técnica
+Página 3 de 27
+
+
+===== PAGINA 4 =====
+Organizar la interfaz por tareas concretas y adaptadas a una sola mano.
+Centralizar el cliente HTTP, el token y el manejo de errores.
+Mantener la sesión entre aperturas de la aplicación.
+Permitir cambiar la URL del API para trabajar contra producción o un backend local.
+Restringir Usuarios y Auditoría según el rol del usuario.
+Implementar componentes reutilizables para tarjetas, campos, botones, badges y estados vacíos.
+Simplificar los reportes a métricas y gráficos legibles en pantalla pequeña.
+VED Móvil · Documentación técnica
+Página 4 de 27
+
+
+===== PAGINA 5 =====
+2. Arquitectura propuesta
+La aplicación se organiza por responsabilidades: src/app contiene las rutas y pantallas; components la interfaz
+reutilizable; context la sesión; hooks la carga de datos; services la comunicación con el API; utils el formato y
+el almacenamiento; theme , types y constants los elementos compartidos.
+2.1 Arquitectura del frontend
+┌──────────────────────────────────────────────────────────────┐
+│                  EXPO GO / NAVEGADOR WEB                     │
+│                                                              │
+│  ┌────────────────────────────────────────────────────────┐  │
+│  │ src/app  (Expo Router)                                 │  │
+│  │ login · tabs · detalles · formularios · administración │  │
+│  └──────────────────────────┬─────────────────────────────┘  │
+│                             │ props / hooks                  │
+│  ┌──────────────────────────▼─────────────────────────────┐  │
+│  │ components/  UI reutilizable                           │  │
+│  │ Screen · Header · Card · Button · Field · Badge · ...  │  │
+│  └────────────────────────────────────────────────────────┘  │
+│                                                              │
+│  ┌───────────────────────┐      ┌─────────────────────────┐  │
+│  │ context/AuthContext   │      │ hooks/useApi            │  │
+│  │ sesión · token · rol  │      │ carga · refresco · error│  │
+│  └───────────┬───────────┘      └───────────┬─────────────┘  │
+│              │                              │                │
+│  ┌───────────▼──────────────────────────────▼─────────────┐  │
+│  │ services/http.ts  +  services/vedApi.ts                │  │
+│  │ URL base · Bearer · timeout · normalización de datos   │  │
+│  └──────────────────────────┬─────────────────────────────┘  │
+│                             │                                │
+│  ┌──────────────────────────▼─────────────────────────────┐  │
+│  │ utils/storage.ts  (SecureStore | localStorage)         │  │
+│  └────────────────────────────────────────────────────────┘  │
+└──────────────────────────────┬───────────────────────────────┘
+│ HTTPS + JWT Bearer
+▼
+┌──────────────────────────────────┐
+│ API FastAPI  /api  (Vercel)      │
+│ SQLAlchemy → PostgreSQL Supabase │
+└──────────────────────────────────┘
+VED Móvil · Documentación técnica
+Página 5 de 27
+
+
+===== PAGINA 6 =====
+2.2 Diagrama de componentes
+RootLayout  (src/app/_layout.tsx)
+│
+├── AuthProvider
+│   ├── restaura token y usuario guardados
+│   ├── login / logout / changeApiUrl
+│   ├── bloqueo tras 3 intentos fallidos
+│   └── guard de navegación (usuario ↔ login)
+│
+├── Stack
+│   ├── login.tsx
+│   │
+│   ├── (tabs)/_layout.tsx
+│   │   ├── index.tsx        → Dashboard
+│   │   ├── productos.tsx    → producto/[id].tsx → producto-form.tsx
+│   │   ├── pedidos.tsx      → pedido/[id].tsx   → pedido-form.tsx
+│   │   ├── inventario.tsx   → movimiento-form.tsx
+│   │   └── mas.tsx          → reportes / usuarios / auditoria / perfil
+│   │
+│   ├── usuarios.tsx         → usuario-form.tsx
+│   ├── reportes.tsx
+│   ├── auditoria.tsx
+│   └── perfil.tsx
+│
+└── Componentes compartidos
+├── Screen, Header, IconButton
+├── Card, SectionHeader, EmptyState, ErrorState
+├── Button, TextField, SearchBar
+├── MetricCard, BarList, Badge
+├── PickerField, Segmented, Stepper
+└── theme, types, constants, format
+VED Móvil · Documentación técnica
+Página 6 de 27
+
+
+===== PAGINA 7 =====
+2.3 Diagrama de flujo de interacción
+Abrir la aplicación
+│
+▼
+┌────────────────────────┐
+│ ¿Sesión guardada?      │
+└───────┬────────┬───────┘
+no │        │ sí
+▼        ▼
+┌──────────┐  ┌────────────────────┐
+│  Login   │  │ Restaurar token    │
+└────┬─────┘  │ y usuario          │
+│        └─────────┬──────────┘
+│ POST /auth/login │
+▼                  ▼
+┌──────────────┐   ┌───────────────┐
+│ Token + user │──►│ Tabs (Inicio) │
+└──────┬───────┘   └───────┬───────┘
+│                   │
+│        ┌──────────┼───────────┐
+│        ▼          ▼           ▼
+│   Dashboard   Productos    Pedidos
+│   Reportes    Inventario    Más
+│        │          │           │
+│        └──────────┴───────────┘
+│                   │
+│            401 Unauthorized
+│                   │
+▼                   ▼
+┌──────────────────────────────────┐
+│ logout automático → /login       │
+└──────────────────────────────────┘
+2.4 Navegación y rutas
+Ruta
+Pantalla
+Acceso
+/login
+Inicio de sesión y configuración del API
+Público
+/
+Dashboard con métricas y accesos rápidos
+Autenticado
+/productos
+Lista y búsqueda de productos
+Autenticado
+/producto/[id]
+Detalle, alertas y acciones del producto
+Autenticado
+/producto-form
+Crear o editar producto
+Autenticado
+/pedidos
+Lista de pedidos por estado
+Autenticado
+VED Móvil · Documentación técnica
+Página 7 de 27
+
+
+===== PAGINA 8 =====
+Ruta
+Pantalla
+Acceso
+/pedido/[id]
+Detalle, cambio de estado y pago
+Autenticado
+/pedido-form
+Crear o editar pedido
+Autenticado
+/inventario
+Resumen, alertas y movimientos
+Autenticado
+/movimiento-form
+Registrar entrada o salida
+Autenticado
+/reportes
+Dashboard, balance y canales
+Autenticado
+/usuarios
+Lista de usuarios
+Solo administrador
+/usuario-form
+Crear o editar usuario
+Solo administrador
+/auditoria
+Eventos y actividad de clientes
+Solo administrador
+/perfil
+Cuenta, URL del API y cierre de sesión
+Autenticado
+2.5 Comunicación padre-hijo
+AuthProvider entrega user , loading , apiUrl , attemptsLeft , lockSeconds , login , logout y
+changeApiUrl mediante contexto.
+RootLayout consume la sesión y decide si muestra el login o las pestañas.
+Las pantallas usan useApi(loader) para recibir data , error , loading , refreshing , reload y refresh .
+Los componentes visuales reciben datos y configuración por props: Header recibe title y subtitle ; Card
+recibe children ; Badge recibe label y tone ; PickerField recibe options y value .
+Las listas reciben funciones de renderizado ( renderItem ) y datos ya normalizados por la capa de servicios.
+2.6 Comunicación hijo-padre
+TextField notifica cada cambio con onChangeText .
+Button ejecuta onPress y muestra su propio estado loading .
+PickerField notifica la opción elegida con onSelect .
+Segmented notifica el cambio de pestaña o periodo con onChange .
+Stepper notifica la cantidad con onChange .
+Card puede actuar como botón mediante onPress .
+Las pantallas de detalle navegan con router.push , router.replace y router.back .
+ErrorState y EmptyState reciben onRetry / onAction para reintentar o crear un registro.
+2.7 Props y estados
+Estado / prop
+Ubicación
+Uso
+user
+AuthContext
+Usuario autenticado y rol efectivo.
+loading
+AuthContext
+Controla la pantalla de carga inicial.
+VED Móvil · Documentación técnica
+Página 8 de 27
+
+
+===== PAGINA 9 =====
+Estado / prop
+Ubicación
+Uso
+apiUrl
+AuthContext
+URL base activa del API.
+attemptsLeft
+AuthContext
+Intentos disponibles antes del bloqueo.
+lockSeconds
+AuthContext
+Cuenta regresiva del bloqueo de acceso.
+data
+useApi
+Respuesta normalizada de la pantalla.
+error
+useApi
+Mensaje legible para el usuario.
+refreshing
+useApi
+Indicador de actualización por gesto.
+identifier / password
+login.tsx
+Credenciales del formulario.
+draftUrl
+login.tsx
+URL del API antes de guardarla.
+customerId / items
+pedido-form.tsx
+Cliente y líneas del pedido.
+paymentStatus / paymentType
+pedido/[id].tsx
+Estado y medio de pago.
+reason / quantity
+movimiento-form.tsx
+Motivo y cantidad del movimiento.
+search
+Listas
+Texto de búsqueda con retardo.
+tab
+auditoria.tsx
+Alterna eventos y clientes.
+period
+reportes.tsx
+Periodo de 3, 6 o 12 meses.
+VED Móvil · Documentación técnica
+Página 9 de 27
+
+
+===== PAGINA 10 =====
+3. Implementación
+3.1 Estructura final
+Moviles/
+├── MiGastoMovil_JoseCastillo (1).pdf      Documento de referencia
+├── README.md
+├── documentacion/
+│   ├── VED_Movil_Documentacion.md
+│   ├── VED_Movil_Documentacion.pdf
+│   ├── build-pdf.cjs
+│   ├── merge-pdf.py
+│   └── capturas/
+│
+└── vedmovil/
+├── app.json
+├── package.json
+├── tsconfig.json
+├── .env.example
+├── assets/
+│   ├── icon.png
+│   ├── splash-icon.png
+│   ├── favicon.png
+│   └── android-icon-*.png
+│
+└── src/
+├── app/
+│   ├── _layout.tsx
+│   ├── index.tsx
+│   ├── login.tsx
+│   ├── perfil.tsx
+│   ├── reportes.tsx
+│   ├── usuarios.tsx
+│   ├── usuario-form.tsx
+│   ├── auditoria.tsx
+│   ├── producto-form.tsx
+│   ├── pedido-form.tsx
+│   ├── movimiento-form.tsx
+│   ├── (tabs)/
+│   │   ├── _layout.tsx
+│   │   ├── index.tsx
+│   │   ├── productos.tsx
+│   │   ├── pedidos.tsx
+│   │   ├── inventario.tsx
+│   │   └── mas.tsx
+│   ├── producto/
+│   │   └── [id].tsx
+VED Móvil · Documentación técnica
+Página 10 de 27
+
+
+===== PAGINA 11 =====
+│   └── pedido/
+│       └── [id].tsx
+│
+├── components/
+│   ├── Screen.tsx
+│   ├── Header.tsx
+│   ├── Card.tsx
+│   ├── Button.tsx
+│   ├── Field.tsx
+│   ├── Badge.tsx
+│   ├── MetricCard.tsx
+│   ├── BarList.tsx
+│   ├── Picker.tsx
+│   └── Stepper.tsx
+│
+├── context/
+│   └── AuthContext.tsx
+├── hooks/
+│   └── useApi.ts
+├── services/
+│   ├── http.ts
+│   └── vedApi.ts
+├── utils/
+│   ├── format.ts
+│   └── storage.ts
+├── constants.ts
+├── theme.ts
+└── types.ts
+3.2 Separación de responsabilidades y reutilización
+Carpeta / archivo
+Responsabilidad
+src/app
+Rutas, pantallas y composición de la interfaz.
+components
+Componentes visuales sin lógica de negocio.
+context/AuthContext
+Sesión, token, rol, bloqueo y cambio de API.
+hooks/useApi
+Carga, refresco, enfoque y manejo de errores.
+services/http
+URL base, token Bearer, timeout y errores.
+services/vedApi
+Endpoints y normalización de respuestas.
+utils/format
+Moneda, fechas, números y etiquetas.
+utils/storage
+SecureStore en móvil y localStorage en web.
+theme
+Paleta, espaciados, radios, tipografía y sombras.
+VED Móvil · Documentación técnica
+Página 11 de 27
+
+
+===== PAGINA 12 =====
+Carpeta / archivo
+Responsabilidad
+types
+Contratos TypeScript del dominio.
+constants
+Estados, pagos, canales, motivos y presentaciones.
+La reutilización se apoya en tres ideas:
+1. Un componente por responsabilidad visual. Las pantallas no repiten estilos de tarjetas, campos o botones.
+2. Un único cliente HTTP. Todas las solicitudes aplican la misma URL, el token y el tratamiento de errores.
+3. Normalización en la frontera. vedApi.ts traduce las respuestas del backend ( id_producto ,
+nombre_completo , estado_pedido , etc.) a los tipos de la app ( Product , AppUser , Order ).
+3.3 Capa de servicios y API
+La app consume la API desplegada en https://ved-system.vercel.app/api . La URL se puede cambiar desde el
+login o el perfil y se guarda en el dispositivo.
+Módulo
+Método y ruta
+Propósito
+Auth
+POST /auth/login
+Validar credenciales y obtener el token.
+Catálogos
+GET /colores
+Listar colores disponibles.
+Catálogos
+GET /referencias
+Listar referencias de producto.
+Catálogos
+GET /ciudades
+Listar ciudades para usuarios.
+Productos
+GET /productos?search=
+Buscar y listar productos.
+Productos
+GET /productos/{id}
+Consultar un producto.
+Productos
+POST /productos
+Crear producto.
+Productos
+PUT /productos/{id}
+Actualizar producto.
+Productos
+DELETE /productos/{id}
+Eliminar producto.
+Productos
+GET /productos/alertas/bajo-stock
+Consultar stock bajo o agotado.
+Pedidos
+GET /pedidos?limit=500
+Listar pedidos.
+Pedidos
+GET /pedidos/{id}
+Consultar un pedido.
+Pedidos
+POST /pedidos
+Crear pedido.
+Pedidos
+PUT /pedidos/{id}
+Editar pedido en estado Pendiente.
+Pedidos
+PATCH /pedidos/{id}/estado
+Cambiar estado del pedido.
+Pedidos
+PATCH /pedidos/{id}/pago
+Cambiar estado o medio de pago.
+Inventario
+GET /inventario/resumen
+Totales de entradas, salidas y stock.
+Inventario
+GET /inventario/movimientos?limit=
+Historial de movimientos.
+VED Móvil · Documentación técnica
+Página 12 de 27
+
+
+===== PAGINA 13 =====
+Módulo
+Método y ruta
+Propósito
+Inventario
+POST /inventario/movimientos
+Registrar entrada o salida.
+Reportes
+GET /reportes/dashboard
+Métricas, serie, categorías y mejores ventas.
+Reportes
+GET /reportes/balance-periodo?meses=
+Balance de 3, 6 o 12 meses.
+Reportes
+GET /reportes/ventas-por-canal
+Ventas por persona, Facebook y WhatsApp.
+Usuarios
+GET /usuarios?rol=
+Listar usuarios por rol.
+Usuarios
+GET /usuarios/{id}
+Consultar un usuario.
+Usuarios
+POST /usuarios
+Crear usuario.
+Usuarios
+PUT /usuarios/{id}
+Actualizar usuario.
+Usuarios
+PATCH /usuarios/{id}/estado
+Activar o inactivar usuario.
+Usuarios
+DELETE /usuarios/{id}
+Eliminar usuario.
+Auditoría
+GET /auditoria?limit=&offset=
+Eventos del sistema paginados.
+La auditoría de clientes no tiene un endpoint propio: se calcula en el dispositivo combinando GET /usuarios?
+rol=cliente y GET /pedidos?limit=500 , agrupando pedidos por identificador o nombre y sumando el total
+gastado.
+Nota de despliegue: el código del backend define 
+GET /api/auditoria , pero el despliegue público
+consultado el 06/12/2026 responde 404 . La app maneja ese caso de forma explícita: la pestaña Eventos
+muestra «Auditoría no disponible» con la causa y un botón para reintentar, mientras la pestaña Clientes sigue
+funcionando porque se calcula con endpoints disponibles. Al desplegar la versión actual del backend, la pestaña
+de eventos se habilita sin cambios en el cliente.
+3.4 Reglas de negocio implementadas
+Sesión y acceso
+El token se envía en la cabecera Authorization: Bearer <token> .
+La sesión se guarda en SecureStore en iOS/Android y en localStorage en web.
+Un 401 fuera de /auth/* cierra la sesión y regresa al login.
+Tres intentos fallidos bloquean el formulario durante 60 segundos.
+Cambiar la URL del API cierra la sesión porque el token pertenece al servidor anterior.
+Roles
+super_admin se presenta como Supremo.
+admin se presenta como Administrador.
+cliente se presenta como Cliente.
+Usuarios y Auditoría solo se abren para roles administrativos.
+VED Móvil · Documentación técnica
+Página 13 de 27
+
+
+===== PAGINA 14 =====
+Pedidos
+Solo los pedidos en estado Pendiente se pueden editar.
+El flujo es Pendiente → Alistamiento → Entregado .
+Un pedido puede cancelarse desde Pendiente o Alistamiento .
+Al pasar a Alistamiento el backend descuenta inventario.
+Cancelar desde Alistamiento genera un reembolso.
+Al actualizar un pedido no se envía estado_pedido ; el backend conserva el estado.
+El pago se actualiza por separado con estado y medio de pago.
+Inventario
+Los motivos de entrada son Producción y Reembolso .
+Los motivos de salida son Daño , Defecto , Regalo y Muestra .
+La venta la genera el backend al alistar un pedido, no el formulario móvil.
+El resumen muestra stock actual, ingresado, retirado y vendido.
+Los productos con stock bajo o agotado se destacan para reposición.
+Reportes
+El dashboard resume ventas, cartera, alistamiento, entregas, usuarios y productos.
+El balance admite periodos de 3, 6 y 12 meses.
+Las ventas por canal se muestran como barras comparativas.
+Los valores se normalizan porque el backend usa nombres como valor_pedidos , cantidad_pedidos y
+ticket_promedio .
+3.5 Seguridad, sesión y configuración
+Elemento
+Implementación
+Token
+SecureStore en nativo, localStorage en web.
+Usuario
+Se guarda serializado y se valida al restaurar.
+URL del API
+Editable, validada con http:// o https:// y persistida.
+Timeout
+20 segundos por solicitud con AbortController .
+Errores
+Mensajes en español para 401, 403, 404, 422 y 5xx.
+Credenciales demo
+Solo se muestran como atajo en el login; no se almacenan.
+Datos sensibles
+No se escriben tokens ni contraseñas en la consola.
+Configuración por entorno:
+VED Móvil · Documentación técnica
+Página 14 de 27
+
+
+===== PAGINA 15 =====
+# vedmovil/.env.example
+EXPO_PUBLIC_API_URL=https://ved-system.vercel.app/api
+# Backend local desde un celular en la misma red:
+# EXPO_PUBLIC_API_URL=http://192.168.1.100:8000/api
+3.6 Ejecución
+cd Moviles/vedmovil
+npm install
+npx expo start
+Después se abre el proyecto con Expo Go en el teléfono o se pulsa w para la versión web. Si se usa un backend local,
+el celular y el computador deben estar en la misma red y la URL debe apuntar a la IP del computador, no a
+localhost .
+Para regenerar este documento y sus capturas de referencia:
+cd Moviles/documentacion
+node build-pdf.cjs
+El script convierte el Markdown con marked , imprime con Chrome headless, une portada y contenido con pypdf y
+numera las páginas con PyMuPDF . Requiere Chrome instalado y las capturas en capturas/ .
+Credenciales de prueba del entorno desplegado:
+Perfil
+Usuario
+Contraseña
+Administrador
+admin01
+admin123
+Superadministrador
+superadmin
+admin123
+Cliente
+cliente01
+cliente123
+3.7 Validación técnica
+Comprobación
+Comando
+Resultado
+Tipos
+npx tsc --noEmit
+Sin errores
+Diagnóstico Expo
+npx expo-doctor
+20/20 comprobaciones aprobadas
+Build web
+npx expo export --platform web
+915 módulos y 37 recursos generados
+API real
+POST /auth/login
+200 con token y usuario administrador
+VED Móvil · Documentación técnica
+Página 15 de 27
+
+
+===== PAGINA 16 =====
+4. Evidencias de funcionamiento
+Las capturas se obtuvieron del build web de la misma aplicación (React Native Web). En Expo Go se conserva el mismo
+código de pantallas, componentes y servicios.
+4.1 Inicio de sesión
+Formulario con usuario o correo, contraseña, atajo de credenciales demo, bloqueo por intentos y acceso a la
+configuración del servidor.
+VED Móvil · Documentación técnica
+Página 16 de 27
+
+
+===== PAGINA 17 =====
+4.2 Dashboard
+Resumen de ventas, cartera pendiente, alistamiento, entregas, pedidos por estado, productos con stock bajo y mejores
+vendedores.
+VED Móvil · Documentación técnica
+Página 17 de 27
+
+
+===== PAGINA 18 =====
+4.3 Productos
+Búsqueda, filtro por stock bajo, tarjetas con precio, presentación, color y estado del inventario.
+VED Móvil · Documentación técnica
+Página 18 de 27
+
+
+===== PAGINA 19 =====
+4.4 Pedidos
+Pedidos agrupados por estado, canal de venta, cliente, total y estado de pago.
+VED Móvil · Documentación técnica
+Página 19 de 27
+
+
+===== PAGINA 20 =====
+4.5 Inventario
+Totales de stock, productos por reabastecer y trazabilidad de movimientos de entrada y salida.
+VED Móvil · Documentación técnica
+Página 20 de 27
+
+
+===== PAGINA 21 =====
+4.6 Reportes
+Balance por periodo, ventas por canal, ticket promedio y comparación de ingresos.
+VED Móvil · Documentación técnica
+Página 21 de 27
+
+
+===== PAGINA 22 =====
+4.7 Auditoría
+La pestaña Eventos consulta GET /auditoria . En el despliegue actual la ruta responde 404 , por lo que la app
+explica la causa y ofrece reintentar en lugar de mostrar un error técnico.
+VED Móvil · Documentación técnica
+Página 22 de 27
+
+
+===== PAGINA 23 =====
+La pestaña Clientes no depende de /auditoria : combina usuarios y pedidos para mostrar cantidad de compras,
+total gastado y última compra. Visible solo para administradores.
+VED Móvil · Documentación técnica
+Página 23 de 27
+
+
+===== PAGINA 24 =====
+4.8 Usuarios
+Listado con filtros por equipo y clientes, rol, estado y acceso al formulario de creación o edición. Visible solo para
+administradores.
+VED Móvil · Documentación técnica
+Página 24 de 27
+
+
+===== PAGINA 25 =====
+4.9 Perfil
+Datos de la cuenta, rol, estado, URL del API y cierre de sesión.
+VED Móvil · Documentación técnica
+Página 25 de 27
+
+
+===== PAGINA 26 =====
+4.10 Resultados de validación
+$ npx tsc --noEmit
+(sin salida: compilación correcta)
+$ npx expo-doctor
+Running 20 checks on your project...
+20/20 checks passed. No issues detected!
+$ npx expo export --platform web
+Web Bundled 1617ms node_modules\expo-router\entry.js (915 modules)
+› Assets (37)
+VED Móvil · Documentación técnica
+Página 26 de 27
+
+
+===== PAGINA 27 =====
+5. Conclusiones
+La construcción de VED Móvil demuestra que un sistema web existente puede ampliarse con un cliente móvil sin
+reescribir sus reglas de negocio. La app reutiliza la API de producción, normaliza las respuestas en una sola capa y
+mantiene las pantallas enfocadas en tareas concretas.
+La separación entre rutas, componentes, contexto, hooks y servicios reduce el acoplamiento: un cambio en el diseño
+de una tarjeta no afecta la autenticación, y un cambio en un endpoint se concentra en vedApi.ts . Los componentes
+reutilizables también disminuyen la duplicación y mantienen una identidad visual coherente con la marca.
+El manejo de sesión, roles y errores convierte al prototipo en una herramienta utilizable en el día a día: la sesión
+sobrevive al cierre de la app, el token se protege en el dispositivo, los permisos administrativos se respetan y los fallos
+de red se explican en español.
+Como trabajo futuro se propone: agregar notificaciones de stock bajo, permitir adjuntar comprobantes de pago,
+incluir un modo sin conexión para consultas frecuentes, generar un build instalable con EAS y ampliar las pruebas
+automatizadas de los flujos de pedido e inventario.
+VED Móvil · Documentación técnica
+Página 27 de 27

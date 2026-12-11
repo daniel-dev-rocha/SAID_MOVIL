@@ -359,6 +359,61 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:8000
 | Metro/Expo falla | Caché o dependencia faltante | `rm -rf node_modules .expo && npm install && npx expo start -c` |
 | `npm` bloqueado en PowerShell | ExecutionPolicy | Usar `cmd /c "npm install"` o CMD/Git Bash |
 | Login con usuarios seed no funciona | Hash ficticio en seed | Registrar usuario nuevo |
+| Se negó el permiso de firewall a Python | Windows creó una regla de bloqueo y el celular no alcanza la API | Ver **9.1** y volver a permitir `python.exe` / puerto 8000 |
+| `Permission denied` al crear `venv` o al instalar | Antivirus, “Acceso controlado a carpetas” o política del equipo | Ver **9.2** (exclusión de carpeta y permiso a Python) |
+
+---
+
+## 9.1 Si se negaron permisos a Python (firewall de Windows)
+
+Síntoma típico: en el PC `http://localhost:8000/docs` abre, pero el celular o el emulador muestran `Network Error` y la app no pasa del login.
+
+1. **Confirmar que el backend escucha en todas las interfaces** (no solo en `127.0.0.1`):
+   ```bash
+   uvicorn main:app --reload --host 0.0.0.0 --port 8000
+   ```
+2. **Probar desde el celular** (misma Wi-Fi), en el navegador del teléfono:
+   `http://IP_DEL_PC:8000/api/salud`
+   - Si responde `{"status":"ok"}` → el problema es la app (URL mal escrita o caché de Expo).
+   - Si no responde → firewall o red.
+3. **Volver a permitir Python** (requiere administrador). En PowerShell como Administrador:
+   ```powershell
+   # Ver reglas de bloqueo existentes para Python
+   Get-NetFirewallRule -DisplayName "*python*" | Select DisplayName, Direction, Action, Enabled
+
+   # Eliminar una regla de bloqueo creada al negar el aviso
+   Get-NetFirewallRule -DisplayName "*python*" | Where-Object Action -eq "Block" | Remove-NetFirewallRule
+
+   # Crear una regla explícita para el puerto 8000 en red privada
+   New-NetFirewallRule -DisplayName "SAID API 8000" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow -Profile Private
+   ```
+4. **Alternativa gráfica:** Seguridad de Windows → Firewall y protección de red → Permitir una aplicación a través del firewall → Cambiar configuración → marcar `python.exe` en **Privada** (y, si aplica, Pública).
+5. **Verificar el perfil de red:** la Wi-Fi debe ser **Privada**, no Pública. Si es Pública, Windows aplica reglas más estrictas.
+6. **Reiniciar el backend** y repetir la prueba desde el celular.
+
+> Si el equipo es corporativo y no permiten abrir el puerto, usa un hotspot del celular (PC y celular en la misma red) o expón la API por HTTPS (Render + Neon), que es la vía usada por el APK.
+
+## 9.2 Si Windows/antivirus niega escribir el `venv`
+
+Síntoma: `Permission denied`, `Access is denied` o el antivirus elimina archivos al ejecutar `python -m venv venv`.
+
+1. **No copies el `venv` de otro equipo**: bórralo y recréalo.
+   ```bash
+   rmdir /s /q venv
+   python -m venv venv
+   venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+2. **Acceso controlado a carpetas** (Seguridad de Windows → Protección contra virus y amenazas → Protección contra ransomware → Administrar → Acceso controlado a carpetas):
+   - Agrega una exclusión para la carpeta del proyecto, o
+   - Permite `python.exe` y `pip.exe`.
+3. **Antivirus de terceros:** agrega la carpeta del proyecto como exclusión y vuelve a crear el `venv`.
+4. **Política de ejecución de PowerShell** (si bloquea `Activate.ps1`):
+   ```powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   .\venv\Scripts\Activate.ps1
+   ```
+5. Si el equipo impide crear entornos virtuales por política, usa una instalación de Python en el perfil del usuario (no en `C:\Program Files`) o ejecuta el backend en otro equipo/contenedor.
 
 ---
 
@@ -368,7 +423,8 @@ EXPO_PUBLIC_API_URL=http://10.0.2.2:8000
 - [ ] BD `said` creada.
 - [ ] Script `said_db.sql` ejecutado.
 - [ ] `backend/.env` creado con credenciales correctas.
-- [ ] `venv` creado e dependencias instaladas.
+- [ ] `venv` **creado en ese equipo** (no copiado) y dependencias instaladas.
+- [ ] Firewall permite `python.exe` o el puerto 8000 en red privada (ver 9.1).
 - [ ] Backend corriendo en `:8000` y `/docs` abre.
 - [ ] `said-mobile/.env` con URL correcta.
 - [ ] `npm install` ejecutado.

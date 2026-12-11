@@ -1,0 +1,160 @@
+
+
+===== PAGINA 1 =====
+Informe de Desarrollo: Segunda Versión de la 
+Aplicación de Gastos (MiGasto) 
+Objetivo: Documentar la implementación de las mejoras planteadas para la segunda versión 
+de la aplicación, relacionando cada requerimiento técnico (Reto) con su respectivo commit en 
+el control de versiones y los componentes desarrollados en el proyecto. 
+Resumen de Trazabilidad (Retos vs. Commits) 
+Reto 
+Descripción del 
+Requerimiento 
+Commit Asociado 
+Hash 
+Reto 0 
+Implementar arquitectura 
+modular 
+feat(migasto): 
+modularizar pantalla 
+principal 
+08a2563 
+Reto 1 
+Mejorar el diseño del Header 
+feat(migasto): mejorar 
+encabezado de gastos 
+bbefc9d 
+Reto 2 
+Recuperar y mostrar la 
+información de cada gasto 
+feat(migasto): consultar 
+gastos desde API 
+7d0b8c7 
+Reto 3 
+Implementar un SELECT para 
+seleccionar categorías 
+feat(migasto): 
+seleccionar categoria al 
+registrar gastos 
+44f63a4 
+Reto 4 
+Validar que las categorías no se 
+repitan 
+feat(migasto): validar 
+categorias duplicadas 
+fa2c9d3 
+Reto 5 
+Implementar una pantalla de 
+carga (Loading) 
+feat(migasto): anadir 
+pantalla de carga 
+inicial 
+cd6108b 
+Detalle de Implementación por Reto 
+Reto 0: Implementar arquitectura modular 
+●​ Commit: feat(migasto): modularizar pantalla principal (08a2563) 
+●​ Autores: sofia603n-cell y Copilot 
+
+
+===== PAGINA 2 =====
+●​ Implementación realizada: 
+○​ Se reestructuró el código base separando la lógica de negocio, los servicios y 
+la interfaz de usuario en directorios especializados (src/components/, 
+src/services/, src/hooks/, src/constants/). 
+○​ Se centralizó la administración del estado global, el ciclo de vida y la 
+comunicación entre los diferentes módulos dentro del archivo principal 
+src/app.js. 
+○​ Se extrajeron las vistas de formularios y listados en componentes 
+independientes (ExpenseForm.tsx, CategoryForm.tsx, 
+ExpenseList.tsx) para facilitar el mantenimiento y la escalabilidad. 
+Reto 1: Mejorar el diseño del Header 
+●​ Commit: feat(migasto): mejorar encabezado de gastos (bbefc9d) 
+●​ Autores: sofia603n-cell 
+●​ Implementación realizada: 
+●​ Se creó el componente dedicado src/components/AppHeader.tsx para 
+gestionar la cabecera de la aplicación con un diseño moderno y adaptable a 
+pantallas móviles y web. 
+●​ Se desarrolló el componente src/components/BrandMark.tsx junto con los 
+recursos gráficos en assets/images/ (icon.png, logo-glow.png) para 
+integrar la identidad visual propia de la aplicación. 
+●​ Se optimizaron los márgenes, la alineación y la jerarquía visual de los elementos 
+del encabezado. 
+Reto 2: Recuperar y mostrar la información de cada gasto 
+●​ Commit: feat(migasto): consultar gastos desde API (7d0b8c7) 
+●​ Autores: sofia603n-cell 
+●​ Implementación realizada: 
+●​ Se implementó la consulta y recuperación de datos mediante la capa de 
+servicios (src/services/storage.ts, posteriormente ajustada en el 
+commit eb603f6 para soportar persistencia local sin depender exclusivamente 
+de la API externa). 
+
+
+===== PAGINA 3 =====
+●​ Se construyó el componente src/components/ExpenseList.tsx para 
+renderizar cada gasto registrado de forma estructurada. 
+●​ Cada tarjeta o fila de gasto presenta claramente la Categoría, la Descripción 
+y el Valor, mejorando la legibilidad para el usuario. 
+Reto 3: Implementar un SELECT para seleccionar categorías 
+●​ Commit: feat(migasto): seleccionar categoria al registrar gastos 
+(44f63a4) 
+●​ Autores: sofia603n-cell 
+●​ Implementación realizada: 
+●​ Se desarrolló el componente reutilizable 
+src/components/CategorySelect.tsx para funcionar como selector 
+desplegable de categorías. 
+●​ Se conectó el selector con el estado de categorías disponibles en src/app.js 
+para que las opciones se carguen dinámicamente a medida que se crean 
+nuevas. 
+●​ Se integró este componente dentro de src/components/ExpenseForm.tsx, 
+permitiendo asociar obligatoriamente una categoría al registrar un nuevo gasto. 
+Reto 4: Validar que las categorías no se repitan 
+●​ Commit: feat(migasto): validar categorias duplicadas (fa2c9d3) 
+●​ Autores: sofia603n-cell 
+●​ Implementación realizada: 
+●​ Se incorporó lógica de validación en src/components/CategoryForm.tsx y 
+en el manejador de estado de src/app.js antes de confirmar el registro de 
+una nueva categoría. 
+●​ El sistema normaliza el texto ingresado (eliminando espacios innecesarios y 
+comparando sin distinción de mayúsculas/minúsculas) para verificar si la 
+categoría ya existe en el listado. 
+●​ En caso de detectar un duplicado, se bloquea el registro y se despliega una 
+alerta o mensaje informativo al usuario indicando que la categoría ya se 
+encuentra registrada. 
+
+
+===== PAGINA 4 =====
+Reto 5: Implementar una pantalla de carga (Loading) 
+●​ Commit: feat(migasto): anadir pantalla de carga inicial (cd6108b) 
+●​ Autores: sofia603n-cell 
+●​ Implementación realizada: 
+●​ Se creó el componente src/components/LoadingScreen.tsx que actúa 
+como pantalla de bienvenida (Splash Screen) al iniciar la aplicación. 
+●​ Se integró el logotipo de la aplicación (BrandMark) acompañado de un 
+indicador visual de progreso y animación (animated-icon.tsx). 
+●​ Se configuró un temporizador en src/app.js para mantener visible la pantalla 
+durante 3 segundos exactos antes de realizar una transición fluida hacia la 
+interfaz principal de gestión de gastos. 
+Commits Complementarios de Estabilización y Soporte 
+Adicionalmente a los 6 retos principales, se realizaron ajustes técnicos para asegurar la 
+compatibilidad multiplataforma (Web y Móvil): 
+●​ 2ed9f1d — chore: include Expo app scaffold and assets: Configuración 
+base de Expo, recursos gráficos, fuentes e iconos adaptativos para Android y Web. 
+●​ e205aa9 — fix(web): avoid hydration mismatch and animation 
+warning: Corrección de advertencias de renderizado y compatibilidad de 
+animaciones en entornos web. 
+●​ eb603f6 — feat: guardar gastos localmente sin API: Implementación de 
+almacenamiento local persistente en src/services/storage.ts para garantizar el 
+funcionamiento offline de la aplicación. 
+Resultado Final Alcanzado 
+Se consolidó la segunda versión de la aplicación de gastos, logrando una base de código 
+modular y escalable, una interfaz profesional con pantalla de carga animada, control estricto 
+de integridad en las categorías y una visualización clara de los movimientos financieros tanto 
+en dispositivos móviles como en entornos web/escritorio. 
+ 
+Link repositorio: https://github.com/sofia603n-cell/Retos_Movile.git 
+
+
+===== PAGINA 5 =====
+ 
+ 
+ 

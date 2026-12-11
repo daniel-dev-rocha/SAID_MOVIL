@@ -1,0 +1,1687 @@
+
+
+===== PAGINA 1 =====
+VED system  
+ 
+ 
+ 
+ 
+ 
+ 
+Nombre del proyecto: VED System 
+ 
+Integrantes: Nicol Ducuara,  
+Nicolás Vargas,  
+Sebastian Macias, 
+Camilo Quintero. 
+ 
+Nombre de la funcionalidad móvil: Registro rápido de 
+movimientos de inventario. 
+ 
+Módulo del proyecto al que pertenece: Módulo de inventario. 
+ 
+Usuario principal: Super Administrador y Administrador. 
+ 
+Fecha de elaboración: 24 de octubre de 2026. 
+ 
+ 
+ 
+ 
+
+
+===== PAGINA 2 =====
+VED system  
+ 
+2.1. Contexto 
+El usuario necesita utilizar VED System desde un teléfono móvil cuando se encuentra 
+atendiendo a un cliente, registrando un pedido o verificando la disponibilidad de los 
+productos. Esto puede ocurrir dentro del negocio o en otros lugares donde se realicen 
+pedidos. Al utilizar el celular, el usuario puede consultar el inventario y registrar la 
+información de los pedidos en el momento en que se generan, sin necesidad de estar frente 
+a un computador. 
+2.2. Problema 
+Actualmente, en el negocio Velas Estrella de David, algunos pedidos pueden perderse y no 
+siempre se conoce con exactitud la cantidad de productos disponibles en el inventario. Esto 
+puede ocasionar errores al registrar pedidos, ofrecer productos que no están disponibles y 
+generar dificultades para controlar las entradas y salidas de mercancía. Además, buscar 
+manualmente cada producto dentro del sistema puede tomar tiempo y retrasar la atención al 
+cliente. 
+2.3. Justificación móvil 
+Contar con una aplicación móvil permitirá registrar los pedidos de los clientes de manera 
+más rápida y cómoda, sin necesidad de transportar una computadora portátil o estar en un 
+lugar fijo. Además, mediante el uso de la cámara del celular para escanear códigos de 
+barras, será posible identificar los productos de forma más ágil y facilitar el registro de las 
+entradas y salidas del inventario, evitando tener que buscarlos manualmente en el sistema. 
+De esta manera, VED System ofrecerá mayor movilidad, rapidez y facilidad de uso, 
+ayudando a mantener la información de los pedidos y del inventario actualizada, reducir 
+errores y mejorar la atención al cliente. 
+ 
+ 
+3. Usuario y escenario de uso  
+La funcionalidad móvil de VED System será utilizada por el administrador (Admin), el 
+superadministrador (SuperAdmin), los vendedores y las personas autorizadas para realizar 
+cambios en el inventario. Estos usuarios necesitan registrar correctamente las entradas y 
+salidas de productos, consultar las cantidades disponibles y verificar si existe suficiente 
+inventario para completar un pedido. La aplicación se utilizará principalmente durante la 
+atención a los clientes y al momento de organizar o controlar la mercancía. Permitirá 
+consultar el nombre y la cantidad disponible de cada producto, registrar el tipo y motivo del 
+movimiento, indicar las cantidades correspondientes y mostrar si falta inventario para 
+completar un pedido. Sin embargo, durante su uso pueden presentarse algunas 
+limitaciones, como el tamaño reducido de la pantalla del celular, una conexión a internet 
+inestable, poco tiempo para registrar la información, dificultades para utilizar el dispositivo 
+ 
+
+
+===== PAGINA 3 =====
+VED system  
+ 
+con una sola mano o errores al ingresar las cantidades. También pueden presentarse 
+dificultades al escanear códigos de barras por falta de iluminación o por el deterioro de las 
+etiquetas. Por esta razón, la aplicación debe ser sencilla, rápida y fácil de utilizar, además 
+de garantizar que las cantidades del inventario se actualicen correctamente para evitar 
+inconsistencias. 
+ 
+4. Alcance de la primera versión 
+Incluye: La primera versión de la funcionalidad móvil de VED System estará disponible 
+únicamente para los usuarios con roles de Admin y SuperAdmin. Contará con pantallas para 
+iniciar sesión, consultar el inventario, visualizar las cantidades disponibles de los productos, 
+registrar entradas y salidas mediante los tipos de movimiento establecidos y consultar la 
+disponibilidad de productos al momento de registrar un pedido. A través de la API, se 
+realizan operaciones para consultar productos y existencias, registrar movimientos, 
+actualizar las cantidades del inventario y verificar si hay unidades suficientes para completar 
+un pedido. El sistema deberá garantizar que las cantidades se actualicen correctamente y 
+evitar inconsistencias en el inventario. 
+No incluye: En esta primera versión, los vendedores y otros usuarios no tendrán acceso a la 
+funcionalidad móvil. Tampoco se desarrollarán nuevas funcionalidades que no sean 
+necesarias para la consulta del inventario y el registro de movimientos. Las demás 
+operaciones administrativas que no estén contempladas en esta fase, como la gestión 
+completa de usuarios, la configuración del sistema y la generación de reportes, continuarán 
+disponibles únicamente desde la aplicación web, según las funcionalidades que ya estén 
+implementadas. Además, se aplazarán posibles características adicionales, como el 
+funcionamiento sin conexión a internet y otras integraciones que no formen parte del 
+alcance inicial. 
+ 
+5. Resultado esperado 
+Al finalizar el desarrollo de la funcionalidad móvil, los usuarios Admin y SuperAdmin podrán 
+ingresar desde su celular, consultar las cantidades disponibles de los productos y registrar 
+las entradas y salidas del inventario de manera rápida y precisa. También podrán verificar la 
+disponibilidad de los productos al registrar un pedido y conocer si las existencias son 
+suficientes para completar las cantidades solicitadas. Para comprobar que la funcionalidad 
+resuelve el problema identificado, se realizarán pruebas en las que se consultará el 
+inventario, se registran movimientos con diferentes motivos y cantidades, y se verificará que 
+las existencias se actualicen correctamente. Asimismo, se comprobará que el sistema 
+identifique cuando no hay suficiente inventario para completar un pedido y que la 
+información consultada desde el celular coincida con la registrada en la base de datos. De 
+esta manera, se busca reducir los errores en el control de inventario, evitar la pérdida de 
+información y facilitar la atención a los clientes. 
+ 
+
+
+===== PAGINA 4 =====
+VED system  
+ 
+FASE 2. REQUISITOS E HISTORIAS DE USUARIO  
+1. Historias de usuario 
+HU-01. Consultar el inventario de productos 
+Como: Usuario autorizado de VED-System 
+Requiero: Consultar desde el teléfono el listado de productos con nombre, identificador, 
+existencia actual y stock mínimo. 
+Para: Conocer la disponibilidad de los productos sin depender exclusivamente de la 
+aplicación web. 
+Prioridad: Must (indispensable) 
+Dependencias: Inicio de sesión, API de consulta de productos y conexión con la base de 
+datos. 
+Criterios de aceptación 
+CA-01: Dado que el usuario inició sesión correctamente, cuando accede al módulo 
+Inventario, entonces el sistema muestra los productos disponibles con sus 
+existencias. 
+CA-02: Dado que no existen productos registrados, cuando el usuario abre el inventario, 
+entonces se presenta un mensaje indicando que no hay productos disponibles. 
+CA-03: Dado que el servicio de consulta no responde, cuando el usuario intenta cargar 
+el inventario, entonces se informa que no fue posible obtener los datos y se permite 
+reintentar. 
+HU-02. Buscar y filtrar productos 
+Como: Usuario autorizado 
+Requiero: Buscar productos por nombre o identificador y filtrar los resultados disponibles. 
+Para: Localizar rápidamente un producto específico desde el dispositivo móvil. 
+Prioridad: Must 
+Dependencias: HU-01 y servicio de consulta o búsqueda de productos. 
+Criterios de aceptación 
+CA-01: Dado que existen productos registrados, cuando el usuario introduce un nombre 
+o identificador válido, entonces el sistema muestra los registros que coinciden con la 
+búsqueda. 
+CA-02: Dado que el término introducido no coincide con ningún producto, cuando se 
+ejecuta la búsqueda, entonces se muestra un mensaje de ausencia de resultados. 
+CA-03: Dado que el usuario borra el término de búsqueda, cuando se actualizan los 
+resultados, entonces vuelve a visualizar el listado completo permitido por sus 
+permisos. 
+HU-03. Consultar el detalle y las existencias de un producto 
+Como: Usuario autorizado 
+Requiero: Consultar el detalle de un producto, su cantidad disponible y su nivel de stock 
+mínimo. 
+ 
+
+
+===== PAGINA 5 =====
+VED system  
+ 
+Para: Verificar si las existencias son suficientes antes de realizar una operación de 
+inventario. 
+Prioridad: Must 
+Dependencias: HU-01 y servicio de consulta individual de productos. 
+Criterios de aceptación 
+CA-01: Dado que un producto existe, cuando el usuario selecciona el registro, entonces 
+se muestran sus datos y su existencia actual. 
+CA-02: Dado que el identificador solicitado no corresponde a un producto existente, 
+cuando se intenta abrir su detalle, entonces se informa que el producto no está 
+disponible. 
+CA-03: Dado que ocurre un error de conexión al consultar el detalle, cuando el servicio 
+falla, entonces se informa el error sin mostrar los datos como si acabaran de 
+actualizarse. 
+HU-04. Registrar una entrada de inventario 
+Como: Usuario con permiso para gestionar inventario 
+Requiero: Registrar una entrada de unidades para un producto existente. 
+Para: Mantener actualizadas las existencias cuando ingresa nueva mercancía. 
+Prioridad: Must 
+Dependencias: HU-01, HU-03 y servicio de registro de entradas de inventario. 
+Criterios de aceptación 
+CA-01: Dado que el producto existe y la cantidad ingresada es un número entero 
+positivo, cuando el usuario confirma la entrada, entonces el sistema registra el 
+movimiento y actualiza la existencia según las reglas del backend. 
+CA-02: Dado que la cantidad está vacía, es cero, negativa o no es numérica, cuando el 
+usuario intenta registrar la entrada, entonces se rechaza la operación y se explica 
+qué debe corregir. 
+CA-03: Dado que el servidor rechaza el registro o la conexión falla, cuando se intenta 
+guardar la entrada, entonces se informa que no se confirmó la operación y se evita 
+mostrarla como exitosa. 
+HU-05. Registrar una salida de inventario 
+Como: Usuario con permiso para gestionar inventario 
+Requiero: Registrar la salida de unidades de un producto. 
+Para: Mantener el inventario actualizado cuando se retira mercancía. 
+Prioridad: Must 
+Dependencias: HU-01, HU-03 y servicio de registro de salidas de inventario. 
+Criterios de aceptación 
+CA-01: Dado que el producto cuenta con existencias suficientes y la cantidad es válida, 
+cuando se confirma la salida, entonces el sistema registra el movimiento y actualiza 
+el stock. 
+CA-02: Dado que la cantidad solicitada es superior a las existencias disponibles, cuando 
+el usuario intenta guardar la salida, entonces el sistema rechaza la operación y 
+comunica que no hay unidades suficientes. 
+ 
+
+
+===== PAGINA 6 =====
+VED system  
+ 
+CA-03: Dado que la cantidad es cero, negativa o inválida, cuando se intenta registrar la 
+salida, entonces el sistema no guarda el movimiento. 
+HU-06. Identificar productos con stock mínimo 
+Como: Usuario encargado de consultar el inventario 
+Requiero: Identificar productos cuyas existencias estén en el nivel mínimo establecido o por 
+debajo de él. 
+Para: Detectar oportunamente los productos que requieren reposición. 
+Prioridad: Must 
+Dependencias: HU-01, datos de stock mínimo por producto y regla de comparación de 
+existencias. 
+Criterios de aceptación 
+CA-01: Dado que un producto tiene existencias iguales o inferiores a su stock mínimo, 
+cuando se consulta el inventario, entonces se identifica como producto con stock 
+crítico. 
+CA-02: Dado que un producto tiene existencias superiores a su stock mínimo, cuando se 
+consulta el inventario, entonces no se clasifica como crítico. 
+CA-03: Dado que no se ha definido un stock mínimo para un producto, cuando se evalúa 
+su estado, entonces no se presenta una alerta basada en un valor inventado; el 
+sistema aplica la regla que se acuerde para estos casos. 
+HU-07. Actualizar la información de un producto 
+Como: Usuario con permiso para administrar productos 
+Requiero: Actualizar la información permitida de un producto existente desde el móvil. 
+Para: Corregir datos del inventario sin depender exclusivamente de un computador. 
+Prioridad: Should (importante, puede aplazarse) 
+Dependencias: HU-03, servicio de actualización de productos y validaciones del backend. 
+Criterios de aceptación 
+CA-01: Dado que el usuario tiene permiso y el producto existe, cuando modifica datos 
+válidos y guarda, entonces el sistema registra los cambios y muestra la información 
+actualizada. 
+CA-02: Dado que faltan campos obligatorios o los valores no cumplen las validaciones, 
+cuando se intenta guardar, entonces se indican los campos que deben corregirse. 
+CA-03: Dado que el usuario no tiene autorización o el producto ya no existe, cuando 
+intenta guardar los cambios, entonces el servidor rechaza la operación y la 
+aplicación informa el resultado. 
+HU-08. Consultar los movimientos de inventario 
+Como: Usuario autorizado 
+Requiero: Consultar los movimientos de entrada y salida registrados para los productos. 
+Para: Revisar los cambios de existencias y comprender por qué varió el inventario. 
+Prioridad: Should 
+Dependencias: HU-04, HU-05 y servicio de consulta de movimientos. 
+Criterios de aceptación 
+ 
+
+
+===== PAGINA 7 =====
+VED system  
+ 
+CA-01: Dado que existen movimientos registrados, cuando el usuario abre el historial, 
+entonces se muestran los movimientos que puede consultar según sus permisos. 
+CA-02: Dado que no hay movimientos disponibles, cuando se consulta el historial, 
+entonces se muestra un estado vacío informativo. 
+CA-03: Dado que la API no está disponible, cuando se solicita el historial, entonces se 
+informa que no fue posible cargarlo y se permite reintentar. 
+Nota de priorización: se proponen ocho historias para cubrir la consulta y el control básico 
+del inventario. La actualización de productos y la consulta de movimientos se clasifican 
+como Should porque podrían aplazarse si el equipo decide priorizar primero las operaciones 
+esenciales. Las prioridades deben confirmarse con el equipo y el instructor. 
+2. Reglas de negocio 
+Código 
+Regla de negocio 
+Justificación 
+RN-01 
+Solo los usuarios 
+autenticados y autorizados 
+podrán acceder a las 
+operaciones de inventario. 
+Evita que personas no 
+autorizadas consulten o 
+modifiquen información. 
+RN-02 
+Todo producto deberá 
+identificarse mediante un 
+identificador único. 
+Permite distinguir los 
+productos y evitar registros 
+duplicados. 
+RN-03 
+Las cantidades de entrada y 
+salida deberán ser números 
+positivos y válidos. 
+Evita movimientos con 
+cantidades incorrectas. 
+RN-04 
+Una salida de inventario no 
+podrá superar las 
+existencias disponibles. 
+Impide registrar salidas que 
+produzcan un stock 
+negativo. 
+RN-05 
+Una entrada confirmada 
+aumentará las existencias 
+del producto 
+correspondiente. 
+Mantiene actualizado el 
+inventario después de 
+recibir mercancía. 
+RN-06 
+Una salida confirmada 
+disminuirá las existencias 
+del producto 
+correspondiente. 
+Refleja los retiros reales de 
+mercancía. 
+RN-07 
+Un movimiento solo se 
+considerará exitoso cuando 
+el servidor confirme su 
+registro. 
+Evita presentar cambios 
+como guardados cuando 
+ocurrió un error. 
+RN-08 
+Un producto estará en 
+estado de stock crítico 
+cuando sus existencias 
+sean iguales o inferiores a 
+su stock mínimo 
+configurado. 
+Permite detectar productos 
+que requieren reposición. 
+RN-09 
+Los datos de un producto 
+solo podrán modificarse por 
+usuarios con los permisos 
+correspondientes. 
+Protege la información 
+frente a modificaciones no 
+autorizadas. 
+ 
+
+
+===== PAGINA 8 =====
+VED system  
+ 
+RN-10 
+Las validaciones del 
+inventario deberán aplicarse 
+en el backend, además de 
+las comprobaciones 
+realizadas en la interfaz 
+móvil. 
+Impide que se omitan las 
+restricciones mediante 
+solicitudes directas a la API. 
+RN-11 
+Cada entrada o salida 
+deberá asociarse al 
+producto correspondiente y 
+conservar la información 
+necesaria para consultar el 
+movimiento. 
+Facilita la revisión de las 
+variaciones del inventario. 
+RN-12 
+Si una operación no se 
+confirma, el sistema no 
+deberá duplicarla 
+automáticamente al 
+reintentarla. 
+Reduce el riesgo de 
+registrar dos veces una 
+entrada o salida. 
+Aclaraciones: RN-08, RN-11 y RN-12 son reglas propuestas para la funcionalidad móvil y 
+deben validarse con el comportamiento actual del backend. También falta confirmar si el 
+sistema permite eliminar productos con movimientos históricos y qué permisos exactos tiene 
+cada rol. 
+3. Requisitos no funcionales 
+Código 
+Nombre 
+Descripción / 
+condición 
+verificable 
+Método de 
+verificación 
+RNF-01 
+Usabilidad táctil 
+Los controles 
+principales deberán 
+tener un área 
+interactiva mínima 
+de 44 × 44 puntos o 
+píxeles lógicos, 
+según la plataforma. 
+Medir los controles 
+del prototipo y 
+probarlos en un 
+teléfono. 
+RNF-02 
+Legibilidad 
+Los textos normales 
+deberán utilizar un 
+tamaño base de al 
+menos 14 puntos o 
+píxeles lógicos, con 
+contraste suficiente. 
+Revisar tamaños y 
+contraste; probar la 
+lectura en pantalla 
+pequeña. 
+RNF-03 
+Rendimiento 
+Las consultas de 
+inventario deberán 
+responder en menos 
+de 2 segundos en 
+condiciones de 
+prueba definidas, 
+sin contar 
+interrupciones 
+externas de red. 
+Ejecutar al menos 
+20 consultas y 
+registrar los tiempos 
+de respuesta. 
+RNF-04 
+Adaptación de 
+pantalla 
+Las pantallas 
+deberán funcionar 
+sin contenido 
+cortado en anchos 
+Probar en 
+emuladores o 
+ 
+
+
+===== PAGINA 9 =====
+VED system  
+ 
+de 320 a 430 
+píxeles lógicos. 
+dispositivos de 
+diferentes tamaños. 
+RNF-05 
+Compatibilidad 
+La aplicación 
+deberá probarse en 
+Android y en las 
+versiones de 
+sistema operativo 
+que el equipo defina 
+como objetivo. 
+Ejecutar pruebas de 
+navegación y 
+operaciones en los 
+dispositivos 
+seleccionados. 
+RNF-06 
+Seguridad de 
+acceso 
+Las pantallas y 
+operaciones de 
+inventario requerirán 
+una sesión válida. 
+Intentar acceder sin 
+iniciar sesión y con 
+una sesión vencida. 
+RNF-07 
+Control de permisos 
+Las operaciones 
+restringidas deberán 
+rechazarse en el 
+servidor para 
+usuarios sin 
+autorización. 
+Enviar solicitudes de 
+prueba con 
+diferentes roles y 
+comprobar la 
+respuesta. 
+RNF-08 
+Privacidad 
+La aplicación no 
+deberá incluir 
+credenciales de la 
+base de datos ni 
+secretos privados 
+en el código móvil. 
+Revisar el código 
+fuente y la 
+configuración de 
+compilación. 
+RNF-09 
+Manejo de 
+conectividad 
+Cuando no haya 
+conexión, la 
+aplicación mostrará 
+un mensaje 
+comprensible y 
+ofrecerá reintentar 
+las consultas. 
+Desconectar la red 
+durante una consulta 
+y verificar el 
+comportamiento. 
+RNF-10 
+Integridad de 
+operaciones 
+La interfaz solo 
+mostrará una 
+entrada o salida 
+como confirmada 
+cuando exista 
+respuesta 
+satisfactoria del 
+servidor. 
+Simular respuestas 
+exitosas, errores 
+HTTP y pérdida de 
+conexión. 
+RNF-11 
+Accesibilidad 
+Los controles 
+deberán tener 
+etiquetas 
+comprensibles y los 
+mensajes no 
+dependerán 
+únicamente del 
+color para 
+comunicar estados. 
+Realizar una revisión 
+de accesibilidad y 
+probar los controles 
+con lector de 
+pantalla cuando sea 
+compatible. 
+RNF-12 
+Estados de interfaz 
+Cada consulta 
+deberá contemplar 
+carga, resultados, 
+Probar los cuatro 
+escenarios en las 
+pantallas de 
+inventario. 
+ 
+
+
+===== PAGINA 10 =====
+VED system  
+ 
+ausencia de datos y 
+error. 
+RNF-13 
+Seguridad de sesión 
+Al cerrar sesión, la 
+aplicación deberá 
+impedir que se 
+sigan utilizando las 
+pantallas 
+protegidas. 
+Cerrar sesión e 
+intentar regresar a 
+una pantalla privada. 
+RNF-14 
+Actualización de 
+datos 
+Después de 
+confirmar una 
+entrada o salida, las 
+existencias 
+mostradas deberán 
+reflejar el valor 
+devuelto por el 
+servidor o una 
+nueva consulta 
+satisfactoria. 
+Registrar un 
+movimiento y 
+comparar el valor de 
+la aplicación con el 
+backend. 
+Nota: el umbral de dos segundos se toma como objetivo de rendimiento presente en los 
+requisitos de VED-System. Los demás valores específicos de interfaz son propuestas de 
+aceptación para la versión móvil, no características verificadas de la aplicación existente. 
+4. Matriz de trazabilidad 
+Historia 
+Pantalla móvil 
+Servicio/API 
+requerido 
+Tareas técnicas 
+HU-01 
+P-02 Inventario 
+Consultar listado de 
+productos (endpoint 
+por verificar). 
+T-01, T-02 
+HU-02 
+P-03 Búsqueda de 
+productos 
+Consultar o filtrar 
+productos (endpoint 
+por verificar). 
+T-03 
+HU-03 
+P-04 Detalle del 
+producto 
+Consultar producto 
+por identificador 
+(endpoint por 
+verificar). 
+T-04 
+HU-04 
+P-05 Registrar 
+entrada 
+Registrar entrada de 
+inventario (endpoint 
+por verificar). 
+T-05, T-06 
+HU-05 
+P-06 Registrar 
+salida 
+Registrar salida de 
+inventario (endpoint 
+por verificar). 
+T-07, T-08 
+HU-06 
+P-02 Inventario / 
+P-04 Detalle 
+Consultar productos 
+y stock mínimo; 
+determinar estado 
+crítico (regla y dato 
+por verificar). 
+T-09 
+HU-07 
+P-04 Detalle / P-07 
+Editar producto 
+Actualizar producto 
+(endpoint por 
+verificar). 
+T-10 
+HU-08 
+P-08 Historial de 
+movimientos 
+Consultar 
+movimientos de 
+T-11 
+ 
+
+
+===== PAGINA 11 =====
+VED system  
+ 
+inventario (endpoint 
+por verificar). 
+4.1. Descripción de tareas técnicas 
+Código 
+Tarea 
+Resultado esperado 
+T-01 
+Revisar autenticación y 
+permisos. 
+Identificar cómo la 
+aplicación móvil obtendrá y 
+validará la sesión. 
+T-02 
+Implementar listado de 
+inventario. 
+Mostrar productos y 
+existencias obtenidos desde 
+la API. 
+T-03 
+Implementar búsqueda y 
+filtros. 
+Localizar productos por los 
+campos que soporte el 
+backend. 
+T-04 
+Implementar detalle de 
+producto. 
+Consultar y mostrar la 
+información de un producto 
+específico. 
+T-05 
+Implementar formulario de 
+entrada. 
+Validar el producto y la 
+cantidad antes de enviar la 
+solicitud. 
+T-06 
+Integrar registro de 
+entradas. 
+Procesar la respuesta del 
+servidor y actualizar el 
+inventario mostrado. 
+T-07 
+Implementar formulario de 
+salida. 
+Validar la cantidad y 
+presentar las existencias 
+disponibles. 
+T-08 
+Integrar registro de salidas. 
+Manejar confirmaciones, 
+errores y actualización del 
+stock. 
+T-09 
+Implementar identificación 
+de stock crítico. 
+Comparar existencias con el 
+stock mínimo definido. 
+T-10 
+Implementar edición de 
+productos. 
+Actualizar información 
+según los permisos del 
+usuario. 
+T-11 
+Implementar consulta de 
+movimientos. 
+Mostrar el historial devuelto 
+por la API. 
+T-12 
+Probar errores, 
+accesibilidad y adaptación 
+móvil. 
+Verificar los requisitos no 
+funcionales definidos en el 
+apartado 3. 
+4.2. Comprobación de la trazabilidad 
+Cada historia tiene al menos una pantalla o interacción asociada. 
+Cada servicio requerido está vinculado con una historia. 
+Cada tarea tiene un resultado técnico verificable. 
+Cada criterio de aceptación puede probarse. 
+Los errores de validación, permisos y conectividad tienen una respuesta definida. 
+Las operaciones están respaldadas por endpoints reales o quedan registradas como 
+desarrollos pendientes. 
+ 
+ 
+
+
+===== PAGINA 12 =====
+VED system  
+ 
+ 
+Fase 3 Documento de Arquitectura Movil 
+ 
+1 Tecnologias seleccionadas 
+ 
+Tecnologia 
+Uso y justificacion 
+React Native 
+Interfaz multiplataforma Android e iOS con una 
+base de codigo comun. 
+Expo 
+Ejecucion, pruebas y compilacion simplificadas; 
+acceso a capacidades del dispositivo. 
+TypeScript 
+Consistencia con el frontend web actual y 
+contratos tipados para la API FastAPI. 
+React Navigation 
+Pilas para detalle/formularios y tabs inferiores 
+para tareas frecuentes. 
+fetch nativo 
+Cliente HTTP centralizado; evita agregar Axios 
+cuando fetch cubre el alcance actual. 
+Expo SecureStore 
+Almacenamiento protegido del JWT de sesion. 
+React Hook Form y Zod 
+Formularios, validacion por campo y mensajes 
+de error accesibles. 
+Figma 
+Mockups y prototipo navegable antes de 
+implementar. 
+FastAPI y PostgreSQL 
+API REST y persistencia ya existentes; 
+concentran reglas y datos. 
+ 
+No se incorpora Redux ni una libreria de cache adicional en la primera version: AuthContext 
+y hooks por modulo cubren el alcance. Si aumenta la necesidad de cache e invalidacion, el 
+equipo evaluara TanStack Query. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGINA 13 =====
+VED system  
+ 
+2 Arquitectura por responsabilidades 
+ 
+Responsabilidad 
+Propuesta 
+Pantallas 
+Una pantalla por tarea. Coordinan hooks y 
+componentes, pero no hacen fetch directo. 
+Componentes 
+AppButton, AppInput, SearchBar, LoadingState, 
+EmptyState, ErrorState, ConfirmDialog, 
+ProductCard, StatusBadge y SelectorModal. 
+Navegacion 
+Stack de autenticacion; Bottom Tabs para Inicio, 
+Productos, Pedidos e Inventario; pila Mas para 
+Reportes y Usuarios. 
+Servicios HTTP 
+apiClient arma URL, agrega Bearer token, 
+interpreta JSON y normaliza ApiError. Servicios 
+por dominio. 
+Estado 
+AuthContext para token/usuario/restauracion. 
+Hooks para carga, datos, error y recarga por 
+modulo. React Hook Form para formularios. 
+Validaciones 
+Zod valida experiencia; servidor valida reglas, 
+IDs, stock, duplicados, transiciones y roles. 
+Errores 
+401 cierra sesion; 403 permiso; 404 recurso; 
+409/422 validacion; 503/red ofrece reintento sin 
+perder formulario. 
+URL API 
+EXPO_PUBLIC_API_URL por ambiente. 
+Ejemplo emulador Android: 
+http://10.0.2.2:8000/api. No se codifica URL en 
+pantallas. 
+ 
+ 
+3 Estructura de carpetas propuesta 
+ 
+mobile/`r  app.json`r  .env.example`r  src/`r    components/common y componentes por 
+dominio`r    screens/auth home products orders inventory reports users`r    
+navigation/RootNavigator AuthNavigator AppTabs MoreNavigator`r    services/apiClient 
+authService productService orderService inventoryService reportService userService 
+catalogService`r    hooks/useAuth useProducts useOrders useInventory`r    
+context/AuthContext.tsx`r    config/env.ts`r    utils/validators formatters apiError`r    types/api 
+navigation 
+ 
+ 
+Carpeta o archivo 
+Responsabilidad 
+components 
+Piezas visuales reutilizables sin URL ni reglas 
+de negocio. 
+screens 
+Componen casos de uso y conectan hooks. 
+navigation 
+Pilas, tabs, parametros y protecciones por 
+sesion/rol. 
+services/apiClient.ts 
+Token, URL, headers, parsing y errores en un 
+punto. 
+services 
+Funciones que representan endpoints existentes 
+por dominio. 
+hooks y context 
+Consultas y sesion transversal. 
+config, utils y types 
+Ambiente, validadores, formateadores, ApiError 
+y contratos TypeScript. 
+ 
+
+
+===== PAGINA 14 =====
+VED system  
+ 
+ 
+4 Integracion con la API 
+ 
+Prefijo confirmado: /api. Las rutas siguientes existen en los routers de FastAPI. Las 
+respuestas se resumen para su implementacion TypeScript; los errores de red y 503 
+siempre deben permitir reintentar. 
+ 
+Pantalla/operacion 
+Metodo y ruta 
+Solicitud, respuesta y errores 
+P-01 Login 
+POST /api/auth/login 
+Body: usuario_login, password. 
+200: access_token, token_type, 
+user. 401 credenciales; 422 
+campos. 
+P-02 Inicio 
+GET /api/reportes/dashboard 
+Sin cuerpo. 200: totales de 
+pedidos, ventas, stock y 
+usuarios; 503 BD. 
+P-03 Productos 
+GET /api/productos 
+Query opcional: id_color, 
+id_referencia, presentacion, 
+solo_bajo_stock, search. 200: 
+Producto[]. 
+P-04 Producto 
+GET 
+/api/productos/{id_producto} 
+200 Producto; 404 inexistente. 
+P-05 Producto 
+POST /api/productos; PUT 
+/api/productos/{id} 
+Body: nombre, descripcion?, 
+id_color, presentacion, precio, 
+stock_actual, stock_minimo, 
+id_referencia. 201/200 
+Producto; 404 catalogo; 422 
+rangos. 
+P-06 Alertas 
+GET 
+/api/productos/alertas/bajo-stoc
+k y /alertas/sin-stock 
+200 Producto[]. Lista vacia es 
+estado valido. 
+P-07 Pedidos 
+GET /api/pedidos 
+Query: estado_pedido, 
+tipo_pago, estado_pago, canal, 
+cliente, vendedor, fechas. 200 
+Pedido[]. 
+P-08 Pedido 
+GET /api/pedidos/{id}; PATCH 
+/api/pedidos/{id}/estado; 
+PATCH /api/pedidos/{id}/pago 
+Detalle Pedido; body 
+estado_pedido o 
+tipo_pago?/estado_pago. 404, 
+400 regla/transicion/stock, 422 
+enum. 
+P-09 Nuevo pedido 
+POST /api/pedidos 
+Body: id_cliente, porcentaje, 
+fecha_entrega, tipo_pago, 
+estado_pago, canal, 
+items[{id_producto,cantidad,pre
+cio_acordado,alistamiento}]. 
+201; 400/404/422. 
+P-10/P-11 Inventario 
+GET /api/inventario/resumen; 
+GET/POST 
+/api/inventario/movimientos 
+Filtros existentes; POST body 
+motivo,tipo_movimiento,id_pedi
+do?,items. 200/201; 
+400/404/422. 
+P-12 Reportes 
+GET /api/reportes/dashboard, 
+/ventas-por-canal, 
+/movimientos-por-usuario, 
+/inventario, 
+/productos-bajo-stock 
+Sin cuerpo; 200 resumenes y 
+listas. 
+ 
+
+
+===== PAGINA 15 =====
+VED system  
+ 
+P-13 a P-15 Usuarios 
+GET/POST /api/usuarios; 
+GET/PUT /api/usuarios/{id}; 
+PATCH 
+/api/usuarios/{id}/estado 
+Datos personales y rol. 409 
+duplicados; 404 usuario/ciudad; 
+422 formato. 
+Selectores 
+GET /api/colores, 
+/api/referencias, /api/ciudades 
+Listas para selector. Vacio y red 
+tienen estados visibles y 
+reintento. 
+ 
+No se exponen inicialmente en movil POST /api/auth/register ni el CRUD de ciudades, 
+colores y referencias. Ya existen, pero se incorporaran solo cuando el alcance lo requiera. 
+ 
+5 Seguridad 
+ 
+Aspecto 
+Definicion 
+Autenticacion 
+Login recibe JWT; se almacena solo en Expo 
+SecureStore y se adjunta como Authorization: 
+Bearer. Nunca se guardan contrasenas. 
+Sesion invalida 
+Ante 401 se borra SecureStore, se cancela la 
+escritura y se vuelve a P-01. 
+Autorizacion 
+La interfaz oculta acciones por rol, pero el 
+backend debe validar JWT y rol en cada ruta. En 
+el codigo revisado se emite JWT, pero los 
+routers de negocio no declaran dependencia de 
+autorizacion: es requisito reforzarlo antes de 
+produccion. 
+Datos personales 
+Nombre, apellidos, documento, correo, telefono, 
+direccion, ciudad y rol. Solo se muestran por 
+necesidad y permiso. 
+Validacion servidor 
+JWT, vigencia, rol, IDs, unicidad, rangos, stock y 
+transiciones. La validacion movil no reemplaza 
+al backend. 
+Secretos 
+La app no contiene DATABASE_URL, password 
+PostgreSQL ni SECRET_KEY. 
+EXPO_PUBLIC_API_URL es publica. 
+Produccion usa HTTPS y variables de entorno. 
+ 
+6 Decisiones arquitectonicas 
+ 
+Decision 
+Alternativa 
+Justificacion 
+React Native Expo TypeScript 
+Nativo separado o JS 
+Base comun y coherencia con 
+React/TS actual. 
+fetch en apiClient 
+Axios o fetch por pantalla 
+Evita dependencia y repeticion 
+de token, URL y errores. 
+SecureStore para JWT 
+AsyncStorage o credenciales 
+Protege el secreto de sesion; 
+no almacena password. 
+Stack mas tabs 
+Sidebar web o solo tabs 
+Acceso frecuente con una 
+mano y regreso natural desde 
+detalle. 
+Context y hooks 
+Redux inicial 
+Alcance actual no exige store 
+global. 
+Validacion doble 
+Solo interfaz 
+Mejor experiencia sin 
+comprometer integridad del 
+servidor. 
+ 
+
+
+===== PAGINA 16 =====
+VED system  
+ 
+Modulos de dominio 
+Solo carpetas tecnicas 
+Relacion directa con productos, 
+pedidos, inventario y usuarios. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fase 4 Flujos de Navegacion 
+ 
+
+
+===== PAGINA 17 =====
+VED system  
+ 
+ 
+1 Inventario de pantallas 
+ 
+Codigo 
+Pantalla 
+Proposito 
+Anterior 
+Siguiente 
+P-01 
+Inicio de sesion 
+Identificar usuario 
+Ninguna 
+P-02 
+P-02 
+Inicio 
+Indicadores y 
+accesos 
+P-01 
+P-03/P-06/P-07/P
+-10/P-12 
+P-03 
+Productos 
+Buscar y filtrar 
+P-02 
+P-04/P-05 
+P-04 
+Detalle producto 
+Consultar y editar 
+P-03 
+P-05/P-03 
+P-05 
+Formulario 
+producto 
+Crear o editar 
+P-03/P-04 
+P-04/P-03 
+P-06 
+Alertas de stock 
+Bajo stock y 
+agotados 
+P-02 
+P-04 
+P-07 
+Pedidos 
+Buscar y filtrar 
+P-02 
+P-08/P-09 
+P-08 
+Detalle pedido 
+Consultar 
+pago/estado 
+P-07 
+P-07 
+P-09 
+Nuevo pedido 
+Registrar pedido 
+P-07 
+P-08 
+P-10 
+Inventario 
+Resumen e 
+historial 
+P-02 
+P-11 
+P-11 
+Movimiento 
+Registrar 
+entrada/salida 
+P-10 
+P-10 
+P-12 
+Reportes 
+Indicadores 
+agregados 
+P-02 
+P-02 
+P-13 
+Usuarios 
+Gestion 
+SUPER_ADMIN 
+P-02 
+P-14/P-15 
+P-14 
+Detalle usuario 
+Consultar y 
+estado 
+P-13 
+P-15/P-13 
+P-15 
+Formulario 
+usuario 
+Crear o editar 
+P-13/P-14 
+P-14/P-13 
+ 
+2 Diagrama de navegación 
+ 
+ 
+Para avanzar se requieren sesión valida, permisos y validación. La flecha del encabezado 
+vuelve a la pantalla anterior. En formularios con cambios se confirma Descartar. Red/503 
+muestra Reintentar; 422 identifica campos; 401 retorna a P-01. 
+ 
+
+
+===== PAGINA 18 =====
+VED system  
+ 
+3 Flujo principal Registro de pedido 
+ 
+Paso 
+Recorrido 
+1 
+Al abrir, AuthContext restaura sesion; sin token 
+muestra P-01. 
+2 
+Usuario inicia sesion y POST /auth/login 
+responde con JWT. 
+3 
+Se guarda JWT en SecureStore y se abre P-02. 
+4 
+Toca Pedidos para abrir P-07 y luego Nuevo 
+pedido P-09. 
+5 
+Selecciona cliente, entrega, pago, canal y 
+productos con cantidad/precio. 
+6 
+La app valida; POST /api/pedidos crea el 
+registro. 
+7 
+Se abre P-08 con detalle, total y estado. Al 
+volver se recarga P-07. 
+ 
+4 Flujos alternativos 
+ 
+Situacion 
+Respuesta 
+Datos incompletos 
+No se envia; se marca campo requerido y se 
+conserva contenido. 
+Sin resultados 
+EmptyState con filtro aplicado y accion Limpiar 
+filtros. 
+API no responde 
+ErrorState y Reintentar; formulario mantiene 
+datos y no duplica escritura. 
+Usuario cancela 
+Confirmacion Continuar editando o Descartar sin 
+solicitud. 
+Sesion invalida 
+401 borra token, avisa y retorna a P-01. 
+Stock/transicion rechazada 
+400/422 muestra detalle; pedido o formulario 
+permanece para revisar. 
+ 
+5 Navegacion movil 
+ 
+Se usan tabs inferiores para Inicio, Productos, Pedidos e Inventario porque son tareas 
+frecuentes. Cada tab contiene una pila para detalle y formulario. Mas agrupa Reportes y 
+Usuarios, que se usan menos y Usuarios depende de rol SUPER_ADMIN. No se copia el 
+sidebar de escritorio: en movil reduce espacio y aleja las tareas. El boton de regreso y gesto 
+nativo se conservan, con confirmacion si hay cambios sin guardar. 
+ 
+ 
+
+
+===== PAGINA 19 =====
+VED system  
+ 
+Ficha de Diseno de Componentes Moviles 
+ 
+Codigo y componente 
+Especificacion 
+CMP-01 Selector de catalogo 
+P-05/P-15. Lista modal o panel inferior para 
+color, referencia y ciudad. Carga GET /colores, 
+/referencias, /ciudades; muestra carga, vacio, 
+error y Reintentar. Requiere color/referencia en 
+producto. Etiqueta y seleccion perceptible sin 
+depender de color. Es mejor que select web por 
+objetivos tactiles grandes. 
+CMP-02 Buscador y filtros 
+P-03/P-07. Campo y panel inferior con filtros. 
+Usa GET /productos o /pedidos con query 
+params. Carga discreta, EmptyState, ErrorState 
+y Limpiar filtros. Fechas validas y enums 
+controlados. Los chips llevan texto y no solo 
+color. 
+CMP-03 Editor de items de pedido 
+P-09. Lista editable para producto, cantidad, 
+precio, alistamiento, subtotal y total. Carga 
+productos con GET /productos; POST /pedidos. 
+Minimo un item, cantidad mayor que cero y 
+precio no negativo. Botones quitar con nombre 
+del producto y subtotal leible. 
+CMP-04 Cambio de estado de pedido 
+P-08. Panel de opciones y confirmacion antes 
+de PATCH estado/pago. Muestra progreso, 
+conserva estado ante error y explica 400/422. 
+Estado expresado con texto, no solo color. 
+CMP-05 Boton guardar formulario 
+P-05/P-09/P-11/P-15. Boton primario fijo. Valida 
+con Zod, evita doble envio, anuncia 
+Guardando/exito/error y navega tras respuesta. 
+Estado deshabilitado perceptible y etiqueta 
+accesible. 
+ 
+Cierre 
+La arquitectura propuesta conserva al backend FastAPI como autoridad para datos y 
+seguridad, y entrega una experiencia movil organizada para las tareas operativas. Antes de 
+publicar se debe reforzar la proteccion JWT y autorizacion por rol en todas las rutas de 
+negocio del servidor. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+
+===== PAGINA 20 =====
+VED system  
+ 
+FASE 5. MATRIZ DE INTEGRACIÓN CON LA API 
+1. Matriz de integración con la API 
+A continuación, presento la información estructurada en un cuadro comparativo para facilitar 
+su revisión, desarrollo e integración: 
+ 
+ 
+ 
+ID 
+Servicio / Endpoint 
+Método 
+Historia de Usuario 
+Parámetros / 
+Cuerpo 
+Pantalla / 
+Seguridad 
+Manejo de Errore
+y Estados 
+API-01 
+Inicio de 
+sesión/api/auth/login 
+ 
+POST
+ 
+HU-01. Accede…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-02 
+Consultar 
+productos/api/product
+os 
+ 
+GET
+ 
+HU-01. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-03 
+Buscar y filtrar 
+productos/api/product
+os 
+ 
+GET
+ 
+HU-02. Buscar …
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-04 
+Consultar detalle de 
+un 
+producto/api/product
+os/{id_producto} 
+ 
+GET
+ 
+HU-03. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-05 
+Consultar alertas de 
+bajo 
+inventario/api/product
+os/alertas/bajo-stock 
+ 
+GET
+ 
+HU-06. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-06 
+Consultar productos 
+sin 
+existencias/api/produ
+ctos/alertas/sin-stock 
+ 
+GET
+ 
+HU-06. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-07 
+Consultar resumen 
+del 
+inventario/api/inventa
+rio/resumen 
+ 
+GET
+ 
+HU-01. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-08 
+Registrar movimiento 
+de 
+inventario/api/inventa
+rio/movimientos 
+ 
+POST
+ 
+HU-04 (Entrad…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Desh…
+API-09 
+Consultar historial de 
+movimientos/api/inve
+ntario/movimientos 
+ 
+GET
+ 
+HU-08. Consult…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+
+
+===== PAGINA 21 =====
+VED system  
+ 
+2. Consideraciones generales de integración 
+2.1. Autenticación y seguridad 
+●​ Todas las solicitudes que requieran autenticación deben enviar el token JWT en el 
+encabezado Authorization. 
+●​ El formato utilizado será Bearer. 
+●​ El token se almacenará de forma segura mediante Expo SecureStore. 
+●​ No se deben almacenar contraseñas ni credenciales de la base de datos en la 
+aplicación. 
+●​ El backend debe validar los permisos de cada usuario antes de permitir una 
+operación. 
+2.2. Manejo de errores HTTP 
+Código HTTP 
+Significado 
+Acción en la aplicación 
+200 
+Solicitud exitosa 
+Mostrar la información recibida. 
+201 
+Registro creado 
+Confirmar el registro. 
+400 
+Error de regla del 
+negocio 
+Mostrar el mensaje correspondiente. 
+401 
+No autenticado 
+Cerrar la sesión y regresar al inicio de sesión. 
+403 
+Sin permisos 
+Informar que el usuario no tiene autorización. 
+404 
+Recurso no encontrado 
+Mostrar un mensaje indicando que no existe. 
+409 
+Conflicto 
+Informar que existe un conflicto con la 
+operación. 
+422 
+Datos inválidos 
+Mostrar los errores de validación. 
+503 
+Servicio no disponible 
+Informar el problema y permitir reintentar. 
+ 
+ 
+ID 
+Servicio / Endpoint 
+Método 
+Historia de Usuario 
+Parámetros / 
+Cuerpo 
+Pantalla / 
+Seguridad 
+Manejo de Errore
+y Estados 
+API-10 
+Consultar 
+pedidos/api/pedidos 
+ 
+GET
+ 
+Gestión y cons…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+API-11 
+Registrar un 
+pedido/api/pedidos 
+ 
+POST
+ 
+Creación de pe…
+ 
+Parámetro…
+ 
+Pant…
+Carga: Indic…
+
+
+===== PAGINA 22 =====
+VED system  
+ 
+2.3. Estados de las pantallas 
+Las pantallas que consuman información de la API deben contemplar los siguientes 
+estados: 
+●​ Carga: Mostrar un indicador mientras se espera la respuesta del servidor. 
+●​ Éxito: Mostrar los datos recibidos. 
+●​ Vacío: Informar cuando no existan registros para mostrar. 
+●​ Error: Mostrar un mensaje claro y permitir reintentar cuando corresponda. 
+●​ Sesión expirada: Regresar al inicio de sesión cuando el servidor responda con un 
+error 401. 
+2.4. Validaciones y actualización de datos 
+Las validaciones importantes deben realizarse tanto en la aplicación móvil como en el 
+backend. Sin embargo, el servidor será el responsable de garantizar el cumplimiento de las 
+reglas del negocio. 
+Por ejemplo, al registrar una salida de inventario, el backend debe comprobar que la 
+cantidad solicitada no supere las existencias disponibles. La aplicación debe actualizar la 
+información del inventario después de recibir la confirmación del servidor. 
+También se debe evitar que una operación se registre varias veces cuando ocurre un error 
+de conexión o el usuario intenta repetir una solicitud. 
+3. Verificaciones pendientes con el backend 
+Antes de implementar completamente la integración, se deben verificar los siguientes 
+aspectos: 
+1.​ Revisar los endpoints disponibles en la documentación de FastAPI, normalmente 
+accesible mediante /docs. 
+2.​ Confirmar los nombres y tipos de los campos de cada cuerpo JSON. 
+3.​ Confirmar la estructura exacta de las respuestas de cada endpoint. 
+4.​ Verificar que los endpoints estén protegidos mediante autenticación JWT. 
+5.​ Comprobar que los permisos correspondan a los roles Admin y SuperAdmin. 
+6.​ Confirmar los códigos de error que devuelve cada operación. 
+7.​ Verificar que los movimientos actualicen correctamente las existencias. 
+8.​ Confirmar que las solicitudes repetidas no generen movimientos duplicados. 
+3.1. Estructuras JSON de solicitud  
+Estos son ejemplos de los cuerpos que enviaría la aplicación móvil. Los nombres de los 
+campos se toman de la documentación de arquitectura; deben contrastarse con los 
+esquemas reales de FastAPI antes de utilizarlos.  
+ 
+ 
+ 
+
+
+===== PAGINA 23 =====
+JSON‎
+JSON‎
+JSON‎
+VED system  
+ 
+API-01. Inicio de sesión 
+{ 
+  "usuario_login": "admin", 
+  "password": "contraseña_de_prueba" 
+} 
+API-08. Registrar movimiento de inventario 
+{ 
+  "motivo": "Producción", 
+  "tipo_movimiento": "entrada", 
+  "items": [ 
+    { 
+      "id_producto": 1, 
+      "cantidad": 20 
+    } 
+  ] 
+} 
+API-11. Registrar pedido 
+{ 
+  "id_cliente": 2, 
+  "porcentaje": 0, 
+  "fecha_entrega": "2026-11-10", 
+ 
+
+
+===== PAGINA 24 =====
+VED system  
+ 
+  "tipo_pago": "Efectivo", 
+  "estado_pago": "Pendiente", 
+  "canal": "whatsapp", 
+  "items": [ 
+    { 
+      "id_producto": 1, 
+      "cantidad": 5, 
+      "precio_acordado": 10000, 
+      "alistamiento": 0 
+    } 
+  ] 
+} 
+Son ejemplos de solicitudes, no respuestas JSON verificadas. Los valores de prueba deben 
+adaptarse a los datos y validaciones reales del backend. 
+ 
+Nota: Los cuerpos JSON incluidos en esta matriz son ejemplos de referencia basados en la 
+documentación disponible del proyecto. No deben considerarse estructuras definitivas hasta 
+comprobarlas con la documentación real de la API y el backend implementado. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
